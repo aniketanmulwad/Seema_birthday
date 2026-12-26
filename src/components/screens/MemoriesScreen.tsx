@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, X } from 'lucide-react';
-import { birthdayContent, MemoryPhoto } from '../../data/birthdayContent';
+import { useBirthdayContent } from '../../context/ContentContext';
+import { MemoryPhoto } from '../../data/birthdayContent';
 
 interface MemoriesScreenProps {
   onNext: () => void;
@@ -38,6 +39,7 @@ const PolaroidImage: React.FC<{ memory: MemoryPhoto; className?: string }> = ({
 };
 
 export const MemoriesScreen: React.FC<MemoriesScreenProps> = ({ onNext }) => {
+  const { content: birthdayContent } = useBirthdayContent();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const memories = birthdayContent.memories;
   const selectedMemory =

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, MailOpen, RotateCcw } from 'lucide-react';
-import { birthdayContent } from '../../data/birthdayContent';
+import { useBirthdayContent } from '../../context/ContentContext';
 
 interface LetterScreenProps {
   onNext: () => void;
@@ -11,6 +11,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
   onNext,
   onTriggerBurst,
 }) => {
+  const { content: birthdayContent } = useBirthdayContent();
   const [stage, setStage] = useState<'sealed' | 'opening' | 'open'>('sealed');
 
   const handleOpenLetter = () => {

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, RotateCcw, Wind } from 'lucide-react';
-import { birthdayContent } from '../../data/birthdayContent';
+import { useBirthdayContent } from '../../context/ContentContext';
 
 interface CelebrationScreenProps {
   onNext: () => void;
@@ -11,6 +11,7 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
   onNext,
   onTriggerBurst,
 }) => {
+  const { content: birthdayContent } = useBirthdayContent();
   const CANDLE_COUNT = birthdayContent.celebration.candleCount;
   const [litCandles, setLitCandles] = useState<boolean[]>(() =>
     Array(CANDLE_COUNT).fill(true)

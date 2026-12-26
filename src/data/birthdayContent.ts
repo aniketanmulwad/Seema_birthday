@@ -84,9 +84,9 @@ export const birthdayContent = {
 
   /** Screen 1 — Landing Page */
   landing: {
-    eyebrow: 'A LITTLE SURPRISE FOR YOU',
-    heading: 'Hey Seema! 🎀',
-    subtext: 'I put a little birthday surprise together just for you...',
+    eyebrow: 'A LITTLE MOMENT JUST FOR YOU ',
+    heading: 'Hey Cutie! 🎀',
+    subtext: 'A little birthday surprise,with a thousand unspoken feeling.',
     buttonLabel: 'Open Your Surprise 💌',
     openingLabel: 'Opening your surprise…',
     envelopeNote: 'Just for Seema',
@@ -98,30 +98,30 @@ export const birthdayContent = {
     eyebrow: 'Chapter One',
     heading: 'Happy Birthday, Seema!',
     subheading:
-      'Take a slow breath, think of something that would make you happiest this year, and blow out every candle.',
+      'Take a slow breath, think of all the little things that made you smile this year, and make a wish for all the beautiful moments yet to come., and blow out every candle.',
     hintIdle:
       'Tap each candle one by one, or press the button below to blow them all out.',
     hintRemainingSingle: 'Just one candle left — make it count.',
     hintRemainingMultiple: '{count} candles still glowing — keep going.',
     blowingLabel: 'Making a wish…',
-    wishRevealedTitle: 'I hope every good thing finds its way to you.',
+    wishRevealedTitle: 'I hope life is always a little kinder to your heart.',
     wishRevealedBody:
-      'Wishing you unhurried mornings, loud genuine laughs, people who treat you gently, and a year that gives back even half the warmth you put into the world.',
+      'May you always have reasons to smile, people who understand your silence, dreams that come true, and little moments that remind you how special you are. And whenever you come across these words, remember that someone truly wished the best for you.',
     blowButtonLabel: 'Blow Out the Candles',
     blowRemainingSingle: 'Blow Out the Last Candle',
     blowRemainingMultiple: 'Blow Out {count} Candles',
     relightButtonLabel: 'Relight Candles',
     skipButtonLabel: 'Next chapter',
-    nextButtonLabel: 'See Photo Memories',
+    nextButtonLabel: 'See You 🙈',
     candleCount: 5,
   },
 
   /** Screen 3 — Photo Memories (All 6 photos live inside public/photos/) */
   memoriesIntro: {
     eyebrow: 'Chapter Two',
-    heading: 'Favourite Frames of You',
+    heading: 'A Beauty Beyond Words ',
     subheading:
-      'A few snapshots that always make me pause and smile. Tap any Polaroid to read the little note behind it.',
+      "Sometimes, I wish you could see yourself through my eyes, just for a moment. Maybe then you'd understand how beautiful you are, in ways you don't even notice. So, here's a little reminder of the person you are.",
     counterOfLabel: 'of',
     nextButtonLabel: 'Read Little Reasons',
   },
@@ -130,8 +130,8 @@ export const birthdayContent = {
       id: 'memory-01',
       image: '/photos/Screenshot_2026-12-26-11-38-36-555_com.instagram.android.png',
       alt: 'Seema smiling warmly in a deep maroon embroidered saree during golden hour',
-      dateLabel: 'Memory 01',
-      caption: 'That golden-hour smile',
+      dateLabel: 'You 01',
+      caption: 'The smile that speaks without words',
       story:
         'You didn’t even have to try here — just resting your chin on your hand, lost in a happy thought, and looking like the calmest, prettiest part of the whole evening.',
       tilt: -2.2,
@@ -140,8 +140,8 @@ export const birthdayContent = {
       id: 'memory-02',
       image: '/photos/Screenshot_2026-12-26-11-39-07-314_com.openai.chatgpt.png',
       alt: 'Candid sunlit portrait of Seema smiling gently in a maroon embroidered saree',
-      dateLabel: 'Memory 02',
-      caption: 'Caught mid-smile in the sun',
+      dateLabel: 'You 02',
+      caption: 'Beautiful, without even trying ',
       story:
         'The candid moments are always my favourite. Right when the afternoon light hits just right and your smile slips out before you even notice the camera.',
       tilt: 1.8,
@@ -150,8 +150,8 @@ export const birthdayContent = {
       id: 'memory-03',
       image: '/photos/Screenshot_2026-12-26-11-38-56-145_com.openai.chatgpt.png',
       alt: 'Seema standing outdoors in a maroon and silver saree against a soft garden backdrop',
-      dateLabel: 'Memory 03',
-      caption: 'Grace that comes naturally',
+      dateLabel: 'You 03',
+      caption: 'A little word of your own',
       story:
         'Some photos simply feel warm the second you look at them. Everything about this one — the maroon saree, the soft light, the quiet confidence — feels so effortlessly you.',
       tilt: -1.4,
@@ -160,8 +160,8 @@ export const birthdayContent = {
       id: 'memory-04',
       image: '/photos/Screenshot_2026-12-26-11-40-02-224_com.instagram.android.png',
       alt: 'Seema looking up with a joyful smile in golden sunlight',
-      dateLabel: 'Memory 04',
-      caption: 'Bright eyes & easy laughter',
+      dateLabel: 'You 04',
+      caption: "There's something about your simplicity ",
       story:
         'There is something really honest about the way you smile in this frame. It feels like the middle of a good conversation nobody wanted to end.',
       tilt: 2.1,
@@ -170,8 +170,8 @@ export const birthdayContent = {
       id: 'memory-05',
       image: '/photos/Screenshot_2026-12-26-11-39-20-209_com.openai.chatgpt.png',
       alt: 'Close-up sunlit portrait of Seema smiling back in a maroon saree',
-      dateLabel: 'Memory 05',
-      caption: 'One look that brightens the day',
+      dateLabel: 'You 05',
+      caption: 'A beauty that makes even ordinary moments feel special',
       story:
         'Some days just need a reminder of what good warmth looks like. This quick look over your shoulder does that every single time.',
       tilt: -1.7,
@@ -180,8 +180,8 @@ export const birthdayContent = {
       id: 'memory-06',
       image: '/photos/Screenshot_2026-12-26-11-39-45-063-edit_com.openai.chatgpt.jpg',
       alt: 'Seated outdoor portrait of Seema in a maroon embroidered saree',
-      dateLabel: 'Memory 06',
-      caption: 'Here’s to many more memories',
+      dateLabel: 'You 06',
+      caption: 'A beautiful soul with the purest heart.',
       story:
         'Out of all the birthdays and ordinary days still ahead, I hope they are filled with moments that make you smile just like this.',
       tilt: 1.5,

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { birthdayContent } from '../../data/birthdayContent';
+import { useBirthdayContent } from '../../context/ContentContext';
 
 interface LandingScreenProps {
   onOpenSurprise: () => void;
@@ -10,6 +10,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
   onOpenSurprise,
   onTriggerBurst,
 }) => {
+  const { content: birthdayContent } = useBirthdayContent();
   const [isOpening, setIsOpening] = useState(false);
 
   const handleOpen = () => {

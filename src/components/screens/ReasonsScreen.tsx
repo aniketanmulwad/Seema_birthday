@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { ArrowRight, Heart } from 'lucide-react';
-import { birthdayContent } from '../../data/birthdayContent';
+import { useBirthdayContent } from '../../context/ContentContext';
 
 interface ReasonsScreenProps {
   onNext: () => void;
 }
 
 export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
+  const { content: birthdayContent } = useBirthdayContent();
   const [openedIds, setOpenedIds] = useState<string[]>([]);
   const reasons = birthdayContent.reasons;
   const allOpened = openedIds.length === reasons.length;

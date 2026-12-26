@@ -1,6 +1,6 @@
 import React from 'react';
 import { Heart, RotateCcw } from 'lucide-react';
-import { birthdayContent } from '../../data/birthdayContent';
+import { useBirthdayContent } from '../../context/ContentContext';
 import { ScreenId } from '../../types';
 
 interface FinalScreenProps {
@@ -12,6 +12,7 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
   onNavigate,
   onTriggerBurst,
 }) => {
+  const { content: birthdayContent } = useBirthdayContent();
   return (
     <section className="animate-screen-enter relative z-10 flex min-h-[calc(100svh-76px)] flex-col items-center justify-center px-6 py-16 text-center sm:px-8">
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { birthdayContent } from '../data/birthdayContent';
+import { useBirthdayContent } from '../context/ContentContext';
 import { ScreenId } from '../types';
 
 interface TopNavProps {
@@ -8,7 +8,7 @@ interface TopNavProps {
 }
 
 export const TopNav: React.FC<TopNavProps> = ({ activeScreen, onNavigate }) => {
-  const content = birthdayContent;
+  const { content } = useBirthdayContent();
   const navItems: { id: ScreenId; label: string }[] = [
     { id: 'celebration', label: content.navigation.celebration },
     { id: 'memories', label: content.navigation.memories },

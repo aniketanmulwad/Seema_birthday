@@ -1,23 +1,23 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Camera,
   ChevronLeft,
   ChevronRight,
   Heart,
   Music,
-  Pause,
-  Play,
   RotateCcw,
   X,
 } from 'lucide-react';
-import { birthdayContent, UsPhotoSlot } from '../../data/birthdayContent';
+import { useBirthdayContent } from '../../context/ContentContext';
+import { UsPhotoSlot } from '../../data/birthdayContent';
 import { ScreenId } from '../../types';
-
-const US_SONG_SRC = '/audio/lost-in-love.mp3';
 
 interface LittlePlaceUsScreenProps {
   onNavigate: (screen: ScreenId) => void;
   onTriggerBurst: (variant: 'confetti' | 'hearts') => void;
+  isPreview?: boolean;
+  showPlaySongFallback?: boolean;
+  onPlaySong?: () => void;
 }
 
 /** Delicate pressed botanical sprig SVG used as quiet scrapbook ornament */
@@ -139,101 +139,17 @@ const ScrapbookMedia: React.FC<{
 export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
   onNavigate,
   onTriggerBurst,
+  isPreview = false,
+  showPlaySongFallback = false,
+  onPlaySong,
 }) => {
+  const { content: birthdayContent } = useBirthdayContent();
   const { littlePlaceUs } = birthdayContent;
   const photos = littlePlaceUs.photos;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  // Single managed audio instance strictly scoped to Screen 7
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
-  const [audioError, setAudioError] = useState(false);
-
   const selectedPhoto =
     selectedIndex !== null ? photos[selectedIndex] : null;
-
-  // Attempt autoplay once when Screen 7 mounts; pause and clean up when leaving Screen 7.
-  // Empty dependency array ensures internal interactions never restart playback.
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    let isActive = true;
-
-    const handlePlay = () => {
-      if (!isActive) return;
-      setIsPlaying(true);
-      setAutoplayBlocked(false);
-      setAudioError(false);
-    };
-
-    const handlePause = () => {
-      if (!isActive) return;
-      setIsPlaying(false);
-    };
-
-    const handleError = () => {
-      if (!isActive) return;
-      setIsPlaying(false);
-      setAudioError(true);
-    };
-
-    audio.addEventListener('play', handlePlay);
-    audio.addEventListener('pause', handlePause);
-    audio.addEventListener('error', handleError);
-
-    audio.volume = 0.65;
-    audio.currentTime = 0;
-
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          if (!isActive) {
-            audio.pause();
-            return;
-          }
-          setIsPlaying(true);
-          setAutoplayBlocked(false);
-        })
-        .catch(() => {
-          if (!isActive) return;
-          setIsPlaying(false);
-          setAutoplayBlocked(true);
-        });
-    }
-
-    return () => {
-      isActive = false;
-      audio.removeEventListener('play', handlePlay);
-      audio.removeEventListener('pause', handlePause);
-      audio.removeEventListener('error', handleError);
-      audio.pause();
-    };
-  }, []);
-
-  const togglePlayback = () => {
-    const audio = audioRef.current;
-    if (!audio || audioError) return;
-
-    if (audio.paused) {
-      const promise = audio.play();
-      if (promise !== undefined) {
-        promise
-          .then(() => {
-            setIsPlaying(true);
-            setAutoplayBlocked(false);
-          })
-          .catch(() => {
-            setIsPlaying(false);
-            setAutoplayBlocked(true);
-          });
-      }
-    } else {
-      audio.pause();
-    }
-  };
 
   // Group consecutive filmstrip items into one cohesive 35mm strip block
   const renderBlocks = useMemo(() => {
@@ -501,11 +417,12 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
           </div>
 
           {/* Shown smoothly if browser blocks autoplay on arrival */}
-          {autoplayBlocked && !isPlaying && !audioError && (
+          {showPlaySongFallback && !isPreview && onPlaySong && (
             <div className="animate-card-reveal mt-6 flex justify-center">
               <button
                 type="button"
-                onClick={togglePlayback}
+                data-audio-ignore-unlock
+                onClick={onPlaySong}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e6bcc9] bg-white/95 px-6 py-3 text-sm font-medium text-[#8f304d] shadow-keepsake transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c95376] hover:bg-[#fff5f8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
               >
                 <Music className="h-4 w-4 text-[#c95376]" aria-hidden="true" />
@@ -514,40 +431,6 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
             </div>
           )}
         </header>
-
-        {/* Single audio element scoped strictly to Screen 7 */}
-        <audio
-          ref={audioRef}
-          src={US_SONG_SRC}
-          loop
-          preload="auto"
-          className="hidden"
-        />
-
-        {/* Small floating play/pause control */}
-        {!audioError && (
-          <div className="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6">
-            <button
-              type="button"
-              onClick={togglePlayback}
-              aria-label={isPlaying ? 'Pause song' : 'Play song'}
-              aria-pressed={isPlaying}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#e5c2ce] bg-[#fffafd]/92 px-4 text-xs font-medium text-[#4d2a36] shadow-[0_10px_28px_-10px_rgba(124,48,74,0.28)] backdrop-blur-md transition-all duration-200 hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
-            >
-              {isPlaying ? (
-                <>
-                  <Pause className="h-3.5 w-3.5 fill-current text-[#c95376]" aria-hidden="true" />
-                  <span>{littlePlaceUs.audioPauseLabel}</span>
-                </>
-              ) : (
-                <>
-                  <Play className="h-3.5 w-3.5 fill-current text-[#c95376]" aria-hidden="true" />
-                  <span>{littlePlaceUs.audioPlayLabel}</span>
-                </>
-              )}
-            </button>
-          </div>
-        )}
 
         {/* Asymmetric Scrapbook & Photo-Journal Collage */}
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-14">
