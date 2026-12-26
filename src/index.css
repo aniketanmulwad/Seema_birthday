@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-blush-50: #fffafe;
+  --color-blush-100: #fff4f7;
+  --color-blush-200: #fce8ee;
+  --color-blush-300: #f7d1dc;
+  --color-blush-400: #eda8be;
+  --color-rose-500: #c95376;
+  --color-rose-600: #b24163;
+  --color-rose-700: #8f304d;
+  --color-ink-900: #3a1d27;
+  --color-ink-700: #6b4250;
+  --color-ink-500: #8a606e;
+  --color-champagne: #d6b17e;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fff6f8;
+  color: #3a1d27;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 86% 18%, rgba(248, 210, 222, 0.58) 0%, rgba(248, 210, 222, 0) 46%),
+    radial-gradient(circle at 75% 88%, rgba(252, 224, 232, 0.52) 0%, rgba(252, 224, 232, 0) 48%),
+    linear-gradient(155deg, #fffdfe 0%, #fff4f7 48%, #fbeaf0 100%);
+  background-attachment: fixed;
+}
+
+/* Soft editorial shadows */
+.shadow-keepsake {
+  box-shadow:
+    0 1px 2px rgba(96, 41, 61, 0.04),
+    0 18px 42px -18px rgba(145, 62, 91, 0.18);
+}
+
+.shadow-envelope {
+  box-shadow:
+    0 24px 60px -22px rgba(138, 52, 82, 0.28),
+    0 6px 18px -6px rgba(138, 52, 82, 0.12);
+}
+
+.shadow-polaroid {
+  box-shadow:
+    0 1px 3px rgba(84, 34, 51, 0.06),
+    0 16px 34px -18px rgba(124, 50, 75, 0.24);
+}
+
+.shadow-polaroid-hover {
+  box-shadow:
+    0 4px 10px rgba(84, 34, 51, 0.08),
+    0 28px 50px -22px rgba(124, 50, 75, 0.34);
+}
+
+/* Subtle cotton paper texture */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(160, 96, 118, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.65) 1px, transparent 0);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* Keyframes (compositor-only: transform & opacity) */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 28px), 48vh, 0) rotate(140deg);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 28px) * -0.5), 108vh, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 104vh, 0) scale(0.85);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--heart-opacity, 0.45);
+  }
+  55% {
+    transform: translate3d(var(--drift-x, 18px), 46vh, 0) scale(1);
+  }
+  88% {
+    opacity: var(--heart-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 18px) * -0.6), -12vh, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.72) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.12) rotate(16deg);
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes screenEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: translateX(-50%) scale(0.95, 1.07) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04, 0.94) rotate(-2.5deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translateX(-50%) scale(0.97, 1.05) rotate(1deg);
+    opacity: 0.98;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.52;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateX(-50%) scale(1.12);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-50%, 0, 0) scale(0.6);
+  }
+  55% {
+    opacity: 0.38;
+    transform: translate3d(calc(-50% + var(--smoke-drift, 10px)), -26px, 0) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% - var(--smoke-drift, 6px)), -52px, 0) scale(1.7);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) rotate(0deg) scale(0.8);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--burst-x, 80px), var(--burst-y, 75vh), 0) rotate(var(--burst-rot, 480deg)) scale(1);
+  }
+}
+
+@keyframes heartShower {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--burst-x, 0px), var(--burst-y, -260px), 0) scale(var(--burst-scale, 1.15)) rotate(var(--burst-rot, 20deg));
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sealBreak {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -58%) scale(1.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -70%) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: floatPetal var(--duration, 14s) linear var(--delay, 0s) infinite;
+}
+
+.animate-heart-up {
+  animation: floatHeartUp var(--duration, 16s) linear var(--delay, 0s) infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle var(--duration, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 4.8s ease-in-out infinite;
+}
+
+.animate-screen-enter {
+  animation: screenEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-flame {
+  animation: flameFlicker 1.35s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+.animate-confetti {
+  animation: confettiFall var(--duration, 2.8s) cubic-bezier(0.16, 0.8, 0.32, 1) var(--delay, 0s) forwards;
+}
+
+.animate-heart-shower {
+  animation: heartShower var(--duration, 2.4s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-seal-break {
+  animation: sealBreak 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D envelope & card helpers */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap-open {
+  transform: rotateX(176deg);
+}
+
+.envelope-letter-card {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-petal,
+  .animate-heart-up,
+  .animate-twinkle,
+  .animate-gentle-bob,
+  .animate-flame,
+  .animate-glow,
+  .animate-smoke,
+  .animate-confetti,
+  .animate-heart-shower,
+  .animate-screen-enter,
+  .animate-card-reveal,
+  .animate-seal-break {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-petal,
+  .animate-heart-up {
+    display: none;
+  }
+}
+
+/* Utility for subtle custom scrollbars inside long modal/letter areas */
+.soft-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 83, 118, 0.28);
+  border-radius: 9999px;
+}

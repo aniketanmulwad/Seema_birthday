@@ -1,0 +1,6 @@
+{
+  "name": "A Little World for Seema",
+  "description": "A romantic, dreamy, interactive birthday surprise experience created specially for Seema.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
