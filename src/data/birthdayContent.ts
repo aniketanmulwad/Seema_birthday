@@ -40,29 +40,67 @@ export interface LittleReason {
   message: string;
 }
 
-export type UsPhotoFrameStyle = 'feature' | 'polaroid' | 'filmstrip' | 'portrait';
-
-export interface UsPhotoSlot {
+export interface WishItem {
   id: string;
-  /** Short slot number shown gently on the scrapbook frame (e.g. '01') */
   number: string;
-  /**
-   * Path to a photo inside `public/photos/`, e.g. '/photos/outing-01.jpg'.
-   * Leave as '' until you place your personal outing photos in `public/photos/`.
-   */
+  icon: 'sparkles' | 'heart' | 'star';
+  title: string;
+  description: string;
+}
+
+export type UsLetterBlockPosition = 'left' | 'right' | 'center' | 'full';
+
+export interface UsLetterBlock {
+  id: string;
+  /** Optional photo path inside public/photos/ or /src/assets/images/. Leave '' for text-only paragraph. */
+  image: string;
+  /** Short accessibility description */
+  alt: string;
+  /** Editable caption written beneath the photo */
+  caption: string;
+  /** Position of the photo relative to the paragraph text */
+  position: UsLetterBlockPosition;
+  /** Optional small date or moment heading above the paragraph */
+  label?: string;
+  /** Paragraph copy paired with this photo (or standalone letter paragraph) */
+  text: string;
+}
+
+export type UsGalleryFrameSize = 'wide' | 'portrait' | 'square' | 'compact';
+
+export interface UsMemoryPhoto {
+  id: string;
+  /** Path to a photo inside public/photos/ (e.g. '/photos/memory1-01.jpg'). Leave '' for a clean empty frame. */
   image: string;
   /** Short description of the photo (for accessibility) */
   alt: string;
-  /** Editable caption written beneath the frame */
+  /** Editable caption written beneath the photo */
   caption: string;
-  /** Optional longer memory note shown when a populated photo is opened fullscreen */
+  /** Optional longer note displayed inside the fullscreen lightbox */
   note: string;
-  /** Visual frame style inside the scrapbook collage */
-  frame: UsPhotoFrameStyle;
-  /** Subtle tilt angle in degrees (desktop scrapbook feel) */
-  tilt: number;
-  /** Optional tiny date or place stamp (e.g. 'Golden hour · Park walk') */
+  /** Editorial frame size inside the memory page gallery */
+  size: UsGalleryFrameSize;
+  /** Optional object-position focal preset for gallery framing */
+  position?: string;
+  /** Optional tiny date or place stamp (unboxed metadata) */
   stamp?: string;
+}
+
+export interface UsMemoryChapter {
+  id: string;
+  number: string;
+  title: string;
+  date: string;
+  location: string;
+  coverImage: string;
+  coverAlt: string;
+  /** Optional object-position focal preset for cover framing */
+  coverPosition?: string;
+  shortDescription: string;
+  introStory: string;
+  longStory: string;
+  closingNote: string;
+  photos: UsMemoryPhoto[];
 }
 
 export const birthdayContent = {
@@ -78,6 +116,7 @@ export const birthdayContent = {
     reasons: 'Reasons',
     letter: 'Letter',
     final: 'Finale',
+    wishes: 'Wishes',
     us: 'Us ♡',
     envelopeButtonLabel: 'Envelope',
   },
@@ -188,10 +227,10 @@ export const birthdayContent = {
     },
   ] as MemoryPhoto[],
 
-  /** Screen 4 — Little Reasons (Edit any of the 8 cards below) */
+  /** Screen 4 — Little Reasons (Edit any of the 4 cards below) */
   reasonsIntro: {
     eyebrow: 'Chapter Three',
-    heading: 'Eight Little Reasons You Mean So Much',
+    heading: 'Four Little Reasons You Mean So Much',
     subheading:
       'Tap each heart to turn it over and read a small note I wanted you to know.',
     counterOfLabel: 'of',
@@ -231,34 +270,6 @@ export const birthdayContent = {
       title: 'How steady you are',
       message:
         'Even when things get stressful or don’t go as planned, you handle them quietly and keep moving forward without losing your kindness.',
-    },
-    {
-      id: 'reason-5',
-      number: '05',
-      title: 'Your honest heart',
-      message:
-        'When you care about someone, it’s never halfway or for show. You show up genuinely, and people always feel lucky to have you in their corner.',
-    },
-    {
-      id: 'reason-6',
-      number: '06',
-      title: 'The warmth in your smile',
-      message:
-        'Whether you are dressed up for a special day or just laughing in the middle of an ordinary afternoon, you light up every photo without even trying.',
-    },
-    {
-      id: 'reason-7',
-      number: '07',
-      title: 'Your little joys',
-      message:
-        'I love how happy the simple things make you — a good song, a pretty evening sky, a thoughtful gesture. It makes life around you feel fuller.',
-    },
-    {
-      id: 'reason-8',
-      number: '08',
-      title: 'Just being yourself',
-      message:
-        'You don’t need to change a single thing to be loved or appreciated. Who you already are, Seema, is more than enough.',
     },
   ] as LittleReason[],
 
@@ -304,161 +315,288 @@ export const birthdayContent = {
     },
   },
 
+  /** Screen 7 — Three Wishes, Just for You ♡ */
+  threeWishes: {
+    openFromFinaleLabel: 'Make Your Three Wishes ♡',
+    eyebrow: 'A Little Magic · Just for Seema',
+    heading: 'Three Wishes, Just for You ♡',
+    subtitle: 'Every little wish deserves a little magic.',
+    wakeButtonLabel: 'Wake Up Your Genie',
+    tapLampHint: 'Tap the lamp to awaken your genie',
+    genieAwakeMessage: 'Your genie is here! You have three wishes waiting for you.',
+    progressHeading: 'Your Wishes',
+    progressUnitLabel: 'Wishes Sent',
+    wishCardPrefix: 'Wish',
+    wishPlaceholder: 'Write your wish here...',
+    emptyWishHint: 'Write a little wish first before sending ♡',
+    sendButtonLabel: 'Send My Wish',
+    reopenWhatsAppLabel: 'Open WhatsApp Again',
+    confirmSentLabel: "I've Sent My Wish",
+    awaitingConfirmHint: 'Once you press send in WhatsApp, confirm below.',
+    grantedStatusLabel: 'Wish Sent ♡',
+    celebrationHeading: 'Your Three Wishes Are on Their Way! ♡',
+    celebrationMessage:
+      'May every little wish in your heart find its way to happiness.',
+    reliveButtonLabel: 'Relive the Magic',
+    continueToUsLabel: 'Continue to Our Little Story ♡',
+    whatsappHeading: '✨ A New Wish from Seema ♡',
+    whatsappWishNumberLabel: 'Wish Number:',
+    whatsappBodyLabel: 'My Wish:',
+    whatsappFooter: 'Sent from: Three Wishes, Just for You ♡',
+    /**
+     * WhatsApp recipient number in international format WITHOUT '+' or spaces
+     * (e.g. '919876543210'). Leave blank to let WhatsApp prompt for a recipient.
+     * You can also update this inside Edit Website → Three Wishes.
+     */
+    whatsappNumber: '',
+    lampImage: '/src/assets/images/magic_lamp_gold_1798465388580.jpg',
+    genieImage: '/src/assets/images/genie_spirit_pastel_1798465387885.jpg',
+    wishes: [
+      {
+        id: 'wish-01',
+        number: '01',
+        icon: 'sparkles',
+        title: 'First Little Wish',
+        description:
+          'Something sweet that would make your day shine a little brighter.',
+      },
+      {
+        id: 'wish-02',
+        number: '02',
+        icon: 'heart',
+        title: 'Second Heart Wish',
+        description:
+          'A moment, surprise, or memory your heart has been dreaming of.',
+      },
+      {
+        id: 'wish-03',
+        number: '03',
+        icon: 'star',
+        title: 'Third Starry Wish',
+        description:
+          'Anything at all — big or small — you would love to see come true.',
+      },
+    ] as WishItem[],
+  },
+
   /**
    * ==========================================================================
-   *  Screen 7 — "A Little Place Called Us ♡" (Personal Outing Photo Journal)
+   *  Screen 8 — "Us ♡" Personal Memory Journal & Four Chapters
    * ==========================================================================
    *
-   *  HOW TO ADD YOUR OUTING PHOTOS:
-   *  1. Upload your outing photos into:  public/photos/
-   *     For example:  public/photos/outing-01.jpg
-   *                   public/photos/outing-02.jpg
-   *  2. In any slot below, replace `image: ''` with:
-   *       image: '/photos/outing-01.jpg',
-   *  3. Edit `caption`, `note`, `alt`, and `stamp` to match that exact moment.
-   *
-   *  HOW TO REMOVE A PHOTO SLOT:
-   *  - Simply delete that slot's `{ ... },` block from the `photos` list below.
-   *
-   *  HOW TO REARRANGE PHOTOS:
-   *  - Cut and paste any `{ ... },` block into a new position in the list.
-   *  - You can also change its `frame` between:
-   *      'feature'   (large editorial print)
-   *      'polaroid'  (classic ivory Polaroid with washi tape)
-   *      'filmstrip' (35mm film-strip row — grouped together automatically)
-   *      'portrait'  (soft matte journal print)
+   *  HOW TO ADD YOUR OWN PHOTOS LATER:
+   *  1. Place your new photos inside `public/photos/` (e.g. `meeting1-01.jpg`).
+   *  2. Open "Edit Website" → "Us & Memories", or edit this file directly,
+   *     and set `image: '/photos/meeting1-01.jpg'` on any letter block or
+   *     memory gallery slot.
+   *  3. You can add as many new photo slots to any memory chapter as you like.
    */
   littlePlaceUs: {
     openFromFinaleLabel: 'A Little Place Called Us ♡',
-    eyebrow: 'A Private Corner · Our Outing',
-    heading: 'A Little Place Called Us ♡',
-    subtitle: 'Some moments are too beautiful to stay just in memories.',
-    paragraph:
-      'These are little pieces of a day I wish I could keep forever. Every picture holds a moment, a smile and a memory that will always be special to me.',
-    journalDate: 'From the day behind the camera',
-    filmStripLabel: 'ROLL 01 · UNFORGETTABLE DAY',
-    filmStripTag: '35mm · Keepsake',
+    eyebrow: 'A Private Journal · Just Us',
+    heading: 'Our Little Story ♡',
+    subtitle: 'A quiet letter, saved photographs, and every meeting still waiting to be written.',
+    journalDate: '2026 — 2027 · A Living Keepsake',
+    letterSalutation: 'My dear Seema,',
+    letterPhoto: {
+      image: '/src/assets/images/memory_coffee_morning_1798264727334.jpg',
+      alt: 'Two warm coffee cups resting beside soft blush flowers on a wooden table',
+      caption: 'Slow mornings, good tea, and easy conversations',
+    },
+    letterClosing: 'With every quiet hope for the year ahead,',
+    letterSignature: 'Always yours ♡',
+    letterBlocks: [
+      {
+        id: 'letter-01',
+        image: '',
+        alt: '',
+        caption: '',
+        position: 'center',
+        label: 'Opening Note',
+        text: 'I wanted to keep one corner of this website that does not end when your birthday does. Something slower, softer, and ours — a journal where we can tuck away the afternoons we spend together, the small photographs nobody else gets to see, and the words I never want to lose to busy weeks.',
+      },
+      {
+        id: 'letter-02',
+        image: '',
+        alt: '',
+        caption: '',
+        position: 'center',
+        label: 'The Little Things',
+        text: 'My favourite parts of knowing you are rarely loud. They happen in quiet cafes when two cups go cold because we kept talking, in the small glances that turn into laughter, and in the way ordinary minutes suddenly feel unhurried the second you are there.',
+      },
+      {
+        id: 'letter-03',
+        image: '',
+        alt: '',
+        caption: '',
+        position: 'center',
+        label: 'Why This Page Exists',
+        text: 'Over the next year, every time we meet, walk somewhere new, share a dessert, or catch a sunset worth remembering, I want to come back to this little journal and save it here properly — not just in a crowded camera roll, but beside a few honest words about how that day felt.',
+      },
+      {
+        id: 'letter-04',
+        image: '',
+        alt: '',
+        caption: '',
+        position: 'center',
+        label: 'Looking Ahead',
+        text: 'Replace this demo letter anytime from the "Edit Website" button whenever you want to write your own words. Add a photo on the left, tuck one on the right, or leave a full-width frame right beneath a favourite paragraph.',
+      },
+      {
+        id: 'letter-05',
+        image: '',
+        alt: '',
+        caption: '',
+        position: 'center',
+        label: '',
+        text: 'Until we fill every blank page below, thank you for being the warmth inside this story. Turn gently to our four chapters whenever you want to revisit a moment — or imagine the next one.',
+      },
+    ] as UsLetterBlock[],
+    memoriesSectionEyebrow: 'Our Memories',
+    memoriesSectionHeading: 'Two Chapters to Keep',
+    memoriesSectionSubheading:
+      'Each chapter holds its own story, date, location, and growing photo gallery. Open any memory below to step inside.',
+    openMemoryLabel: 'Open Memory',
+    backToMemoriesLabel: 'Back to Our Memories',
+    previousMemoryLabel: 'Previous Memory',
+    nextMemoryLabel: 'Next Memory',
+    storySectionLabel: 'The Full Story',
+    gallerySectionLabel: 'Saved Photographs',
+    emptyPhotoHint: 'Ready for a new photo',
     photoPrefix: 'Photo',
-    emptySlotHint: 'Ready for your outing snap',
+    memoryPrefix: 'Memory',
+    chapterPrefix: 'Chapter',
+    frameSingularLabel: 'Frame',
+    framePluralLabel: 'Frames',
+    photoSlotSingularLabel: 'photo slot',
+    photoSlotPluralLabel: 'photo slots',
     playSongButtonLabel: 'Play our song ♡',
     audioPlayLabel: 'Play',
     audioPauseLabel: 'Pause',
     counterOfLabel: 'of',
     showerButtonLabel: 'Send a Heart Shower',
-    endingLine: "And if I could relive one day, I'd choose this one again. ♡",
+    endingLine: 'Here is to the memories we saved, and the ones waiting right around the corner. ♡',
     replayButtonLabel: 'Replay from the Beginning',
-    photos: [
+    memories: [
       {
-        id: 'us-01',
+        id: 'memory-01',
         number: '01',
-        image: '',
-        alt: 'Outing photograph 01',
-        caption: 'Where the day first felt like magic',
-        note: 'Add your favourite opening photograph from the outing — the frame that still takes you right back to that afternoon.',
-        frame: 'feature',
-        tilt: -0.6,
-        stamp: 'Frame 01 · Cover Print',
+        title: 'First Quiet Evening',
+        date: 'Chapter Date · Editable',
+        location: 'Our Favourite Corner',
+        coverImage: '/assets/aistudio/IMG-20261229-WA0005_1__986c36c7.jpg',
+        coverAlt: 'Seema laughing warmly outdoors in a green blouse, red and gold saree, and red alta on her hand',
+        coverPosition: '50% 58%',
+        shortDescription:
+          'Where the conversation stretched past sunset and everything felt effortlessly warm.',
+        introStory:
+          'Some evenings settle into your memory before they even finish — warm lights, unhurried laughter, and the quiet feeling that you did not want to check the clock.',
+        longStory:
+          'This is your demo story for Memory 1. Write down how the day began, what made you both laugh, the little sentence you still remember, or the song that was playing nearby.\n\nAs the year goes on, open Edit Website → Us & Memories to swap in your real photos from this meeting, add dates and locations, and keep adding as many frames as you want.',
+        closingNote: 'I still remember how easy it felt to just sit there and talk. ♡',
+        photos: [
+          {
+            id: 'm1-p1',
+            image: '/assets/aistudio/IMG-20261229-WA0010_1__fcc1332f.jpg',
+            alt: 'Black-and-white portrait of Seema smiling softly in a traditional saree and jewellery against foliage',
+            caption: 'The soft light that stayed with us',
+            note: 'Swap this image with a favourite wide shot from Memory 1 via Edit Website → Us & Memories.',
+            size: 'portrait',
+            position: '50% 58%',
+            stamp: 'Frame 01',
+          },
+          {
+            id: 'm1-p2',
+            image: '/assets/aistudio/IMG-20261229-WA0012_cd965dbc.jpg',
+            alt: 'Seema turning gently toward the camera with one hand raised beside her hair in a red and gold saree',
+            caption: 'A candid smile before anyone noticed',
+            note: 'Place your photo in public/photos/ and set its path in the editor.',
+            size: 'portrait',
+            position: '50% 80%',
+            stamp: 'Frame 02',
+          },
+          {
+            id: 'm1-p3',
+            image: '/assets/aistudio/IMG-20261229-WA0009_f98e9ea7.jpg',
+            alt: 'Seema smiling warmly in a green blouse and red brocade saree with folded hands showing red alta',
+            caption: 'The small detail worth saving',
+            note: 'Every little detail from that evening belongs right here.',
+            size: 'portrait',
+            position: '50% 65%',
+            stamp: 'Frame 03',
+          },
+          {
+            id: 'm1-p4',
+            image: '/assets/aistudio/IMG-20261229-WA0007_0200d287.jpg',
+            alt: 'Full-length portrait of Seema standing outdoors in a green blouse and red and gold saree',
+            caption: 'One last glance before heading home',
+            note: 'You can add even more photo slots inside this chapter anytime.',
+            size: 'portrait',
+            position: '50% 80%',
+            stamp: 'Frame 04',
+          },
+        ],
       },
       {
-        id: 'us-02',
+        id: 'memory-02',
         number: '02',
-        image: '',
-        alt: 'Outing photograph 02',
-        caption: 'The smile I caught before you noticed',
-        note: 'A candid click from the day we spent walking, talking, and losing track of time.',
-        frame: 'polaroid',
-        tilt: 2.1,
-        stamp: 'Frame 02',
+        title: 'Sunlight & Slow Walks',
+        date: 'Chapter Date · Editable',
+        location: 'Afternoon Outing',
+        coverImage: '/assets/aistudio/IMG-20260921-WA0041_d622f227.jpg',
+        coverAlt: 'Seema standing beside a carved stone temple wearing a dark green floral embroidered salwar suit',
+        coverPosition: '50% 100%',
+        shortDescription:
+          'Golden hour light, nowhere we had to rush to, and the happiest kind of quiet.',
+        introStory:
+          'An afternoon that felt like a deep breath — sunlight through the trees, warm air, and simple conversations that carried us further than planned.',
+        longStory:
+          'Use Memory 2 for your next outing, coffee date, or weekend walk together. You can write a single paragraph or break it into several paragraphs by pressing Enter twice.\n\nEverything saved inside Edit Website stays in your browser draft and can be exported as JSON whenever you are ready to publish updates.',
+        closingNote: 'Good company turns any simple afternoon into a keepsake. ♡',
+        photos: [
+          {
+            id: 'm2-p1',
+            image: '/assets/aistudio/IMG-20260921-WA0029_f2819666.jpg',
+            alt: 'Seema turning to smile warmly beside carved stone temple architecture in a dark green embroidered dupatta',
+            caption: 'Golden light across the whole afternoon',
+            note: 'Replace with your favourite cover moment from Memory 2.',
+            size: 'portrait',
+            position: '50% 80%',
+            stamp: 'Frame 01',
+          },
+          {
+            id: 'm2-p2',
+            image: '/assets/aistudio/IMG-20260921-WA0028_ab024555.jpg',
+            alt: 'Seema smiling softly while gently holding her dark green floral embroidered dupatta in front of carved temple stonework',
+            caption: 'Coffee, snacks, and shared laughter',
+            note: 'Ready for a candid photograph from this outing.',
+            size: 'portrait',
+            position: '50% 95%',
+            stamp: 'Frame 02',
+          },
+          {
+            id: 'm2-p3',
+            image: '/assets/aistudio/IMG-20261229-WA0015_3adadf59.jpg',
+            alt: 'Seema smiling beside ancient carved temple tiers, gently touching her earring in a dark green floral salwar suit',
+            caption: 'Paused right in the middle of a story',
+            note: 'Add a caption that brings you straight back to the moment.',
+            size: 'portrait',
+            position: '50% 80%',
+            stamp: 'Frame 03',
+          },
+          {
+            id: 'm2-p4',
+            image: '/assets/aistudio/IMG-20261229-WA0014_4247b1a3.jpg',
+            alt: 'Close three-quarter portrait of Seema smiling softly beside carved temple stone wearing a dark green floral suit',
+            caption: 'Our favourite walk back',
+            note: 'A calm frame to close this sunlit afternoon.',
+            size: 'portrait',
+            position: '50% 80%',
+            stamp: 'Frame 04',
+          },
+        ],
       },
-      {
-        id: 'us-03',
-        number: '03',
-        image: '',
-        alt: 'Outing photograph 03',
-        caption: 'Soft light & unhurried laughter',
-        note: 'Every quiet pause between conversations deserved to be saved somewhere safe.',
-        frame: 'polaroid',
-        tilt: -1.8,
-        stamp: 'Frame 03',
-      },
-      {
-        id: 'us-04',
-        number: '04',
-        image: '',
-        alt: 'Outing photograph 04',
-        caption: 'Frame one — just starting out',
-        note: 'First frame on the mini film strip from our outing.',
-        frame: 'filmstrip',
-        tilt: 0,
-        stamp: '04A',
-      },
-      {
-        id: 'us-05',
-        number: '05',
-        image: '',
-        alt: 'Outing photograph 05',
-        caption: 'Frame two — halfway to golden hour',
-        note: 'Middle frame on the mini film strip from our outing.',
-        frame: 'filmstrip',
-        tilt: 0,
-        stamp: '05A',
-      },
-      {
-        id: 'us-06',
-        number: '06',
-        image: '',
-        alt: 'Outing photograph 06',
-        caption: 'Frame three — my favourite look back',
-        note: 'Final frame on the mini film strip from our outing.',
-        frame: 'filmstrip',
-        tilt: 0,
-        stamp: '06A',
-      },
-      {
-        id: 'us-07',
-        number: '07',
-        image: '',
-        alt: 'Outing photograph 07',
-        caption: 'Stillness before the sun dipped low',
-        note: 'A calm portrait taken when the light turned warm and soft.',
-        frame: 'portrait',
-        tilt: -1.4,
-        stamp: 'Frame 07',
-      },
-      {
-        id: 'us-08',
-        number: '08',
-        image: '',
-        alt: 'Outing photograph 08',
-        caption: 'A detail I never want to forget',
-        note: 'The tiny moments from that day always stay the longest.',
-        frame: 'polaroid',
-        tilt: 1.9,
-        stamp: 'Frame 08',
-      },
-      {
-        id: 'us-09',
-        number: '09',
-        image: '',
-        alt: 'Outing photograph 09',
-        caption: 'Golden light all around you',
-        note: 'One more large favourite photograph from behind my camera.',
-        frame: 'feature',
-        tilt: 0.7,
-        stamp: 'Frame 09 · Feature Print',
-      },
-      {
-        id: 'us-10',
-        number: '10',
-        image: '',
-        alt: 'Outing photograph 10',
-        caption: 'The last click before heading home',
-        note: 'The frame that closes this little chapter — until our next outing.',
-        frame: 'portrait',
-        tilt: -1.2,
-        stamp: 'Frame 10',
-      },
-    ] as UsPhotoSlot[],
+    ] as UsMemoryChapter[],
   },
 };
 

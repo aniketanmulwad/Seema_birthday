@@ -5,6 +5,7 @@ export type ScreenId =
   | 'reasons'
   | 'letter'
   | 'final'
+  | 'wishes'
   | 'us';
 
 export const EXPERIENCE_NAV: { id: ScreenId; label: string }[] = [
@@ -13,5 +14,6 @@ export const EXPERIENCE_NAV: { id: ScreenId; label: string }[] = [
   { id: 'reasons', label: 'Reasons' },
   { id: 'letter', label: 'Letter' },
   { id: 'final', label: 'Finale' },
+  { id: 'wishes', label: 'Wishes' },
   { id: 'us', label: 'Us ♡' },
 ];

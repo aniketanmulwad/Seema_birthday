@@ -1,15 +1,18 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowRight,
   Camera,
   ChevronLeft,
   ChevronRight,
   Heart,
-  Music,
+  Maximize2,
+  Play,
   RotateCcw,
   X,
 } from 'lucide-react';
 import { useBirthdayContent } from '../../context/ContentContext';
-import { UsPhotoSlot } from '../../data/birthdayContent';
+import { UsGalleryFrameSize, UsLetterBlock, UsMemoryPhoto } from '../../data/birthdayContent';
 import { ScreenId } from '../../types';
 
 interface LittlePlaceUsScreenProps {
@@ -18,123 +21,207 @@ interface LittlePlaceUsScreenProps {
   isPreview?: boolean;
   showPlaySongFallback?: boolean;
   onPlaySong?: () => void;
+  activeMemoryId?: string | null;
+  onActiveMemoryChange?: (id: string | null) => void;
 }
 
-/** Delicate pressed botanical sprig SVG used as quiet scrapbook ornament */
-const BotanicalSprig: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg
-    viewBox="0 0 120 70"
-    fill="none"
+interface LightboxItem {
+  id: string;
+  image: string;
+  alt: string;
+  caption: string;
+  note?: string;
+  stamp?: string;
+}
+
+const BotanicalDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div
+    className={`flex items-center justify-center gap-3 text-[#c97e95] ${className}`}
     aria-hidden="true"
-    className={className}
   >
-    <path
-      d="M8 62C30 48 58 34 108 14"
-      stroke="#c795a5"
-      strokeWidth="1.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M36 47C30 38 30 28 38 22C44 30 44 40 36 47Z"
-      fill="#f5d5e0"
-      fillOpacity="0.65"
-      stroke="#c795a5"
-      strokeWidth="0.9"
-    />
-    <path
-      d="M52 38C60 44 68 44 76 38C68 32 60 32 52 38Z"
-      fill="#fae7ee"
-      fillOpacity="0.8"
-      stroke="#c795a5"
-      strokeWidth="0.9"
-    />
-    <path
-      d="M72 28C68 18 72 10 80 6C84 15 80 23 72 28Z"
-      fill="#f2c8d7"
-      fillOpacity="0.7"
-      stroke="#c795a5"
-      strokeWidth="0.9"
-    />
-    <circle cx="106" cy="14" r="5" fill="#f7d3df" stroke="#c795a5" strokeWidth="0.9" />
-    <circle cx="106" cy="14" r="1.8" fill="#d987a2" />
-    <circle cx="91" cy="21" r="2.2" fill="#e8c39b" fillOpacity="0.8" />
-    <circle cx="24" cy="53" r="1.8" fill="#e5b3c4" />
-  </svg>
+    <span className="h-px w-12 bg-gradient-to-r from-transparent via-[#e2b6c3] to-[#d69aac] sm:w-20" />
+    <svg
+      width="28"
+      height="16"
+      viewBox="0 0 28 16"
+      fill="none"
+      className="shrink-0 opacity-85"
+    >
+      <path
+        d="M14 14C14 9.5 10.5 6 5 5C6.2 9.5 9.6 12.6 14 14Z"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="rgba(244, 206, 218, 0.45)"
+      />
+      <path
+        d="M14 14C14 9.5 17.5 6 23 5C21.8 9.5 18.4 12.6 14 14Z"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="rgba(244, 206, 218, 0.45)"
+      />
+      <path
+        d="M14 14V2.5"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+      />
+      <circle cx="14" cy="2.5" r="1.4" fill="#d6b17e" />
+    </svg>
+    <span className="h-px w-12 bg-gradient-to-l from-transparent via-[#e2b6c3] to-[#d69aac] sm:w-20" />
+  </div>
 );
 
-/** Reusable scrapbook photo media (renders real photo if assigned, else warm paper mount) */
-const ScrapbookMedia: React.FC<{
-  slot: UsPhotoSlot;
+interface JournalPhotoProps {
+  src: string;
+  alt: string;
   aspectClass: string;
-  compact?: boolean;
-  photoPrefix: string;
-  emptySlotHint: string;
-}> = ({ slot, aspectClass, compact = false, photoPrefix, emptySlotHint }) => {
-  const [hasError, setHasError] = useState(false);
-  const trimmedSrc = slot.image.trim();
-  const showImage = Boolean(trimmedSrc) && !hasError;
+  emptyHint: string;
+  label?: string;
+  imgClassName?: string;
+  loading?: 'lazy' | 'eager';
+}
 
-  useEffect(() => {
-    setHasError(false);
-  }, [trimmedSrc]);
+const JournalPhoto: React.FC<JournalPhotoProps> = ({
+  src,
+  alt,
+  aspectClass,
+  emptyHint,
+  label,
+  imgClassName = '',
+  loading = 'lazy',
+}) => {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const trimmed = src.trim();
+  const showImage = Boolean(trimmed) && failedSrc !== trimmed;
 
-  if (showImage) {
-    return (
-      <div className={`relative w-full overflow-hidden bg-[#f7eae8] ${aspectClass}`}>
-        <img
-          src={trimmedSrc}
-          alt={slot.alt}
-          referrerPolicy="no-referrer"
-          onError={() => setHasError(true)}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      </div>
-    );
-  }
-
-  // Refined empty scrapbook photo-mount waiting for an outing photograph
   return (
     <div
-      className={`paper-grain relative flex w-full flex-col items-center justify-center overflow-hidden border border-dashed border-[#dfc0c8] bg-gradient-to-br from-[#fffaf8] via-[#fcf2f0] to-[#f8e6ea] p-4 text-center ${aspectClass}`}
+      className={`relative w-full overflow-hidden rounded-[2px] bg-[#f8eff1] ${aspectClass}`}
     >
-      {/* Subtle corner photo-mount ticks */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-[#d7adb9]"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-[#d7adb9]"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b border-l border-[#d7adb9]"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 bottom-2.5 h-3.5 w-3.5 border-r border-b border-[#d7adb9]"
-      />
-
-      <Camera
-        className={`${compact ? 'mb-1.5 h-4 w-4' : 'mb-2.5 h-6 w-6'} text-[#c28397]`}
-        strokeWidth={1.35}
-        aria-hidden="true"
-      />
-      <p
-        className={`font-serif ${
-          compact ? 'text-base' : 'text-xl sm:text-2xl'
-        } font-medium italic text-[#6d4551]`}
-      >
-        {photoPrefix} {slot.number}
-      </p>
-      {!compact && (
-        <p className="mt-1 text-[11px] tracking-[0.14em] text-[#9b717d] uppercase">
-          {emptySlotHint}
-        </p>
+      {showImage ? (
+        <img
+          src={trimmed}
+          alt={alt || label || 'Saved photograph'}
+          referrerPolicy="no-referrer"
+          loading={loading}
+          onError={() => setFailedSrc(trimmed)}
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${imgClassName}`}
+        />
+      ) : (
+        <div className="paper-grain relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#fdf8f9] via-[#f9eff2] to-[#f4e4e9] px-5 text-center">
+          {/* Delicate photo corner ticks */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#cfa0ae]/70"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#cfa0ae]/70"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#cfa0ae]/70"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#cfa0ae]/70"
+          />
+          <Camera className="mb-2.5 h-5 w-5 text-[#be7d91]" strokeWidth={1.5} />
+          <p className="font-hand text-xl leading-tight text-[#8f4c62] sm:text-[22px]">
+            {emptyHint}
+          </p>
+          {label && (
+            <p className="mt-1 text-[11px] tracking-[0.14em] text-[#a0707f] uppercase tabular-nums">
+              {label}
+            </p>
+          )}
+        </div>
       )}
     </div>
   );
 };
+
+function getGalleryAspectClass(size: UsGalleryFrameSize): string {
+  switch (size) {
+    case 'wide':
+      return 'aspect-[16/10] sm:aspect-[16/9]';
+    case 'portrait':
+      return 'aspect-[4/5]';
+    case 'compact':
+      return 'aspect-[4/3]';
+    case 'square':
+    default:
+      return 'aspect-square';
+  }
+}
+
+function computeGallerySpans(photos: UsMemoryPhoto[]): string[] {
+  const spans: string[] = new Array(photos.length).fill('md:col-span-6');
+  let i = 0;
+
+  while (i < photos.length) {
+    const current = photos[i];
+    if (current.size === 'wide') {
+      spans[i] = 'md:col-span-12';
+      i += 1;
+      continue;
+    }
+
+    const next = photos[i + 1];
+    if (next && next.size !== 'wide') {
+      // Check for a harmonious portrait + compact/square row
+      if (current.size === 'portrait' && next.size === 'compact') {
+        spans[i] = 'md:col-span-5';
+        spans[i + 1] = 'md:col-span-7';
+      } else if (current.size === 'compact' && next.size === 'portrait') {
+        spans[i] = 'md:col-span-7';
+        spans[i + 1] = 'md:col-span-5';
+      } else {
+        spans[i] = 'md:col-span-6';
+        spans[i + 1] = 'md:col-span-6';
+      }
+      i += 2;
+      continue;
+    }
+
+    // Single trailing non-wide item centers gracefully with no orphaned void
+    spans[i] =
+      current.size === 'portrait'
+        ? 'md:col-span-6 md:col-start-4'
+        : 'md:col-span-8 md:col-start-3';
+    i += 1;
+  }
+
+  return spans;
+}
+
+function formatMetaParts(...parts: (string | undefined)[]): string {
+  return parts
+    .map((p) => (p ?? '').trim())
+    .filter(Boolean)
+    .join(' · ');
+}
+
+const COVER_POSITION_CLASSES: Record<string, string> = {
+  '50% 0%': 'object-top',
+  '50% 20%': 'object-[50%_20%]',
+  '50% 35%': 'object-[50%_35%]',
+  '50% 50%': 'object-center',
+  '50% 58%': 'object-[50%_58%]',
+  '50% 65%': 'object-[50%_65%]',
+  '50% 80%': 'object-[50%_80%]',
+  '50% 95%': 'object-[50%_95%]',
+  '50% 100%': 'object-bottom',
+};
+
+function getCoverPositionClass(position?: string): string {
+  if (!position) return 'object-center';
+  return COVER_POSITION_CLASSES[position.trim()] ?? 'object-center';
+}
 
 export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
   onNavigate,
@@ -142,510 +229,817 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
   isPreview = false,
   showPlaySongFallback = false,
   onPlaySong,
+  activeMemoryId,
+  onActiveMemoryChange,
 }) => {
-  const { content: birthdayContent } = useBirthdayContent();
-  const { littlePlaceUs } = birthdayContent;
-  const photos = littlePlaceUs.photos;
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const { content } = useBirthdayContent();
+  const us = content.littlePlaceUs;
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const selectedPhoto =
-    selectedIndex !== null ? photos[selectedIndex] : null;
+  const [internalMemoryId, setInternalMemoryId] = useState<string | null>(null);
+  const isControlled = activeMemoryId !== undefined;
+  const currentMemoryId = isControlled ? activeMemoryId : internalMemoryId;
 
-  // Group consecutive filmstrip items into one cohesive 35mm strip block
-  const renderBlocks = useMemo(() => {
-    const blocks: Array<
-      | { type: 'single'; slot: UsPhotoSlot; index: number }
-      | { type: 'filmstrip'; items: Array<{ slot: UsPhotoSlot; index: number }> }
-    > = [];
+  const [lightboxItems, setLightboxItems] = useState<LightboxItem[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-    photos.forEach((slot, index) => {
-      if (slot.frame === 'filmstrip') {
-        const prev = blocks[blocks.length - 1];
-        if (prev && prev.type === 'filmstrip') {
-          prev.items.push({ slot, index });
-        } else {
-          blocks.push({ type: 'filmstrip', items: [{ slot, index }] });
-        }
+  const memories = us.memories ?? [];
+  const selectedMemoryIndex = useMemo(() => {
+    if (!currentMemoryId) return -1;
+    return memories.findIndex((m) => m.id === currentMemoryId);
+  }, [currentMemoryId, memories]);
+
+  const selectedMemory =
+    selectedMemoryIndex >= 0 ? memories[selectedMemoryIndex] : null;
+
+  const setMemoryId = useCallback(
+    (id: string | null) => {
+      if (isControlled) {
+        onActiveMemoryChange?.(id);
       } else {
-        blocks.push({ type: 'single', slot, index });
+        setInternalMemoryId(id);
+        onActiveMemoryChange?.(id);
       }
-    });
+      setLightboxIndex(null);
 
-    return blocks;
-  }, [photos]);
+      // Scroll smoothly to top of the journal (works both inside main page & editor preview)
+      if (isPreview) {
+        containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [isControlled, isPreview, onActiveMemoryChange]
+  );
 
+  // If the currently viewed memory was removed in the editor, return cleanly to main letter
   useEffect(() => {
-    if (selectedIndex === null) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedIndex(null);
-      if (e.key === 'ArrowRight') {
-        setSelectedIndex((prev) =>
-          prev === null ? null : (prev + 1) % photos.length
-        );
+    if (currentMemoryId && selectedMemoryIndex === -1) {
+      if (isControlled) {
+        onActiveMemoryChange?.(null);
+      } else {
+        setInternalMemoryId(null);
       }
-      if (e.key === 'ArrowLeft') {
-        setSelectedIndex((prev) =>
-          prev === null ? null : (prev - 1 + photos.length) % photos.length
+    }
+  }, [currentMemoryId, isControlled, onActiveMemoryChange, selectedMemoryIndex]);
+
+  // Single top Polaroid letter photo for Lightbox
+  const openLetterTopLightbox = () => {
+    const photo = us.letterPhoto;
+    if (!photo) return;
+    setLightboxItems([
+      {
+        id: 'letter-top-photo',
+        image: photo.image,
+        alt: photo.alt || photo.caption || us.letterSalutation || 'Letter photograph',
+        caption: photo.caption || '',
+        stamp: us.heading,
+      },
+    ]);
+    setLightboxIndex(0);
+  };
+
+  const openMemoryLightbox = (photoIndex: number, includeCover = false) => {
+    if (!selectedMemory) return;
+    const galleryItems: LightboxItem[] = selectedMemory.photos.map((photo, idx) => ({
+      id: photo.id,
+      image: photo.image,
+      alt: photo.alt || photo.caption || `${selectedMemory.title} photo ${idx + 1}`,
+      caption: photo.caption,
+      note: photo.note,
+      stamp: photo.stamp || `${us.photoPrefix} ${String(idx + 1).padStart(2, '0')}`,
+    }));
+
+    if (includeCover && selectedMemory.coverImage.trim()) {
+      const existingIdx = galleryItems.findIndex(
+        (item) => item.image.trim() === selectedMemory.coverImage.trim()
+      );
+      if (existingIdx >= 0) {
+        setLightboxItems(galleryItems);
+        setLightboxIndex(existingIdx);
+        return;
+      }
+      setLightboxItems([
+        {
+          id: `${selectedMemory.id}-cover`,
+          image: selectedMemory.coverImage,
+          alt: selectedMemory.coverAlt || selectedMemory.title,
+          caption: selectedMemory.title,
+          note: selectedMemory.introStory,
+          stamp: formatMetaParts(
+            `${us.memoryPrefix} ${selectedMemory.number}`,
+            selectedMemory.date
+          ),
+        },
+        ...galleryItems,
+      ]);
+      setLightboxIndex(0);
+      return;
+    }
+
+    setLightboxItems(galleryItems);
+    setLightboxIndex(photoIndex);
+  };
+
+  // Keyboard controls for Lightbox
+  useEffect(() => {
+    if (lightboxIndex === null || lightboxItems.length === 0) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % lightboxItems.length
+        );
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + lightboxItems.length) % lightboxItems.length
         );
       }
     };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [selectedIndex, photos.length]);
 
-  const goPrev = () => {
-    setSelectedIndex((prev) =>
-      prev === null ? null : (prev - 1 + photos.length) % photos.length
-    );
-  };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex, lightboxItems.length]);
 
-  const goNext = () => {
-    setSelectedIndex((prev) =>
-      prev === null ? null : (prev + 1) % photos.length
-    );
-  };
+  const activeLightboxItem =
+    lightboxIndex !== null ? lightboxItems[lightboxIndex] ?? null : null;
 
-  const renderSingleFrame = (
-    slot: UsPhotoSlot,
-    index: number,
-    desktopSpanClass: string
-  ) => {
-    if (slot.frame === 'feature') {
-      return (
-        <div
-          key={slot.id}
-          className={`md:col-span-2 ${desktopSpanClass}`}
-        >
-          <button
-            type="button"
-            onClick={() => setSelectedIndex(index)}
-            style={{ '--tilt': `${slot.tilt}deg` } as React.CSSProperties}
-            className="group paper-grain shadow-keepsake relative flex w-full cursor-pointer flex-col rounded-[14px] border border-[#ecd7dc] bg-[#fffdfc] p-4 pb-6 text-left transition-all duration-300 hover:shadow-[0_28px_60px_-24px_rgba(130,54,78,0.28)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] sm:p-5 sm:pb-7 lg:[transform:rotate(var(--tilt))] lg:hover:[transform:rotate(0deg)_translateY(-4px)]"
-          >
-            {/* Vintage triangular corner photo mounts */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-2 left-2 z-10 h-5 w-5 border-t-2 border-l-2 border-[#d8b79e]/70"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-2 right-2 z-10 h-5 w-5 border-t-2 border-r-2 border-[#d8b79e]/70"
-            />
-            <ScrapbookMedia
-              slot={slot}
-              aspectClass="aspect-[4/3] rounded-[6px]"
-              photoPrefix={littlePlaceUs.photoPrefix}
-              emptySlotHint={littlePlaceUs.emptySlotHint}
-            />
-            <div className="mt-4 flex flex-col justify-between gap-1.5 px-1 sm:flex-row sm:items-baseline">
-              <p
-                className="text-[26px] leading-tight text-[#3a1d27] sm:text-[29px]"
-                style={{ fontFamily: 'var(--font-hand)' }}
-              >
-                {slot.caption}
-              </p>
-              {slot.stamp && (
-                <span className="text-[11px] font-medium tracking-[0.14em] text-[#9b717d] uppercase whitespace-nowrap shrink-0 tabular-nums">
-                  {slot.stamp}
-                </span>
-              )}
-            </div>
-          </button>
-        </div>
-      );
-    }
+  const renderLetterBlock = (block: UsLetterBlock) => {
+    const labelText = (block.label ?? '').trim();
 
-    if (slot.frame === 'portrait') {
-      return (
-        <div
-          key={slot.id}
-          className={`md:col-span-1 ${desktopSpanClass}`}
-        >
-          <button
-            type="button"
-            onClick={() => setSelectedIndex(index)}
-            style={{ '--tilt': `${slot.tilt}deg` } as React.CSSProperties}
-            className="group paper-grain shadow-keepsake relative flex w-full cursor-pointer flex-col rounded-[16px] border border-[#ebd7d1] bg-[#fffbfa] p-4 pb-6 text-left transition-all duration-300 hover:shadow-[0_26px_54px_-22px_rgba(130,54,78,0.26)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] sm:p-5 sm:pb-7 lg:[transform:rotate(var(--tilt))] lg:hover:[transform:rotate(0deg)_translateY(-4px)]"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 right-8 h-5 w-16 rotate-[2deg] rounded-[2px] border border-white/60 bg-[#efd9d1]/75 backdrop-blur-[1px]"
-            />
-            <ScrapbookMedia
-              slot={slot}
-              aspectClass="aspect-[4/5] rounded-[8px]"
-              photoPrefix={littlePlaceUs.photoPrefix}
-              emptySlotHint={littlePlaceUs.emptySlotHint}
-            />
-            <div className="mt-4 px-1">
-              {slot.stamp && (
-                <p className="text-[11px] font-medium tracking-[0.14em] text-[#9b717d] uppercase tabular-nums">
-                  {slot.stamp}
-                </p>
-              )}
-              <p
-                className="mt-1 text-[25px] leading-snug text-[#3a1d27]"
-                style={{ fontFamily: 'var(--font-hand)' }}
-              >
-                {slot.caption}
-              </p>
-            </div>
-          </button>
-        </div>
-      );
-    }
-
-    // Default: classic ivory Polaroid with translucent blush washi tape
     return (
       <div
-        key={slot.id}
-        className={`md:col-span-1 ${desktopSpanClass}`}
+        key={block.id}
+        className="mx-auto max-w-[64ch] space-y-2.5 text-center sm:text-left"
       >
-        <button
-          type="button"
-          onClick={() => setSelectedIndex(index)}
-          style={{ '--tilt': `${slot.tilt}deg` } as React.CSSProperties}
-          className="group paper-grain shadow-polaroid hover:shadow-polaroid-hover relative flex w-full cursor-pointer flex-col rounded-[6px] border border-[#f0dce3] bg-white p-3.5 pb-6 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] sm:p-4 sm:pb-7 lg:[transform:rotate(var(--tilt))] lg:hover:[transform:rotate(0deg)_translateY(-5px)]"
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-1.5deg] rounded-[2px] border border-white/50 bg-[#f7d9e3]/75 backdrop-blur-[2px]"
-          />
-          <ScrapbookMedia
-            slot={slot}
-            aspectClass="aspect-[4/4] rounded-[3px]"
-            photoPrefix={littlePlaceUs.photoPrefix}
-            emptySlotHint={littlePlaceUs.emptySlotHint}
-          />
-          <div className="mt-4 px-1 text-center">
-            <p
-              className="text-[25px] leading-snug text-[#3a1d27]"
-              style={{ fontFamily: 'var(--font-hand)' }}
-            >
-              {slot.caption}
-            </p>
-            {slot.stamp && (
-              <p className="mt-1 text-[11px] font-medium tracking-[0.16em] text-[#9b717d] uppercase tabular-nums">
-                {slot.stamp}
-              </p>
-            )}
-          </div>
-        </button>
+        {labelText && (
+          <p className="text-[11px] font-medium tracking-[0.22em] text-[#a66076] uppercase">
+            {labelText}
+          </p>
+        )}
+        <p className="whitespace-pre-line font-serif text-[19px] leading-[1.82] text-[#45232f] sm:text-[21px]">
+          {block.text}
+        </p>
       </div>
     );
   };
 
-  // Pre-compute desktop column spans so pairs fill 12 columns seamlessly
-  const getDesktopSpans = () => {
-    const spans = new Map<string, string>();
-    let i = 0;
-    while (i < renderBlocks.length) {
-      const curr = renderBlocks[i];
-      if (curr.type === 'filmstrip') {
-        i += 1;
-        continue;
-      }
-      const next = renderBlocks[i + 1];
-      if (!next || next.type === 'filmstrip') {
-        spans.set(
-          curr.slot.id,
-          curr.slot.frame === 'feature'
-            ? 'lg:col-start-2 lg:col-span-10'
-            : 'lg:col-start-4 lg:col-span-6'
-        );
-        i += 1;
-      } else {
-        if (curr.slot.frame === 'feature' && next.slot.frame !== 'feature') {
-          spans.set(curr.slot.id, 'lg:col-span-7');
-          spans.set(next.slot.id, 'lg:col-span-5');
-        } else if (curr.slot.frame !== 'feature' && next.slot.frame === 'feature') {
-          spans.set(curr.slot.id, 'lg:col-span-5');
-          spans.set(next.slot.id, 'lg:col-span-7');
-        } else {
-          spans.set(curr.slot.id, 'lg:col-span-6');
-          spans.set(next.slot.id, 'lg:col-span-6');
-        }
-        i += 2;
-      }
-    }
-    return spans;
-  };
+  // Dedicated Individual Memory Chapter View
+  if (selectedMemory) {
+    const prevIndex = (selectedMemoryIndex - 1 + memories.length) % memories.length;
+    const nextIndex = (selectedMemoryIndex + 1) % memories.length;
+    const prevMemory = memories[prevIndex];
+    const nextMemory = memories[nextIndex];
+    const spans = computeGallerySpans(selectedMemory.photos);
+    const storyParagraphs = selectedMemory.longStory
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean);
 
-  const desktopSpans = getDesktopSpans();
+    return (
+      <div
+        ref={containerRef}
+        className="animate-screen-enter relative min-h-[calc(100svh-72px)] px-4 pt-6 pb-24 sm:px-6 md:px-10 md:pt-10"
+      >
+        <div className="mx-auto max-w-5xl space-y-12 md:space-y-16">
+          {/* Top Chapter Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#edd9df] pb-5">
+            <button
+              type="button"
+              onClick={() => setMemoryId(null)}
+              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e6c5cf] bg-white/85 px-4 py-2 text-sm font-medium text-[#7b3149] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white whitespace-nowrap"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>{us.backToMemoriesLabel}</span>
+            </button>
 
-  return (
-    <section
-      className="animate-screen-enter relative z-10 px-5 py-12 sm:px-8 sm:py-16"
-      style={{
-        background:
-          'linear-gradient(180deg, rgba(255,250,247,0.45) 0%, rgba(252,240,243,0.52) 55%, rgba(255,252,250,0.6) 100%)',
-      }}
-    >
-      <div className="mx-auto max-w-5xl">
-        {/* Editorial Scrapbook Header */}
-        <header className="relative mx-auto mb-14 max-w-2xl text-center sm:mb-20">
-          <div className="mb-5 flex items-center justify-center gap-4">
-            <BotanicalSprig className="hidden h-9 w-16 opacity-80 sm:block" />
-            <p className="text-xs font-medium tracking-[0.24em] text-[#9b6073] uppercase">
-              {littlePlaceUs.eyebrow}
+            <p className="text-xs font-medium tracking-[0.2em] text-[#9b5e72] uppercase tabular-nums">
+              {`${us.memoryPrefix} ${selectedMemory.number} ${us.counterOfLabel} ${String(
+                memories.length
+              ).padStart(2, '0')}`}
             </p>
-            <BotanicalSprig className="hidden h-9 w-16 -scale-x-100 opacity-80 sm:block" />
           </div>
 
-          <h1
-            className="mb-4 font-serif text-[clamp(2.55rem,6vw,4.35rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#3a1d27]"
-            style={{ textWrap: 'balance' }}
-          >
-            {littlePlaceUs.heading}
-          </h1>
+          {/* Editorial Chapter Header + Featured Print */}
+          <header className="space-y-8 text-center">
+            <div className="mx-auto max-w-2xl space-y-4">
+              <p className="text-xs font-medium tracking-[0.2em] text-[#a45c73] uppercase tabular-nums">
+                {formatMetaParts(
+                  `${us.chapterPrefix} ${selectedMemory.number}`,
+                  selectedMemory.date,
+                  selectedMemory.location
+                )}
+              </p>
+              <h1 className="font-serif text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.08] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
+                {selectedMemory.title}
+              </h1>
+              {selectedMemory.introStory.trim() && (
+                <p className="mx-auto max-w-[58ch] font-serif text-xl leading-[1.68] text-[#663d4b] italic sm:text-[22px]">
+                  {selectedMemory.introStory}
+                </p>
+              )}
+            </div>
 
-          <p
-            className="mb-7 text-[26px] leading-snug text-[#c95376] sm:text-[30px]"
-            style={{ fontFamily: 'var(--font-hand)' }}
+            {/* Featured Cover Frame */}
+            <div className="mx-auto max-w-md sm:max-w-lg">
+              <button
+                type="button"
+                onClick={() => openMemoryLightbox(0, true)}
+                aria-label={`Open featured photo for ${selectedMemory.title}`}
+                className="group block w-full cursor-pointer rounded-[4px] border border-[#eedbe1] bg-white p-2.5 shadow-keepsake transition-all duration-300 hover:shadow-polaroid-hover sm:p-4"
+              >
+                <div className="relative overflow-hidden">
+                  <JournalPhoto
+                    src={selectedMemory.coverImage}
+                    alt={selectedMemory.coverAlt || selectedMemory.title}
+                    aspectClass="aspect-[4/5]"
+                    emptyHint={us.emptyPhotoHint}
+                    label={`${us.memoryPrefix} ${selectedMemory.number}`}
+                    imgClassName={getCoverPositionClass(selectedMemory.coverPosition)}
+                    loading="eager"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/88 text-[#8f304d] opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100"
+                  >
+                    <Maximize2 className="h-4 w-4" />
+                  </span>
+                </div>
+              </button>
+            </div>
+          </header>
+
+          {/* Dynamic Multi-Size Photo Gallery */}
+          <section className="space-y-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#edd9df] pb-3">
+              <h2 className="font-serif text-2xl font-medium text-[#3a1d27] sm:text-3xl">
+                {us.gallerySectionLabel}
+              </h2>
+              <p className="text-xs font-medium tracking-[0.18em] text-[#9b5e72] uppercase tabular-nums">
+                {selectedMemory.photos.length}{' '}
+                {selectedMemory.photos.length === 1
+                  ? us.frameSingularLabel
+                  : us.framePluralLabel}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 md:grid-cols-12">
+              {selectedMemory.photos.map((photo, idx) => {
+                const slotNum = String(idx + 1).padStart(2, '0');
+                const metaLine = formatMetaParts(
+                  photo.stamp || `${us.photoPrefix} ${slotNum}`
+                );
+
+                return (
+                  <figure key={photo.id} className={spans[idx]}>
+                    <button
+                      type="button"
+                      onClick={() => openMemoryLightbox(idx, false)}
+                      aria-label={`Open ${photo.caption || `photo ${slotNum}`}`}
+                      className="group block w-full cursor-pointer rounded-[3px] border border-[#eedbe1] bg-white p-2.5 pb-4 text-left shadow-polaroid transition-all duration-300 hover:-translate-y-0.5 hover:shadow-polaroid-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] sm:p-3 sm:pb-5"
+                    >
+                      <div className="relative overflow-hidden">
+                        <JournalPhoto
+                          src={photo.image}
+                          alt={photo.alt || photo.caption || `${selectedMemory.title} frame ${slotNum}`}
+                          aspectClass={getGalleryAspectClass(photo.size)}
+                          emptyHint={us.emptyPhotoHint}
+                          label={metaLine}
+                          imgClassName={getCoverPositionClass(photo.position)}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/88 text-[#8f304d] opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100"
+                        >
+                          <Maximize2 className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+
+                      <figcaption className="mt-3.5 flex flex-col gap-1 px-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                        <span className="font-hand text-[23px] leading-snug text-[#5b2a3b]">
+                          {photo.caption || us.emptyPhotoHint}
+                        </span>
+                        {metaLine && (
+                          <span className="shrink-0 text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase tabular-nums">
+                            {metaLine}
+                          </span>
+                        )}
+                      </figcaption>
+                    </button>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Long Story Letter Sheet */}
+          {(storyParagraphs.length > 0 || selectedMemory.closingNote.trim()) && (
+            <section className="mx-auto max-w-3xl">
+              <article className="paper-grain relative rounded-[4px] border border-[#edd9df] bg-[#fffdfa] px-6 py-10 shadow-keepsake sm:px-12 sm:py-14">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-4 left-4 h-5 w-5 border-t border-l border-[#dec1ca]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-4 bottom-4 h-5 w-5 border-r border-b border-[#dec1ca]"
+                />
+
+                <p className="mb-5 text-center text-[11px] font-medium tracking-[0.24em] text-[#a66076] uppercase">
+                  {us.storySectionLabel}
+                </p>
+
+                <div className="space-y-5">
+                  {storyParagraphs.map((para, idx) => (
+                    <p
+                      key={idx}
+                      className="whitespace-pre-line font-serif text-[19px] leading-[1.82] text-[#45232f] sm:text-[21px]"
+                    >
+                      {para}
+                    </p>
+                  ))}
+                </div>
+
+                {selectedMemory.closingNote.trim() && (
+                  <>
+                    <BotanicalDivider className="my-8" />
+                    <p className="text-center font-hand text-[28px] leading-snug text-[#8f304d] sm:text-[32px]">
+                      {selectedMemory.closingNote}
+                    </p>
+                  </>
+                )}
+              </article>
+            </section>
+          )}
+
+          {/* Previous / Back / Next Memory Navigation */}
+          <nav
+            aria-label="Memory chapter navigation"
+            className="grid grid-cols-1 items-center gap-4 border-t border-[#edd9df] pt-8 sm:grid-cols-3"
           >
-            {littlePlaceUs.subtitle}
+            <button
+              type="button"
+              onClick={() => setMemoryId(prevMemory.id)}
+              className="group flex min-h-[54px] cursor-pointer items-center gap-3 rounded-xl border border-[#eedbe1] bg-white/85 px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white"
+            >
+              <ChevronLeft className="h-4 w-4 shrink-0 text-[#9c4c66] transition-transform duration-200 group-hover:-translate-x-0.5" />
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
+                  {us.previousMemoryLabel}
+                </p>
+                <p className="truncate font-serif text-lg font-medium text-[#3a1d27]">
+                  {prevMemory.title}
+                </p>
+              </div>
+            </button>
+
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setMemoryId(null)}
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#e3bfcb] bg-[#fff4f7] px-6 py-2.5 text-sm font-medium text-[#7b3149] transition-colors hover:bg-[#fce6ec] whitespace-nowrap"
+              >
+                {us.backToMemoriesLabel}
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMemoryId(nextMemory.id)}
+              className="group flex min-h-[54px] cursor-pointer items-center justify-end gap-3 rounded-xl border border-[#eedbe1] bg-white/85 px-4 py-3 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white"
+            >
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
+                  {us.nextMemoryLabel}
+                </p>
+                <p className="truncate font-serif text-lg font-medium text-[#3a1d27]">
+                  {nextMemory.title}
+                </p>
+              </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-[#9c4c66] transition-transform duration-200 group-hover:translate-x-0.5" />
+            </button>
+          </nav>
+        </div>
+
+        {/* Fullscreen Lightbox */}
+        {activeLightboxItem && (
+          <LightboxModal
+            item={activeLightboxItem}
+            index={lightboxIndex!}
+            total={lightboxItems.length}
+            counterOfLabel={us.counterOfLabel}
+            emptyHint={us.emptyPhotoHint}
+            onClose={() => setLightboxIndex(null)}
+            onPrev={() =>
+              setLightboxIndex(
+                (prev) =>
+                  prev === null
+                    ? null
+                    : (prev - 1 + lightboxItems.length) % lightboxItems.length
+              )
+            }
+            onNext={() =>
+              setLightboxIndex((prev) =>
+                prev === null ? null : (prev + 1) % lightboxItems.length
+              )
+            }
+          />
+        )}
+      </div>
+    );
+  }
+
+  // Main "Our Little Story ♡" Journal View
+  return (
+    <div
+      ref={containerRef}
+      className="animate-screen-enter relative min-h-[calc(100svh-72px)] px-4 pt-10 pb-24 sm:px-6 md:px-10 md:pt-14"
+    >
+      <div className="mx-auto max-w-5xl space-y-16 md:space-y-24">
+        {/* 1. Editorial Header */}
+        <header className="mx-auto max-w-2xl space-y-5 text-center">
+          <p className="text-xs font-medium tracking-[0.24em] text-[#a45c73] uppercase">
+            {us.eyebrow}
           </p>
 
-          {/* Soft Ivory Journal Paragraph Card */}
-          <div className="paper-grain shadow-keepsake mx-auto max-w-xl rounded-[20px] border border-[#edd9df] bg-[#fffdfa]/90 px-6 py-6 sm:px-9 sm:py-7">
-            <p className="mb-2 text-[11px] font-medium tracking-[0.18em] text-[#9b717d] uppercase">
-              {littlePlaceUs.journalDate}
-            </p>
-            <p className="font-serif text-[19px] leading-[1.7] italic text-[#4d2a36] sm:text-[21px]">
-              {littlePlaceUs.paragraph}
-            </p>
-          </div>
+          <h1 className="font-serif text-[clamp(2.5rem,6vw,4.35rem)] leading-[1.06] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
+            {us.heading}
+          </h1>
 
-          {/* Shown smoothly if browser blocks autoplay on arrival */}
+          <p className="mx-auto max-w-[50ch] font-hand text-[26px] leading-[1.3] text-[#7c3e52] sm:text-[30px]">
+            {us.subtitle}
+          </p>
+
+          <BotanicalDivider className="pt-1" />
+
+          {us.journalDate.trim() && (
+            <p className="text-xs font-medium tracking-[0.2em] text-[#9b6475] uppercase tabular-nums">
+              {us.journalDate}
+            </p>
+          )}
+
           {showPlaySongFallback && !isPreview && onPlaySong && (
-            <div className="animate-card-reveal mt-6 flex justify-center">
+            <div className="pt-2">
               <button
                 type="button"
                 data-audio-ignore-unlock
                 onClick={onPlaySong}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e6bcc9] bg-white/95 px-6 py-3 text-sm font-medium text-[#8f304d] shadow-keepsake transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c95376] hover:bg-[#fff5f8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e3b5c4] bg-white/90 px-5 py-2.5 text-sm font-medium text-[#8f304d] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fff4f7] whitespace-nowrap"
               >
-                <Music className="h-4 w-4 text-[#c95376]" aria-hidden="true" />
-                <span>{littlePlaceUs.playSongButtonLabel}</span>
+                <Play className="h-3.5 w-3.5 fill-current" />
+                <span>{us.playSongButtonLabel}</span>
               </button>
             </div>
           )}
         </header>
 
-        {/* Asymmetric Scrapbook & Photo-Journal Collage */}
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-14">
-          {renderBlocks.map((block, bIdx) => {
-            if (block.type === 'filmstrip') {
-              return (
-                <div
-                  key={`filmstrip-${bIdx}`}
-                  className="md:col-span-2 lg:col-span-12"
-                >
-                  <div className="relative mx-auto w-full rounded-[10px] border border-[#4f343c]/25 bg-[#362228] px-4 py-5 shadow-[0_24px_55px_-22px_rgba(58,29,39,0.38)] sm:px-6 sm:py-6">
-                    {/* Top Sprocket Perforations */}
-                    <div
-                      aria-hidden="true"
-                      className="mb-4 flex items-center justify-between gap-2 overflow-hidden"
-                    >
-                      {Array.from({ length: 14 }).map((_, i) => (
-                        <span
-                          key={`sp-top-${i}`}
-                          className="h-3 w-4 shrink-0 rounded-[2px] bg-[#fff6f8]/82 sm:h-3.5 sm:w-5"
-                        />
-                      ))}
-                    </div>
+        {/* 2. Personal Letter Sheet with Single Top Polaroid Photo */}
+        <section aria-label="Our personal letter" className="mx-auto max-w-4xl">
+          <article className="paper-grain relative rounded-[6px] border border-[#edd9df] bg-[#fffdfa] px-6 py-10 shadow-keepsake sm:px-12 sm:py-16 md:px-16">
+            {/* Subtle corner linen framing */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-4 left-4 h-6 w-6 border-t border-l border-[#dec1ca]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-4 right-4 h-6 w-6 border-t border-r border-[#dec1ca]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-4 left-4 h-6 w-6 border-b border-l border-[#dec1ca]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 bottom-4 h-6 w-6 border-r border-b border-[#dec1ca]"
+            />
 
-                    {/* Film Label */}
-                    <div className="mb-3 flex items-center justify-between px-1 text-[10px] font-medium tracking-[0.22em] text-[#e7c6b3]/85 uppercase">
-                      <span>{littlePlaceUs.filmStripLabel}</span>
-                      <span>{littlePlaceUs.filmStripTag}</span>
-                    </div>
-
-                    {/* Film Frames Grid */}
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
-                      {block.items.map(({ slot, index }) => (
-                        <button
-                          key={slot.id}
-                          type="button"
-                          onClick={() => setSelectedIndex(index)}
-                          className="group flex cursor-pointer flex-col rounded-[4px] bg-[#fff9f7]/95 p-2 text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b6c9]"
-                        >
-                          <ScrapbookMedia
-                            slot={slot}
-                            aspectClass="aspect-[4/3] rounded-[2px]"
-                            compact
-                            photoPrefix={littlePlaceUs.photoPrefix}
-                            emptySlotHint={littlePlaceUs.emptySlotHint}
-                          />
-                          <div className="mt-2 flex items-baseline justify-between gap-2 px-1">
-                            <p
-                              className="truncate text-[19px] leading-tight text-[#3a1d27]"
-                              style={{ fontFamily: 'var(--font-hand)' }}
-                            >
-                              {slot.caption}
-                            </p>
-                            {slot.stamp && (
-                              <span className="text-[10px] font-medium tracking-[0.12em] text-[#9b717d] shrink-0 tabular-nums">
-                                {slot.stamp}
-                              </span>
-                            )}
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* Bottom Sprocket Perforations */}
-                    <div
-                      aria-hidden="true"
-                      className="mt-4 flex items-center justify-between gap-2 overflow-hidden"
-                    >
-                      {Array.from({ length: 14 }).map((_, i) => (
-                        <span
-                          key={`sp-bot-${i}`}
-                          className="h-3 w-4 shrink-0 rounded-[2px] bg-[#fff6f8]/82 sm:h-3.5 sm:w-5"
-                        />
-                      ))}
-                    </div>
-                  </div>
+            {/* Single Small Centered Polaroid Photo at the Very Top */}
+            <div className="mx-auto flex w-full max-w-[230px] justify-center sm:max-w-[260px]">
+              <button
+                type="button"
+                onClick={openLetterTopLightbox}
+                aria-label={`View photograph: ${us.letterPhoto.caption || us.letterPhoto.alt || us.letterSalutation}`}
+                className="group block w-full -rotate-1 cursor-pointer rounded-[3px] border border-[#eedbe1] bg-white p-2.5 pb-4 text-center shadow-polaroid transition-all duration-300 hover:rotate-0 hover:-translate-y-0.5 hover:shadow-polaroid-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] sm:p-3 sm:pb-5"
+              >
+                <div className="relative overflow-hidden">
+                  <JournalPhoto
+                    src={us.letterPhoto.image}
+                    alt={us.letterPhoto.alt}
+                    aspectClass="aspect-[4/4.2]"
+                    emptyHint={us.emptyPhotoHint}
+                    loading="eager"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/88 text-[#8f304d] opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                  </span>
                 </div>
-              );
-            }
+                {us.letterPhoto.caption.trim() && (
+                  <p className="mt-2.5 text-center font-hand text-[19px] leading-snug text-[#6e3649] sm:text-[20px]">
+                    {us.letterPhoto.caption}
+                  </p>
+                )}
+              </button>
+            </div>
 
-            return renderSingleFrame(
-              block.slot,
-              block.index,
-              desktopSpans.get(block.slot.id) ?? 'lg:col-span-6'
-            );
-          })}
-        </div>
+            {/* Perfectly Centered Salutation Directly Below the Photo */}
+            {us.letterSalutation.trim() && (
+              <p className="mt-7 mb-9 text-center font-hand text-[34px] leading-tight text-[#8f304d] sm:mt-8 sm:mb-11 sm:text-[42px]">
+                {us.letterSalutation}
+              </p>
+            )}
 
-        {/* Closing Handwritten Ending */}
-        <footer className="mt-20 flex flex-col items-center text-center sm:mt-24">
-          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
-            <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#dcaec0] sm:w-20" />
-            <Heart className="h-5 w-5 fill-[#e78ea9] text-[#c95376]" strokeWidth={1.5} />
-            <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#dcaec0] sm:w-20" />
+            {/* Text-Only Letter Content */}
+            <div className="space-y-8 sm:space-y-9">
+              {(us.letterBlocks ?? []).map((block) => renderLetterBlock(block))}
+            </div>
+
+            {/* Closing & Signature */}
+            {(us.letterClosing.trim() || us.letterSignature.trim()) && (
+              <div className="mt-12 flex flex-col items-end space-y-2 border-t border-[#f0dde3] pt-9 text-right sm:mt-14">
+                {us.letterClosing.trim() && (
+                  <p className="font-serif text-xl italic text-[#6d3e4d]">
+                    {us.letterClosing}
+                  </p>
+                )}
+                {us.letterSignature.trim() && (
+                  <p className="font-hand text-[36px] leading-none text-[#8f304d] sm:text-[42px]">
+                    {us.letterSignature}
+                  </p>
+                )}
+              </div>
+            )}
+          </article>
+        </section>
+
+        {/* 3. Our Memories — Four Reusable Chapter Cards */}
+        <section id="our-memories" className="space-y-10 md:space-y-12">
+          <div className="mx-auto max-w-2xl space-y-3 text-center">
+            <BotanicalDivider className="pb-2" />
+            <p className="text-xs font-medium tracking-[0.24em] text-[#a45c73] uppercase">
+              {us.memoriesSectionEyebrow}
+            </p>
+            <h2 className="font-serif text-[clamp(2rem,4.5vw,3.15rem)] leading-[1.12] font-medium text-[#3a1d27] [text-wrap:balance]">
+              {us.memoriesSectionHeading}
+            </h2>
+            {us.memoriesSectionSubheading.trim() && (
+              <p className="mx-auto max-w-[54ch] text-[15px] leading-[1.7] text-[#6d4653] sm:text-base">
+                {us.memoriesSectionSubheading}
+              </p>
+            )}
           </div>
 
-          <p
-            className="mb-9 max-w-xl text-[32px] leading-snug text-[#3a1d27] sm:text-[38px]"
-            style={{ fontFamily: 'var(--font-hand)' }}
-          >
-            {littlePlaceUs.endingLine}
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
+            {memories.map((memory) => {
+              const cardMeta = formatMetaParts(
+                `${us.memoryPrefix} ${memory.number}`,
+                memory.date,
+                memory.location
+              );
+
+              return (
+                <article
+                  key={memory.id}
+                  className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#edd9df] bg-[#fffdfa] shadow-keepsake transition-all duration-300 hover:-translate-y-1 hover:shadow-polaroid-hover"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setMemoryId(memory.id)}
+                    aria-label={`${us.openMemoryLabel}: ${memory.title}`}
+                    className="block w-full cursor-pointer overflow-hidden p-3 pb-0 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c95376]"
+                  >
+                    <JournalPhoto
+                      src={memory.coverImage}
+                      alt={memory.coverAlt || memory.title}
+                      aspectClass="aspect-[4/5]"
+                      emptyHint={us.emptyPhotoHint}
+                      label={`${us.memoryPrefix} ${memory.number}`}
+                      imgClassName={getCoverPositionClass(memory.coverPosition)}
+                    />
+                  </button>
+
+                  <div className="flex flex-1 flex-col px-6 pt-5 pb-6 sm:px-7 sm:pb-7">
+                    <p className="text-[11px] font-medium tracking-[0.18em] text-[#a06276] uppercase tabular-nums">
+                      {cardMeta}
+                    </p>
+
+                    <h3 className="mt-2 font-serif text-[28px] leading-[1.18] font-medium text-[#3a1d27] sm:text-[31px]">
+                      {memory.title}
+                    </h3>
+
+                    <p className="mt-2.5 flex-1 text-[15px] leading-[1.68] text-[#6a414f]">
+                      {memory.shortDescription}
+                    </p>
+
+                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#f1dfe5] pt-4">
+                      <span className="text-xs text-[#9b6a79] tabular-nums">
+                        {memory.photos.length}{' '}
+                        {memory.photos.length === 1
+                          ? us.photoSlotSingularLabel
+                          : us.photoSlotPluralLabel}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() => setMemoryId(memory.id)}
+                        className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#be466a] px-5 py-2 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:bg-[#a63759] whitespace-nowrap"
+                      >
+                        <span>{us.openMemoryLabel}</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 4. Warm Closing Footer */}
+        <footer className="mx-auto max-w-2xl space-y-7 pt-4 text-center">
+          <div className="flex items-center justify-center gap-3 text-[#d593a7]" aria-hidden="true">
+            <span className="h-px w-14 bg-[#e8c6d1]" />
+            <Heart className="h-4 w-4 fill-[#f3cad7]" />
+            <span className="h-px w-14 bg-[#e8c6d1]" />
+          </div>
+
+          <p className="font-hand text-[28px] leading-[1.35] text-[#7c354c] sm:text-[33px]">
+            {us.endingLine}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button
               type="button"
               onClick={() => onTriggerBurst('hearts')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
-              style={{
-                background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
-                boxShadow: '0 14px 28px -12px rgba(181, 56, 95, 0.44)',
-              }}
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#be466a] px-6 py-2.5 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a63759] whitespace-nowrap"
             >
-              <Heart className="h-4 w-4 fill-white/90" aria-hidden="true" />
-              {littlePlaceUs.showerButtonLabel}
+              <Heart className="h-4 w-4 fill-current" />
+              <span>{us.showerButtonLabel}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('landing')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3bcc9] bg-white/90 px-6 py-3.5 text-sm font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e3bfcb] bg-white/85 px-6 py-2.5 text-sm font-medium text-[#7b3149] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white whitespace-nowrap"
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              {littlePlaceUs.replayButtonLabel}
+              <RotateCcw className="h-4 w-4" />
+              <span>{us.replayButtonLabel}</span>
             </button>
           </div>
         </footer>
       </div>
 
-      {/* Lightbox Modal (supports populated photos & helpful note for empty slots) */}
-      {selectedPhoto && selectedIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedPhoto.caption}
-          onClick={() => setSelectedIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2f151f]/55 p-4 backdrop-blur-sm sm:p-8"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="animate-card-reveal paper-grain relative grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-[24px] border border-[#f0d8e0] bg-[#fffefe] shadow-[0_32px_80px_-20px_rgba(58,29,39,0.45)] md:grid-cols-12"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedIndex(null)}
-              aria-label="Close photo view"
-              className="absolute top-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#edd5dd] bg-white/92 text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="bg-[#f9ecf0] md:col-span-7">
-              <ScrapbookMedia
-                slot={selectedPhoto}
-                aspectClass="aspect-square md:h-full md:max-h-[540px]"
-                photoPrefix={littlePlaceUs.photoPrefix}
-                emptySlotHint={littlePlaceUs.emptySlotHint}
-              />
-            </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-5">
-              <div className="pr-8 md:pt-6">
-                <p className="text-xs font-medium tracking-[0.16em] text-[#8a606e] uppercase tabular-nums">
-                  {selectedPhoto.stamp || `${littlePlaceUs.photoPrefix} ${selectedPhoto.number}`}
-                </p>
-                <h2
-                  className="mt-3 text-[32px] leading-tight text-[#3a1d27]"
-                  style={{ fontFamily: 'var(--font-hand)' }}
-                >
-                  {selectedPhoto.caption}
-                </h2>
-                <span className="mt-4 block h-px w-12 bg-[#e8c3d0]" />
-                <p className="mt-4 text-[15px] leading-relaxed text-[#6b4250]">
-                  {selectedPhoto.note}
-                </p>
-                {!selectedPhoto.image.trim() && (
-                  <p className="mt-4 rounded-[12px] border border-[#f0d8e0] bg-[#fff7f9] px-4 py-3 text-xs leading-relaxed text-[#7d5260]">
-                    To display a photo here, place it inside{' '}
-                    <span className="font-medium text-[#3a1d27]">
-                      public/photos/
-                    </span>{' '}
-                    and set <span className="font-medium text-[#3a1d27]">image</span>{' '}
-                    for <span className="font-medium text-[#3a1d27]">{selectedPhoto.id}</span>{' '}
-                    inside <span className="font-medium text-[#3a1d27]">src/data/birthdayContent.ts</span>.
-                  </p>
-                )}
-              </div>
-
-              <div className="mt-8 flex items-center justify-between border-t border-[#f0dde4] pt-5">
-                <span className="text-xs text-[#8a606e] tabular-nums">
-                  {selectedIndex + 1} {littlePlaceUs.counterOfLabel} {photos.length}
-                </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Previous photo"
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#e6c4cf] bg-white text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376]"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Next photo"
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#e6c4cf] bg-white text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376]"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Fullscreen Lightbox for Letter Photos */}
+      {activeLightboxItem && (
+        <LightboxModal
+          item={activeLightboxItem}
+          index={lightboxIndex!}
+          total={lightboxItems.length}
+          counterOfLabel={us.counterOfLabel}
+          emptyHint={us.emptyPhotoHint}
+          onClose={() => setLightboxIndex(null)}
+          onPrev={() =>
+            setLightboxIndex((prev) =>
+              prev === null
+                ? null
+                : (prev - 1 + lightboxItems.length) % lightboxItems.length
+            )
+          }
+          onNext={() =>
+            setLightboxIndex((prev) =>
+              prev === null ? null : (prev + 1) % lightboxItems.length
+            )
+          }
+        />
       )}
-    </section>
+    </div>
+  );
+};
+
+interface LightboxModalProps {
+  item: LightboxItem;
+  index: number;
+  total: number;
+  counterOfLabel: string;
+  emptyHint: string;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+}
+
+const LightboxModal: React.FC<LightboxModalProps> = ({
+  item,
+  index,
+  total,
+  counterOfLabel,
+  emptyHint,
+  onClose,
+  onPrev,
+  onNext,
+}) => {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const trimmed = item.image.trim();
+  const showImage = Boolean(trimmed) && failedSrc !== trimmed;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.caption || 'Photograph viewer'}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#281119]/82 p-4 backdrop-blur-sm sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        className="animate-card-reveal relative flex max-h-[92svh] w-full max-w-4xl flex-col overflow-hidden rounded-[6px] border border-[#f2dfe5] bg-[#fffdfa] shadow-envelope"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top bar */}
+        <div className="flex items-center justify-between gap-4 border-b border-[#f0dde3] px-5 py-3.5">
+          <p className="text-xs font-medium tracking-[0.18em] text-[#9b5e72] uppercase tabular-nums">
+            {formatMetaParts(
+              `${String(index + 1).padStart(2, '0')} ${counterOfLabel} ${String(
+                total
+              ).padStart(2, '0')}`,
+              item.stamp
+            )}
+          </p>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close photograph viewer"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#edd5dc] bg-white text-[#7b3149] transition-colors hover:bg-[#fff2f6]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Image Stage */}
+        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#faf1f4] p-4 sm:p-6">
+          {showImage ? (
+            <img
+              src={trimmed}
+              alt={item.alt}
+              referrerPolicy="no-referrer"
+              onError={() => setFailedSrc(trimmed)}
+              className="max-h-[58svh] w-auto max-w-full rounded-[2px] object-contain shadow-polaroid"
+            />
+          ) : (
+            <div className="paper-grain flex h-64 w-full max-w-md flex-col items-center justify-center rounded-[4px] border border-dashed border-[#dfb8c5] bg-[#fff9fb] px-6 text-center">
+              <Camera className="mb-3 h-7 w-7 text-[#be7d91]" strokeWidth={1.4} />
+              <p className="font-hand text-2xl text-[#8f304d]">{emptyHint}</p>
+              <p className="mt-2 max-w-[34ch] text-xs leading-relaxed text-[#7d5260]">
+                Place your photograph in <code>public/photos/</code> and set its path
+                under Edit Website → Us &amp; Memories.
+              </p>
+            </div>
+          )}
+
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={onPrev}
+                aria-label="Previous photograph"
+                className="absolute left-3 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#ebd1d9] bg-white/92 text-[#7b3149] shadow-xs transition-transform hover:scale-105 hover:bg-white sm:left-4"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={onNext}
+                aria-label="Next photograph"
+                className="absolute right-3 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#ebd1d9] bg-white/92 text-[#7b3149] shadow-xs transition-transform hover:scale-105 hover:bg-white sm:right-4"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Caption & Optional Note */}
+        {(item.caption.trim() || item.note?.trim()) && (
+          <div className="soft-scroll max-h-36 overflow-y-auto border-t border-[#f0dde3] px-6 py-4 text-center sm:px-8">
+            {item.caption.trim() && (
+              <p className="font-hand text-[26px] leading-snug text-[#6e2f44]">
+                {item.caption}
+              </p>
+            )}
+            {item.note?.trim() && (
+              <p className="mx-auto mt-1.5 max-w-[60ch] text-sm leading-relaxed text-[#734a58]">
+                {item.note}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, RotateCcw } from 'lucide-react';
+import { Heart, Sparkles } from 'lucide-react';
 import { useBirthdayContent } from '../../context/ContentContext';
 import { ScreenId } from '../../types';
 
@@ -61,22 +61,11 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
 
           <button
             type="button"
-            onClick={() => onNavigate('landing')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3bcc9] bg-white/90 px-7 py-4 text-sm font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+            onClick={() => onNavigate('wishes')}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3c393] bg-gradient-to-r from-[#fffaf2] via-[#fff3f7] to-[#fff8ee] px-7 py-4 text-sm font-medium text-[#7b3149] shadow-[0_12px_28px_-14px_rgba(181,126,64,0.34)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d5aa6f] hover:shadow-[0_16px_34px_-14px_rgba(181,126,64,0.42)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            {birthdayContent.final.replayButtonLabel}
-          </button>
-        </div>
-
-        {/* Continuation into Screen 7 — Personal Outing Corner */}
-        <div className="mt-7">
-          <button
-            type="button"
-            onClick={() => onNavigate('us')}
-            className="group inline-flex cursor-pointer items-center gap-2 font-serif text-xl italic text-[#9e3f5e] underline decoration-[#e5b3c4] underline-offset-6 transition-colors hover:text-[#c95376] hover:decoration-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376]"
-          >
-            {birthdayContent.littlePlaceUs.openFromFinaleLabel}
+            <Sparkles className="h-4 w-4 text-[#c79554]" aria-hidden="true" />
+            <span>{birthdayContent.threeWishes.openFromFinaleLabel}</span>
           </button>
         </div>
 

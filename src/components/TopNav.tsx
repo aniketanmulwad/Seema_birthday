@@ -15,6 +15,7 @@ export const TopNav: React.FC<TopNavProps> = ({ activeScreen, onNavigate }) => {
     { id: 'reasons', label: content.navigation.reasons },
     { id: 'letter', label: content.navigation.letter },
     { id: 'final', label: content.navigation.final },
+    { id: 'wishes', label: content.navigation.wishes },
     { id: 'us', label: content.navigation.us },
   ];
 

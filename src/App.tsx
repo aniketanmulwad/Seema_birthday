@@ -11,6 +11,7 @@ import { LetterScreen } from './components/screens/LetterScreen';
 import { LittlePlaceUsScreen } from './components/screens/LittlePlaceUsScreen';
 import { MemoriesScreen } from './components/screens/MemoriesScreen';
 import { ReasonsScreen } from './components/screens/ReasonsScreen';
+import { ThreeWishesScreen } from './components/screens/ThreeWishesScreen';
 import { ContentProvider, useBirthdayContent } from './context/ContentContext';
 import { ScreenId } from './types';
 import { audioController, AudioSnapshot } from './utils/audioController';
@@ -89,7 +90,13 @@ function BirthdayExperience() {
     <div className="relative min-h-[100svh] overflow-x-clip text-[#3a1d27]">
       {/* Delicate ambient floating petals, hearts & sparkles */}
       <AmbientOverlay
-        mode={activeScreen === 'final' || activeScreen === 'us' ? 'finale' : 'soft'}
+        mode={
+          activeScreen === 'final' ||
+          activeScreen === 'wishes' ||
+          activeScreen === 'us'
+            ? 'finale'
+            : 'soft'
+        }
       />
 
       {/* Triggerable celebration bursts (confetti or hearts) */}
@@ -133,6 +140,13 @@ function BirthdayExperience() {
 
         {activeScreen === 'final' && (
           <FinalScreen
+            onNavigate={navigateTo}
+            onTriggerBurst={triggerBurst}
+          />
+        )}
+
+        {activeScreen === 'wishes' && (
+          <ThreeWishesScreen
             onNavigate={navigateTo}
             onTriggerBurst={triggerBurst}
           />

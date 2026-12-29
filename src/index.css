@@ -326,6 +326,156 @@ body {
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
 }
 
+/* Three Wishes magical keyframes (compositor-only) */
+@keyframes genieEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 72px, 0) scale(0.32);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes genieFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes genieCelebrate {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -14px, 0) scale(1.04) rotate(-2deg);
+  }
+  75% {
+    transform: translate3d(0, -14px, 0) scale(1.04) rotate(2deg);
+  }
+}
+
+@keyframes lampAura {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.09);
+  }
+}
+
+@keyframes lampBeamRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 18px, 0) scaleY(0.25);
+  }
+  40% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -26px, 0) scaleY(1.15);
+  }
+}
+
+@keyframes smokeBillow {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.45);
+  }
+  30% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--smoke-x, 0px), -88px, 0) scale(1.65);
+  }
+}
+
+@keyframes goldenTickPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-18deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.16) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes haloSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wishSparklePop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.4) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--pop-x, 0px), var(--pop-y, -56px), 0) scale(1.08) rotate(var(--pop-rot, 24deg));
+  }
+}
+
+.animate-genie-emerge {
+  animation: genieEmerge 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-genie-float {
+  animation: genieFloat 4.2s ease-in-out infinite;
+}
+
+.animate-genie-celebrate {
+  animation: genieCelebrate 2.6s ease-in-out infinite;
+}
+
+.animate-lamp-aura {
+  animation: lampAura 3.2s ease-in-out infinite;
+}
+
+.animate-lamp-beam {
+  animation: lampBeamRise 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-smoke-billow {
+  animation: smokeBillow 1.8s ease-out forwards;
+}
+
+.animate-golden-tick {
+  animation: goldenTickPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-halo-spin {
+  animation: haloSpinSlow 24s linear infinite;
+}
+
+.animate-wish-pop {
+  animation: wishSparklePop 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Accessibility: Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -343,7 +493,16 @@ body {
   .animate-heart-shower,
   .animate-screen-enter,
   .animate-card-reveal,
-  .animate-seal-break {
+  .animate-seal-break,
+  .animate-genie-emerge,
+  .animate-genie-float,
+  .animate-genie-celebrate,
+  .animate-lamp-aura,
+  .animate-lamp-beam,
+  .animate-smoke-billow,
+  .animate-golden-tick,
+  .animate-halo-spin,
+  .animate-wish-pop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

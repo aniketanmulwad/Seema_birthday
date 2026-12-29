@@ -64,7 +64,7 @@ export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
         </div>
 
         {/* Interactive Heart-Shaped Keepsake Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="mx-auto grid max-w-sm grid-cols-1 gap-5 sm:max-w-2xl sm:grid-cols-2 sm:gap-6 lg:max-w-none lg:grid-cols-4 lg:gap-6">
           {reasons.map((reason) => {
             const isOpen = openedIds.includes(reason.id);
             return (

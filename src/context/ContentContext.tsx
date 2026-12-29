@@ -4,7 +4,12 @@ import {
   BirthdayContent,
   LittleReason,
   MemoryPhoto,
-  UsPhotoSlot,
+  UsGalleryFrameSize,
+  UsLetterBlock,
+  UsLetterBlockPosition,
+  UsMemoryChapter,
+  UsMemoryPhoto,
+  WishItem,
 } from '../data/birthdayContent';
 
 const DRAFT_STORAGE_KEY = 'seema-birthday-text-draft-v1';
@@ -121,22 +126,157 @@ function mergeBirthdayContent(raw: unknown): BirthdayContent {
     ? letterSource.paragraphs.filter((p): p is string => typeof p === 'string')
     : [...defaultContent.letter.paragraphs];
 
+  const wishesSource = isPlainObject(source.threeWishes) ? source.threeWishes : {};
+  const wishesRaw = Array.isArray(wishesSource.wishes) ? wishesSource.wishes : [];
+  const wishes: WishItem[] = defaultContent.threeWishes.wishes.map((baseWish, idx) => {
+    const match =
+      wishesRaw.find((entry) => isPlainObject(entry) && entry.id === baseWish.id) ??
+      wishesRaw[idx];
+    if (!isPlainObject(match)) return { ...baseWish };
+    const validIcons: WishItem['icon'][] = ['sparkles', 'heart', 'star'];
+    const icon = validIcons.includes(match.icon as WishItem['icon'])
+      ? (match.icon as WishItem['icon'])
+      : baseWish.icon;
+    return {
+      id: baseWish.id,
+      number: pickString(match.number, baseWish.number),
+      icon,
+      title: pickString(match.title, baseWish.title),
+      description: pickString(match.description, baseWish.description),
+    };
+  });
+
   const usSource = isPlainObject(source.littlePlaceUs) ? source.littlePlaceUs : {};
-  const usPhotosRaw = Array.isArray(usSource.photos) ? usSource.photos : [];
-  const usPhotos: UsPhotoSlot[] = defaultContent.littlePlaceUs.photos.map(
-    (baseSlot, idx) => {
+
+  const validPositions: UsLetterBlockPosition[] = ['left', 'right', 'center', 'full'];
+  const letterBlocksRaw = Array.isArray(usSource.letterBlocks)
+    ? usSource.letterBlocks
+    : null;
+  const letterBlocks: UsLetterBlock[] =
+    letterBlocksRaw && letterBlocksRaw.length > 0
+      ? letterBlocksRaw
+          .filter((entry): entry is Record<string, unknown> => isPlainObject(entry))
+          .map((entry, idx) => {
+            const fallback = defaultContent.littlePlaceUs.letterBlocks[idx];
+            const pos = validPositions.includes(entry.position as UsLetterBlockPosition)
+              ? (entry.position as UsLetterBlockPosition)
+              : fallback?.position ?? 'center';
+            return {
+              id: pickString(entry.id, fallback?.id ?? `letter-${idx + 1}`),
+              image: pickString(entry.image, fallback?.image ?? ''),
+              alt: pickString(entry.alt, fallback?.alt ?? ''),
+              caption: pickString(entry.caption, fallback?.caption ?? ''),
+              position: pos,
+              label: pickString(entry.label, fallback?.label ?? ''),
+              text: pickString(entry.text, fallback?.text ?? ''),
+            };
+          })
+      : defaultContent.littlePlaceUs.letterBlocks.map((b) => ({ ...b }));
+
+  const validSizes: UsGalleryFrameSize[] = ['wide', 'portrait', 'square', 'compact'];
+  const usMemoriesRaw = Array.isArray(usSource.memories) ? usSource.memories : [];
+  const usMemories: UsMemoryChapter[] = defaultContent.littlePlaceUs.memories.map(
+    (baseChapter, idx) => {
       const match =
-        usPhotosRaw.find((entry) => isPlainObject(entry) && entry.id === baseSlot.id) ??
-        usPhotosRaw[idx];
-      if (!isPlainObject(match)) return { ...baseSlot };
+        usMemoriesRaw.find((entry) => isPlainObject(entry) && entry.id === baseChapter.id) ??
+        usMemoriesRaw[idx];
+      if (!isPlainObject(match)) {
+        return {
+          ...baseChapter,
+          photos: baseChapter.photos.map((p) => ({ ...p })),
+        };
+      }
+      const LEGACY_PHOTOS: Record<
+        string,
+        Record<string, { image: string; alt: string }>
+      > = {
+        'memory-01': {
+          'm1-p1': {
+            image: '/src/assets/images/memory_fairy_lights_1798264727247.jpg',
+            alt: 'Warm golden fairy lights glowing softly at twilight',
+          },
+          'm1-p2': { image: '', alt: 'Memory 1 portrait photo slot' },
+          'm1-p3': { image: '', alt: 'Memory 1 square photo slot' },
+          'm1-p4': { image: '', alt: 'Memory 1 compact photo slot' },
+        },
+        'memory-02': {
+          'm2-p1': {
+            image: '/src/assets/images/memory_golden_picnic_1798264726546.jpg',
+            alt: 'Soft afternoon picnic blanket bathed in golden hour sunlight',
+          },
+          'm2-p2': { image: '', alt: 'Memory 2 square photo slot' },
+          'm2-p3': { image: '', alt: 'Memory 2 square photo slot' },
+          'm2-p4': { image: '', alt: 'Memory 2 portrait photo slot' },
+        },
+      };
+      const matchPhotosRaw = Array.isArray(match.photos) ? match.photos : [];
+      const photos: UsMemoryPhoto[] = baseChapter.photos.map((basePhoto, pIdx) => {
+        const p =
+          matchPhotosRaw.find((entry) => isPlainObject(entry) && entry.id === basePhoto.id) ??
+          matchPhotosRaw[pIdx];
+        if (!isPlainObject(p)) return { ...basePhoto };
+        const legacyPhoto = LEGACY_PHOTOS[baseChapter.id]?.[basePhoto.id];
+        const rawImage = pickString(p.image, basePhoto.image);
+        const rawAlt = pickString(p.alt, basePhoto.alt);
+        const isLegacyPhoto =
+          legacyPhoto !== undefined && rawImage.trim() === legacyPhoto.image;
+        const size = isLegacyPhoto
+          ? basePhoto.size
+          : validSizes.includes(p.size as UsGalleryFrameSize)
+            ? (p.size as UsGalleryFrameSize)
+            : basePhoto.size;
+        return {
+          id: basePhoto.id,
+          image: isLegacyPhoto ? basePhoto.image : rawImage,
+          alt:
+            isLegacyPhoto || (legacyPhoto && rawAlt.trim() === legacyPhoto.alt)
+              ? basePhoto.alt
+              : rawAlt,
+          caption: pickString(p.caption, basePhoto.caption),
+          note: pickString(p.note, basePhoto.note),
+          size,
+          position: isLegacyPhoto
+            ? basePhoto.position
+            : pickString(p.position, basePhoto.position ?? '50% 50%'),
+          stamp: pickString(p.stamp, basePhoto.stamp ?? ''),
+        };
+      });
+
+      const LEGACY_DEFAULT_COVERS: Record<string, { image: string; alt: string }> = {
+        'memory-01': {
+          image: '/src/assets/images/memory_fairy_lights_1798264727247.jpg',
+          alt: 'Warm golden fairy lights glowing softly at twilight',
+        },
+        'memory-02': {
+          image: '/src/assets/images/memory_golden_picnic_1798264726546.jpg',
+          alt: 'Soft afternoon picnic blanket bathed in golden hour sunlight',
+        },
+      };
+      const legacy = LEGACY_DEFAULT_COVERS[baseChapter.id];
+      const rawCoverImage = pickString(match.coverImage, baseChapter.coverImage);
+      const rawCoverAlt = pickString(match.coverAlt, baseChapter.coverAlt);
+      const isLegacyCover =
+        legacy !== undefined && rawCoverImage.trim() === legacy.image;
+
       return {
-        ...baseSlot,
-        number: pickString(match.number, baseSlot.number),
-        caption: pickString(match.caption, baseSlot.caption),
-        note: pickString(match.note, baseSlot.note),
-        alt: pickString(match.alt, baseSlot.alt),
-        stamp: pickString(match.stamp, baseSlot.stamp ?? ''),
-        image: typeof match.image === 'string' ? match.image : baseSlot.image,
+        id: baseChapter.id,
+        number: pickString(match.number, baseChapter.number),
+        title: pickString(match.title, baseChapter.title),
+        date: pickString(match.date, baseChapter.date),
+        location: pickString(match.location, baseChapter.location),
+        coverImage: isLegacyCover ? baseChapter.coverImage : rawCoverImage,
+        coverAlt:
+          isLegacyCover || (legacy && rawCoverAlt.trim() === legacy.alt)
+            ? baseChapter.coverAlt
+            : rawCoverAlt,
+        coverPosition: isLegacyCover
+          ? baseChapter.coverPosition
+          : pickString(match.coverPosition, baseChapter.coverPosition ?? '50% 50%'),
+        shortDescription: pickString(match.shortDescription, baseChapter.shortDescription),
+        introStory: pickString(match.introStory, baseChapter.introStory),
+        longStory: pickString(match.longStory, baseChapter.longStory),
+        closingNote: pickString(match.closingNote, baseChapter.closingNote),
+        photos,
       };
     }
   );
@@ -171,9 +311,22 @@ function mergeBirthdayContent(raw: unknown): BirthdayContent {
         isPlainObject(source.final) ? source.final.footerLinks : undefined
       ),
     },
+    threeWishes: {
+      ...mergeSection(defaultContent.threeWishes, wishesSource),
+      lampImage:
+        typeof wishesSource.lampImage === 'string' && wishesSource.lampImage.trim() !== ''
+          ? wishesSource.lampImage
+          : defaultContent.threeWishes.lampImage,
+      genieImage:
+        typeof wishesSource.genieImage === 'string' && wishesSource.genieImage.trim() !== ''
+          ? wishesSource.genieImage
+          : defaultContent.threeWishes.genieImage,
+      wishes,
+    },
     littlePlaceUs: {
       ...mergeSection(defaultContent.littlePlaceUs, usSource),
-      photos: usPhotos,
+      letterBlocks,
+      memories: usMemories,
     },
   };
 }
@@ -300,7 +453,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
       setLastSavedAt(savedAt);
       return {
         ok: true,
-        message: 'Changes imported and saved as your draft across all seven screens.',
+        message: 'Changes imported and saved as your draft across all eight screens.',
       };
     } catch {
       return {
