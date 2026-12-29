@@ -230,7 +230,7 @@ export const birthdayContent = {
   /** Screen 4 — Little Reasons (Edit any of the 4 cards below) */
   reasonsIntro: {
     eyebrow: 'Chapter Three',
-    heading: 'Four Little Reasons You Mean So Much',
+    heading: 'Little Reasons You Mean So Much',
     subheading:
       'Tap each heart to turn it over and read a small note I wanted you to know.',
     counterOfLabel: 'of',
@@ -246,30 +246,29 @@ export const birthdayContent = {
     {
       id: 'reason-1',
       number: '01',
-      title: 'How calm you make things',
+      title: 'Your eyes ',
       message:
-        'Being around you just feels easy. Even when a day has been loud or tiring, talking to you somehow makes everything slow down.',
+        "Your eyes have a beauty that words can never fully capture. There's something in them that makes even the quietest moments feel unforgettable.\n",
     },
     {
       id: 'reason-2',
       number: '02',
-      title: 'Your laugh',
+      title: 'Your smile',
       message:
-        'The real, unguarded one that makes everyone else start smiling too. It genuinely fixes a bad mood faster than anything else.',
+        'Your smile has a way of making everything feel a little brighter. I hope you always have a thousand reasons to wear it, because it deserves to stay. ',
     },
     {
       id: 'reason-3',
       number: '03',
-      title: 'You actually remember',
-      message:
-        'You pay attention to the small things people mention once and forget they said. That kind of care is rarer than you think.',
+      title: 'Your presence ',
+      message: "Even the simplest moments feel special when you're around.\n",
     },
     {
       id: 'reason-4',
       number: '04',
-      title: 'How steady you are',
+      title: "Simply, It's You",
       message:
-        'Even when things get stressful or don’t go as planned, you handle them quietly and keep moving forward without losing your kindness.',
+        "Beyond every little moment, every smile and every unspoken conversation, it's simply you seema. And I'm glad I got to know you.",
     },
   ] as LittleReason[],
 
@@ -348,7 +347,7 @@ export const birthdayContent = {
      * (e.g. '919876543210'). Leave blank to let WhatsApp prompt for a recipient.
      * You can also update this inside Edit Website → Three Wishes.
      */
-    whatsappNumber: '',
+    whatsappNumber: '+919975090624',
     lampImage: '/src/assets/images/magic_lamp_gold_1798465388580.jpg',
     genieImage: '/src/assets/images/genie_spirit_pastel_1798465387885.jpg',
     wishes: [
@@ -393,10 +392,10 @@ export const birthdayContent = {
    */
   littlePlaceUs: {
     openFromFinaleLabel: 'A Little Place Called Us ♡',
-    eyebrow: 'A Private Journal · Just Us',
-    heading: 'Our Little Story ♡',
-    subtitle: 'A quiet letter, saved photographs, and every meeting still waiting to be written.',
-    journalDate: '2026 — 2027 · A Living Keepsake',
+    eyebrow: 'A Private Corner · Our Outing',
+    heading: 'A Little Place Called Us ♡',
+    subtitle: 'Some moments are too beautiful to stay just in memories.',
+    journalDate: 'From the day behind the camera',
     letterSalutation: 'My dear Seema,',
     letterPhoto: {
       image: '/src/assets/images/memory_coffee_morning_1798264727334.jpg',
@@ -453,7 +452,7 @@ export const birthdayContent = {
       },
     ] as UsLetterBlock[],
     memoriesSectionEyebrow: 'Our Memories',
-    memoriesSectionHeading: 'Two Chapters to Keep',
+    memoriesSectionHeading: 'Four Chapters to Keep',
     memoriesSectionSubheading:
       'Each chapter holds its own story, date, location, and growing photo gallery. Open any memory below to step inside.',
     openMemoryLabel: 'Open Memory',
@@ -475,25 +474,24 @@ export const birthdayContent = {
     audioPauseLabel: 'Pause',
     counterOfLabel: 'of',
     showerButtonLabel: 'Send a Heart Shower',
-    endingLine: 'Here is to the memories we saved, and the ones waiting right around the corner. ♡',
+    endingLine: "And if I could relive one day, I'd choose this one again. ♡",
     replayButtonLabel: 'Replay from the Beginning',
     memories: [
       {
         id: 'memory-01',
         number: '01',
         title: 'First Quiet Evening',
-        date: 'Chapter Date · Editable',
-        location: 'Our Favourite Corner',
+        date: '',
+        location: '',
         coverImage: '/assets/aistudio/IMG-20261229-WA0005_1__986c36c7.jpg',
         coverAlt: 'Seema laughing warmly outdoors in a green blouse, red and gold saree, and red alta on her hand',
         coverPosition: '50% 58%',
-        shortDescription:
-          'Where the conversation stretched past sunset and everything felt effortlessly warm.',
+        shortDescription: '',
         introStory:
           'Some evenings settle into your memory before they even finish — warm lights, unhurried laughter, and the quiet feeling that you did not want to check the clock.',
         longStory:
-          'This is your demo story for Memory 1. Write down how the day began, what made you both laugh, the little sentence you still remember, or the song that was playing nearby.\n\nAs the year goes on, open Edit Website → Us & Memories to swap in your real photos from this meeting, add dates and locations, and keep adding as many frames as you want.',
-        closingNote: 'I still remember how easy it felt to just sit there and talk. ♡',
+          'Pata nahi kyun, us din tumse milne se pehle hi ek alag si excitement thi. Thodi nervousness, thodi si ghabrahat aur chehre par bina wajah wali smile. Samajh nhi aa rha tha ki saamne aakar kya baat karunga, bas milne ka khayal hi kaafi tha.!❤️\n',
+        closingNote: '25th September 2026♡',
         photos: [
           {
             id: 'm1-p1',
@@ -540,19 +538,18 @@ export const birthdayContent = {
       {
         id: 'memory-02',
         number: '02',
-        title: 'Sunlight & Slow Walks',
-        date: 'Chapter Date · Editable',
-        location: 'Afternoon Outing',
+        title: 'A little silence ',
+        date: '',
+        location: '',
         coverImage: '/assets/aistudio/IMG-20260921-WA0041_d622f227.jpg',
         coverAlt: 'Seema standing beside a carved stone temple wearing a dark green floral embroidered salwar suit',
         coverPosition: '50% 100%',
-        shortDescription:
-          'Golden hour light, nowhere we had to rush to, and the happiest kind of quiet.',
+        shortDescription: 'Golden hour light, nowhere we had to ',
         introStory:
-          'An afternoon that felt like a deep breath — sunlight through the trees, warm air, and simple conversations that carried us further than planned.',
+          'We barely spoke, yet somehow, understood each other a little more. Maybe some moments are just meant to be felt, not spoken\n',
         longStory:
-          'Use Memory 2 for your next outing, coffee date, or weekend walk together. You can write a single paragraph or break it into several paragraphs by pressing Enter twice.\n\nEverything saved inside Edit Website stays in your browser draft and can be exported as JSON whenever you are ready to publish updates.',
-        closingNote: 'Good company turns any simple afternoon into a keepsake. ♡',
+          'Is baar sab kuch aur bhi achha lag rha tha. bohot pyaare lag rhe the aap! Mann toh bas yahi kr rha tha ki aaphi ko dekhta jau.❤️',
+        closingNote: '28th October 2026 ♡',
         photos: [
           {
             id: 'm2-p1',

@@ -471,6 +471,7 @@ export const UsMemoriesEditor: React.FC<UsMemoriesEditorProps> = ({
         const memMatches =
           !isSearching ||
           [
+            [`${memTag} Number`, memory.number, `${memKwBase} number badge`],
             [`${memTag} Title`, memory.title, memKwBase],
             [`${memTag} Date`, memory.date, memKwBase],
             [`${memTag} Location`, memory.location, memKwBase],
@@ -525,23 +526,42 @@ export const UsMemoriesEditor: React.FC<UsMemoriesEditorProps> = ({
             isPreviewActive={isPreviewActive && previewUsMemoryId === memory.id}
           >
             {/* Primary Text Fields — right up front */}
-            <TextField
-              label="Memory Title"
-              value={memory.title}
-              searchQuery={searchQuery}
-              keywords={`${memKwBase} title heading`}
-              onChange={(v) =>
-                updateContent((p) => ({
-                  ...p,
-                  littlePlaceUs: {
-                    ...p.littlePlaceUs,
-                    memories: p.littlePlaceUs.memories.map((m, i) =>
-                      i === mIdx ? { ...m, title: v } : m
-                    ),
-                  },
-                }))
-              }
-            />
+            <div className="grid grid-cols-[88px_1fr] gap-3">
+              <TextField
+                label="Number"
+                value={memory.number}
+                searchQuery={searchQuery}
+                keywords={`${memKwBase} number badge`}
+                onChange={(v) =>
+                  updateContent((p) => ({
+                    ...p,
+                    littlePlaceUs: {
+                      ...p.littlePlaceUs,
+                      memories: p.littlePlaceUs.memories.map((m, i) =>
+                        i === mIdx ? { ...m, number: v } : m
+                      ),
+                    },
+                  }))
+                }
+              />
+              <TextField
+                label="Memory Title"
+                value={memory.title}
+                searchQuery={searchQuery}
+                keywords={`${memKwBase} title heading`}
+                onChange={(v) =>
+                  updateContent((p) => ({
+                    ...p,
+                    littlePlaceUs: {
+                      ...p.littlePlaceUs,
+                      memories: p.littlePlaceUs.memories.map((m, i) =>
+                        i === mIdx ? { ...m, title: v } : m
+                      ),
+                    },
+                  }))
+                }
+              />
+            </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <TextField

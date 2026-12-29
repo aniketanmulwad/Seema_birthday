@@ -294,6 +294,7 @@ export const WebsiteTextEditor: React.FC<WebsiteTextEditorProps> = ({
           const memTag = `Memory ${mIdx + 1}`;
           const base = `${memTag} memory ${m.number} ${m.title}`;
           return [
+            { label: `${memTag} Number`, value: m.number, keywords: `${base} number badge` },
             { label: `${memTag} Title`, value: m.title, keywords: base },
             { label: `${memTag} Date`, value: m.date, keywords: base },
             { label: `${memTag} Location`, value: m.location, keywords: base },
