@@ -228,6 +228,23 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
                 {birthdayContent.letter.salutation}
               </h2>
 
+              {/* Personal Photograph — integrated naturally between greeting and letter paragraphs */}
+              {birthdayContent.letter.photo && birthdayContent.letter.photo.trim() !== '' && (
+                <figure className="mx-auto mt-6 mb-8 w-full max-w-[260px] sm:mt-7 sm:mb-9 sm:max-w-[300px]">
+                  <div className="rounded-[14px] border border-[#efd9e1] bg-[#fffefe] p-2.5 shadow-[0_14px_34px_-14px_rgba(124,48,74,0.22)] transition-transform duration-500 ease-out sm:p-3 sm:-rotate-[0.8deg] sm:hover:rotate-0">
+                    <div className="aspect-[3/4] w-full overflow-hidden rounded-[9px] bg-[#f8eef1]">
+                      <img
+                        src={birthdayContent.letter.photo}
+                        alt={birthdayContent.letter.photoAlt}
+                        referrerPolicy="no-referrer"
+                        loading="eager"
+                        className="h-full w-full object-cover object-[50%_26%]"
+                      />
+                    </div>
+                  </div>
+                </figure>
+              )}
+
               {/* Body Paragraphs */}
               <div className="space-y-5 font-serif text-[20px] leading-[1.72] text-[#4c2835] sm:text-[21px]">
                 {birthdayContent.letter.paragraphs.map((paragraph, idx) => (

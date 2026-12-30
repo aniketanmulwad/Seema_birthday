@@ -300,6 +300,17 @@ function mergeBirthdayContent(raw: unknown): BirthdayContent {
       date: pickString(letterSource.date, defaultContent.letter.date),
       stampText: pickString(letterSource.stampText, defaultContent.letter.stampText),
       salutation: pickString(letterSource.salutation, defaultContent.letter.salutation),
+      photo:
+        typeof letterSource.photo === 'string' &&
+        letterSource.photo.trim() !== '' &&
+        letterSource.photo.trim() !== '/assets/aistudio/IMG-20261212-WA0014_8375d166.jpg'
+          ? letterSource.photo
+          : defaultContent.letter.photo,
+      photoAlt:
+        typeof letterSource.photo === 'string' &&
+        letterSource.photo.trim() === '/assets/aistudio/IMG-20261212-WA0014_8375d166.jpg'
+          ? defaultContent.letter.photoAlt
+          : pickString(letterSource.photoAlt, defaultContent.letter.photoAlt),
       paragraphs: letterParagraphs,
       closing: pickString(letterSource.closing, defaultContent.letter.closing),
       signature: pickString(letterSource.signature, defaultContent.letter.signature),
@@ -325,6 +336,29 @@ function mergeBirthdayContent(raw: unknown): BirthdayContent {
     },
     littlePlaceUs: {
       ...mergeSection(defaultContent.littlePlaceUs, usSource),
+      letterPhoto: (() => {
+        const lpSource = isPlainObject(usSource.letterPhoto) ? usSource.letterPhoto : {};
+        const legacyCoffeeImage = '/src/assets/images/memory_coffee_morning_1798264727334.jpg';
+        const legacyCoffeeAlt =
+          'Two warm coffee cups resting beside soft blush flowers on a wooden table';
+        const rawImage =
+          typeof lpSource.image === 'string' ? lpSource.image.trim() : '';
+        const useDefaultImage = rawImage === '' || rawImage === legacyCoffeeImage;
+        const rawAlt = typeof lpSource.alt === 'string' ? lpSource.alt.trim() : '';
+        const useDefaultAlt = useDefaultImage && (rawAlt === '' || rawAlt === legacyCoffeeAlt);
+        return {
+          image: useDefaultImage
+            ? defaultContent.littlePlaceUs.letterPhoto.image
+            : lpSource.image as string,
+          alt: useDefaultAlt
+            ? defaultContent.littlePlaceUs.letterPhoto.alt
+            : pickString(lpSource.alt, defaultContent.littlePlaceUs.letterPhoto.alt),
+          caption: pickString(
+            lpSource.caption,
+            defaultContent.littlePlaceUs.letterPhoto.caption
+          ),
+        };
+      })(),
       letterBlocks,
       memories: usMemories,
     },

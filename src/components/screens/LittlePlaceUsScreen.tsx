@@ -732,6 +732,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                     alt={us.letterPhoto.alt}
                     aspectClass="aspect-[4/4.2]"
                     emptyHint={us.emptyPhotoHint}
+                    imgClassName="object-[50%_58%]"
                     loading="eager"
                   />
                   <span

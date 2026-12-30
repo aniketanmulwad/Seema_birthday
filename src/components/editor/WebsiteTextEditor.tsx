@@ -224,6 +224,8 @@ export const WebsiteTextEditor: React.FC<WebsiteTextEditorProps> = ({
         { label: 'Letter Date Label', value: content.letter.date, keywords: 'letter date' },
         { label: 'Envelope Stamp Text', value: content.letter.stampText, keywords: 'letter stamp' },
         { label: 'Salutation', value: content.letter.salutation, keywords: 'letter greeting dear' },
+        { label: 'Letter Photo Path', value: content.letter.photo, keywords: 'letter photo image' },
+        { label: 'Letter Photo Alt Text', value: content.letter.photoAlt, keywords: 'letter photo alt' },
         ...content.letter.paragraphs.map((p, idx) => ({
           label: `Paragraph ${idx + 1}`,
           value: p,
@@ -2011,6 +2013,33 @@ export const WebsiteTextEditor: React.FC<WebsiteTextEditorProps> = ({
                   }))
                 }
               />
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <TextField
+                  label="Letter Photo Path"
+                  value={content.letter.photo}
+                  searchQuery={searchQuery}
+                  keywords="letter photo image"
+                  onChange={(v) =>
+                    updateContent((p) => ({
+                      ...p,
+                      letter: { ...p.letter, photo: v },
+                    }))
+                  }
+                />
+                <TextField
+                  label="Letter Photo Alt Text"
+                  value={content.letter.photoAlt}
+                  searchQuery={searchQuery}
+                  keywords="letter photo alt"
+                  onChange={(v) =>
+                    updateContent((p) => ({
+                      ...p,
+                      letter: { ...p.letter, photoAlt: v },
+                    }))
+                  }
+                />
+              </div>
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
