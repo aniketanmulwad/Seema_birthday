@@ -112,7 +112,7 @@ export const birthdayContent = {
   /** Top Navigation Labels */
   navigation: {
     celebration: 'Celebration',
-    memories: 'Memories',
+    memories: 'You🙈',
     reasons: 'Reasons',
     letter: 'Letter',
     final: 'Finale',
@@ -230,7 +230,7 @@ export const birthdayContent = {
   /** Screen 4 — Little Reasons (Edit any of the 4 cards below) */
   reasonsIntro: {
     eyebrow: 'Chapter Three',
-    heading: 'Little Reasons You Mean So Much',
+    heading: 'Little Reasons ',
     subheading:
       'Tap each heart to turn it over and read a small note I wanted you to know.',
     counterOfLabel: 'of',
@@ -275,7 +275,7 @@ export const birthdayContent = {
   /** Screen 5 — A Letter (Edit the salutation, paragraphs, closing & signature) */
   letterIntro: {
     eyebrow: 'Chapter Four',
-    heading: 'A Note Written Just for You',
+    heading: 'Birthday Note ',
     subheading:
       'Tap the seal to open the envelope and read what I wanted to tell you today.',
     openButtonLabel: 'Open the Letter',
@@ -291,22 +291,25 @@ export const birthdayContent = {
     photoAlt:
       'Seema smiling gently while looking to the side, wearing a dark green saree with red and gold borders, red embroidered blouse, traditional gold necklaces, jhumkas, green and gold bangles, and pink flowers in her hair',
     paragraphs: [
-      'Happy Birthday. Before the day gets busy with calls, messages, and cake, I wanted to make a small, quiet space that is just for you.',
-      'We spend so much time rushing through normal days that we rarely stop to tell the people we care about how much they actually mean to us. Today felt like the right day to say it properly — thank you for being such a genuinely warm, thoughtful person to know.',
-      'I admire how kindly you treat people, how easily you make ordinary moments feel comfortable, and how real your smile always is. You carry a quiet strength with you, even when you don’t realise how much others notice and appreciate it.',
-      'For this new year, I just hope life is gentle with you. I hope you get slow, peaceful mornings, chances that excite you, good music, great food, and lots of reasons to laugh hard. And whenever you have a long day, I hope you remember that you are deeply valued — exactly as you are.',
+      "First of all, I'm really sorry for wishing you late. I know I'm a little late, but that doesn't mean I didn't want to make your day special. I hope your birthday was as beautiful as you are.",
+      "I just want to wish you all the happiness in the world, because honestly, you deserve every bit of it. I hope life gives you countless reasons to smile, beautiful moments to remember, and opportunities that take you closer to everything you've ever dreamed of.",
+      'I hope you always keep that beautiful smile on your face. Never lose the little things that make you who you are. Keep being the same kind, sweet and wonderful person you are.',
+      'May all your little wishes come true, may your difficult days become easier, and may every new morning bring something beautiful into your life. I hope you meet people who appreciate you, moments that make your heart happy, and experiences that you will remember with a smile.',
+      "I also hope you find people who understand your silence without making you explain everything, people who notice when something is wrong even when you say you're fine, and people with whom you can always be yourself.",
+      "And if there's one more wish I could make for you, it would be this: may you live a long, beautiful life, and may a few of my years be added to yours. I hope you get to experience all the happiness life has to offer.",
+      'And whenever life gets a little difficult, I hope you never forget how special and valuable you are. You deserve to be happy, not just on your birthday, but on every ordinary day of your life.',
+      'Once again, a very happy birthday, Seema. Keep smiling, keep shining, and never stop being you.',
     ],
-    closing: 'Wishing you the happiest birthday,',
+    closing: '',
     signature: 'With all my warmth, always',
   },
 
   /** Screen 6 — Final Surprise */
   final: {
     eyebrow: 'Always Wishing You Well',
-    heading: 'You deserve all the happiness in the world, Seema.',
-    subheading:
-      'May this birthday bring you soft mornings, proud milestones, and the kind of joy that stays long after the candles are gone.',
-    signature: 'Made with care, just for you.',
+    heading: 'You deserve all the happiness in the world, Seema ',
+    subheading: 'Again keep smiling, my little cute princess.🫶',
+    signature: '',
     showerButtonLabel: 'Send a Heart Shower',
     replayButtonLabel: 'Replay from the Beginning',
     footerLinks: {
@@ -320,7 +323,7 @@ export const birthdayContent = {
   /** Screen 7 — Three Wishes, Just for You ♡ */
   threeWishes: {
     openFromFinaleLabel: 'Make Your Three Wishes ♡',
-    eyebrow: 'A Little Magic · Just for Seema',
+    eyebrow: 'A Little Magic · for Seema',
     heading: 'Three Wishes, Just for You ♡',
     subtitle: 'Every little wish deserves a little magic.',
     wakeButtonLabel: 'Wake Up Your Genie',
@@ -358,25 +361,22 @@ export const birthdayContent = {
         id: 'wish-01',
         number: '01',
         icon: 'sparkles',
-        title: 'First Little Wish',
-        description:
-          'Something sweet that would make your day shine a little brighter.',
+        title: 'First Wish',
+        description: '',
       },
       {
         id: 'wish-02',
         number: '02',
         icon: 'heart',
-        title: 'Second Heart Wish',
-        description:
-          'A moment, surprise, or memory your heart has been dreaming of.',
+        title: 'Second Wish',
+        description: '',
       },
       {
         id: 'wish-03',
         number: '03',
         icon: 'star',
-        title: 'Third Starry Wish',
-        description:
-          'Anything at all — big or small — you would love to see come true.',
+        title: 'Third Wish',
+        description: '',
       },
     ] as WishItem[],
   },

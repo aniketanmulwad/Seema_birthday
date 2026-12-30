@@ -285,7 +285,12 @@ function mergeBirthdayContent(raw: unknown): BirthdayContent {
     recipientName: pickString(source.recipientName, defaultContent.recipientName),
     senderSignature: pickString(source.senderSignature, defaultContent.senderSignature),
     brandTitle: pickString(source.brandTitle, defaultContent.brandTitle),
-    navigation: mergeSection(defaultContent.navigation, source.navigation),
+    navigation: (() => {
+      const mergedNav = mergeSection(defaultContent.navigation, source.navigation);
+      return mergedNav.memories === 'Memories'
+        ? { ...mergedNav, memories: defaultContent.navigation.memories }
+        : mergedNav;
+    })(),
     landing: mergeSection(defaultContent.landing, source.landing),
     celebration: {
       ...mergeSection(defaultContent.celebration, source.celebration),

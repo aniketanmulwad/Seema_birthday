@@ -10,7 +10,7 @@ export type ScreenId =
 
 export const EXPERIENCE_NAV: { id: ScreenId; label: string }[] = [
   { id: 'celebration', label: 'Celebration' },
-  { id: 'memories', label: 'Memories' },
+  { id: 'memories', label: 'You🙈' },
   { id: 'reasons', label: 'Reasons' },
   { id: 'letter', label: 'Letter' },
   { id: 'final', label: 'Finale' },

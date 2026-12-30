@@ -253,14 +253,21 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
               </div>
 
               {/* Closing & Signature */}
-              <div className="mt-10 border-t border-[#f2dfe6] pt-6">
-                <p className="font-serif text-xl italic text-[#6b4250]">
-                  {birthdayContent.letter.closing}
-                </p>
-                <p className="mt-2 font-serif text-[28px] font-medium italic text-[#c95376]">
-                  {birthdayContent.letter.signature}
-                </p>
-              </div>
+              {(birthdayContent.letter.closing.trim() ||
+                birthdayContent.letter.signature.trim()) && (
+                <div className="mt-10 border-t border-[#f2dfe6] pt-6">
+                  {birthdayContent.letter.closing.trim() && (
+                    <p className="font-serif text-xl italic text-[#6b4250]">
+                      {birthdayContent.letter.closing}
+                    </p>
+                  )}
+                  {birthdayContent.letter.signature.trim() && (
+                    <p className="mt-2 font-serif text-[28px] font-medium italic text-[#c95376]">
+                      {birthdayContent.letter.signature}
+                    </p>
+                  )}
+                </div>
+              )}
             </article>
 
             {/* Actions */}

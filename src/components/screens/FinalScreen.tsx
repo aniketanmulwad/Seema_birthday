@@ -36,13 +36,19 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
           {birthdayContent.final.heading}
         </h1>
 
-        <p className="mb-6 max-w-xl text-[16px] leading-relaxed text-[#6b4250] sm:text-lg">
+        <p
+          className={`max-w-xl text-[16px] leading-relaxed text-[#6b4250] sm:text-lg ${
+            birthdayContent.final.signature.trim() ? 'mb-6' : 'mb-11'
+          }`}
+        >
           {birthdayContent.final.subheading}
         </p>
 
-        <p className="mb-11 font-serif text-2xl italic text-[#c95376] sm:text-[28px]">
-          {birthdayContent.final.signature}
-        </p>
+        {birthdayContent.final.signature.trim() && (
+          <p className="mb-11 font-serif text-2xl italic text-[#c95376] sm:text-[28px]">
+            {birthdayContent.final.signature}
+          </p>
+        )}
 
         {/* Finale Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-3.5">
@@ -68,41 +74,6 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
             <span>{birthdayContent.threeWishes.openFromFinaleLabel}</span>
           </button>
         </div>
-
-        {/* Quiet Revisit Links */}
-        <footer className="mt-16 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#8a606e] sm:text-[13px]">
-          <button
-            type="button"
-            onClick={() => onNavigate('celebration')}
-            className="cursor-pointer transition-colors hover:text-[#c95376]"
-          >
-            {birthdayContent.final.footerLinks.celebration}
-          </button>
-          <span aria-hidden="true">·</span>
-          <button
-            type="button"
-            onClick={() => onNavigate('memories')}
-            className="cursor-pointer transition-colors hover:text-[#c95376]"
-          >
-            {birthdayContent.final.footerLinks.memories}
-          </button>
-          <span aria-hidden="true">·</span>
-          <button
-            type="button"
-            onClick={() => onNavigate('reasons')}
-            className="cursor-pointer transition-colors hover:text-[#c95376]"
-          >
-            {birthdayContent.final.footerLinks.reasons}
-          </button>
-          <span aria-hidden="true">·</span>
-          <button
-            type="button"
-            onClick={() => onNavigate('letter')}
-            className="cursor-pointer transition-colors hover:text-[#c95376]"
-          >
-            {birthdayContent.final.footerLinks.letter}
-          </button>
-        </footer>
       </div>
     </section>
   );
