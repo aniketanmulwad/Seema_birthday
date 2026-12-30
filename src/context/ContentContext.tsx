@@ -13,9 +13,11 @@ import {
 } from '../data/birthdayContent';
 
 const DRAFT_STORAGE_KEY = 'seema-birthday-text-draft-v1';
+const CONTENT_BASE_VERSION = '2026-12-30T15:48:30.772Z';
 
 interface StoredDraftPayload {
   savedAt: string;
+  baseVersion?: string;
   content: BirthdayContent;
 }
 
@@ -385,11 +387,22 @@ function readInitialDraft(): {
       };
     }
     const parsed = JSON.parse(raw) as Partial<StoredDraftPayload>;
+    const savedAt = typeof parsed.savedAt === 'string' ? parsed.savedAt : null;
+    const isStalePreDeployDraft =
+      parsed.baseVersion !== CONTENT_BASE_VERSION &&
+      (!savedAt || savedAt < CONTENT_BASE_VERSION);
+    if (isStalePreDeployDraft) {
+      return {
+        content: cloneContent(defaultContent),
+        hasDraft: false,
+        lastSavedAt: null,
+      };
+    }
     const merged = mergeBirthdayContent(parsed.content ?? parsed);
     return {
       content: merged,
       hasDraft: true,
-      lastSavedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : null,
+      lastSavedAt: savedAt,
     };
   } catch {
     return {
@@ -427,7 +440,11 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
     (override?: BirthdayContent) => {
       const target = override ?? content;
       const savedAt = new Date().toISOString();
-      const payload: StoredDraftPayload = { savedAt, content: target };
+      const payload: StoredDraftPayload = {
+        savedAt,
+        baseVersion: CONTENT_BASE_VERSION,
+        content: target,
+      };
       try {
         window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
         setContent(target);
@@ -480,7 +497,11 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
       }
       const merged = mergeBirthdayContent(parsed);
       const savedAt = new Date().toISOString();
-      const payload: StoredDraftPayload = { savedAt, content: merged };
+      const payload: StoredDraftPayload = {
+        savedAt,
+        baseVersion: CONTENT_BASE_VERSION,
+        content: merged,
+      };
       try {
         window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
       } catch {
