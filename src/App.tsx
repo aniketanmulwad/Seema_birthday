@@ -16,10 +16,14 @@ import { ContentProvider, useBirthdayContent } from './context/ContentContext';
 import { ScreenId } from './types';
 import { audioController, AudioSnapshot } from './utils/audioController';
 
+// Set to true whenever you want to restore the Edit Website button and panel.
+const SHOW_EDIT_WEBSITE = false;
+
 function BirthdayExperience() {
   const { content } = useBirthdayContent();
   const [activeScreen, setActiveScreen] = useState<ScreenId>('landing');
   const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const editorVisible = SHOW_EDIT_WEBSITE && isEditorOpen;
   const [audioState, setAudioState] = useState<AudioSnapshot>(() =>
     audioController.getSnapshot()
   );
@@ -39,8 +43,8 @@ function BirthdayExperience() {
 
   // Pause audio while the temporary Website Text Editor is open and resume on close
   useEffect(() => {
-    audioController.setEditorOpen(isEditorOpen);
-  }, [isEditorOpen]);
+    audioController.setEditorOpen(editorVisible);
+  }, [editorVisible]);
 
   const activeTrack = activeScreen === 'us' ? 'us' : 'bg';
   const currentTrackHasError = audioState.trackErrors[activeTrack];
@@ -66,15 +70,15 @@ function BirthdayExperience() {
 
   // Gentle welcome heart sparkle upon arriving at Final Surprise or Screen 7
   useEffect(() => {
-    if (!isEditorOpen && (activeScreen === 'final' || activeScreen === 'us')) {
+    if (!editorVisible && (activeScreen === 'final' || activeScreen === 'us')) {
       const id = window.setTimeout(() => {
         triggerBurst('hearts');
       }, 320);
       return () => window.clearTimeout(id);
     }
-  }, [activeScreen, isEditorOpen, triggerBurst]);
+  }, [activeScreen, editorVisible, triggerBurst]);
 
-  if (isEditorOpen) {
+  if (editorVisible) {
     return (
       <WebsiteTextEditor
         currentScreen={activeScreen}
@@ -166,11 +170,15 @@ function BirthdayExperience() {
         )}
       </main>
 
-      {/* Unified floating play/pause control stacked neatly above Edit Website button */}
+      {/* Unified floating play/pause control (sits neatly at bottom-right while editor is hidden) */}
       {!currentTrackHasError && (
         <div
           data-audio-ignore-unlock
-          className="fixed right-4 bottom-[68px] z-40 sm:right-6 sm:bottom-[72px]"
+          className={`fixed right-4 z-40 sm:right-6 ${
+            SHOW_EDIT_WEBSITE
+              ? 'bottom-[68px] sm:bottom-[72px]'
+              : 'bottom-4 sm:bottom-6'
+          }`}
         >
           <button
             type="button"
@@ -200,18 +208,20 @@ function BirthdayExperience() {
         </div>
       )}
 
-      {/* Small temporary floating button opening the Website Text Editor */}
-      <button
-        type="button"
-        data-audio-ignore-unlock
-        onClick={() => {
-          setIsEditorOpen(true);
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        }}
-        className="fixed right-4 bottom-4 z-40 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/94 px-3.5 text-xs font-medium text-zinc-700 shadow-[0_8px_24px_-10px_rgba(24,24,27,0.28)] backdrop-blur-md transition-all duration-200 hover:border-[#b84264] hover:text-[#b84264] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b84264] whitespace-nowrap shrink-0 sm:right-6 sm:bottom-6"
-      >
-        <span>Edit Website</span>
-      </button>
+      {/* Small temporary floating button opening the Website Text Editor (hidden when SHOW_EDIT_WEBSITE is false) */}
+      {SHOW_EDIT_WEBSITE && (
+        <button
+          type="button"
+          data-audio-ignore-unlock
+          onClick={() => {
+            setIsEditorOpen(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }}
+          className="fixed right-4 bottom-4 z-40 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/94 px-3.5 text-xs font-medium text-zinc-700 shadow-[0_8px_24px_-10px_rgba(24,24,27,0.28)] backdrop-blur-md transition-all duration-200 hover:border-[#b84264] hover:text-[#b84264] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b84264] whitespace-nowrap shrink-0 sm:right-6 sm:bottom-6"
+        >
+          <span>Edit Website</span>
+        </button>
+      )}
     </div>
   );
 }
