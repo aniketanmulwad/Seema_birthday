@@ -20,11 +20,14 @@ let usAudio: HTMLAudioElement | null = null;
 let initialized = false;
 let hasAttemptedInitialAutoplay = false;
 let unlockListenersAttached = false;
+let lifecycleListenersAttached = false;
 
 let activeTrack: AudioTrack = 'bg';
 let prevTrack: AudioTrack | null = null;
 let userPaused = false;
 let editorOpen = false;
+let pageHidden = false;
+let resumeOnReturn = false;
 let isPlaying = false;
 let autoplayBlocked = false;
 let trackErrors: Record<AudioTrack, boolean> = { bg: false, us: false };
@@ -39,6 +42,27 @@ function getAudioElement(track: AudioTrack): HTMLAudioElement | null {
   return track === 'us' ? usAudio : bgAudio;
 }
 
+function isPageVisible(): boolean {
+  if (typeof document === 'undefined') return true;
+  return document.visibilityState !== 'hidden';
+}
+
+function isAnyAudioPlaying(): boolean {
+  return Boolean(
+    isPlaying || (bgAudio && !bgAudio.paused) || (usAudio && !usAudio.paused)
+  );
+}
+
+function pauseAllAudio(): void {
+  if (bgAudio && !bgAudio.paused) {
+    bgAudio.pause();
+  }
+  if (usAudio && !usAudio.paused) {
+    usAudio.pause();
+  }
+  isPlaying = false;
+}
+
 function resetAudioTimeSafely(audio: HTMLAudioElement): void {
   if (audio.currentTime === 0) return;
   try {
@@ -51,7 +75,7 @@ function resetAudioTimeSafely(audio: HTMLAudioElement): void {
 function handleFirstInteraction(event: Event): void {
   const target = event.target as HTMLElement | null;
   if (target?.closest('[data-audio-ignore-unlock]')) return;
-  if (userPaused || editorOpen) return;
+  if (pageHidden || !isPageVisible() || userPaused || editorOpen) return;
 
   const audio = getAudioElement(activeTrack);
   if (!audio || !audio.paused) {
@@ -71,6 +95,8 @@ function attachUnlockListeners(): void {
   if (
     typeof document === 'undefined' ||
     unlockListenersAttached ||
+    pageHidden ||
+    !isPageVisible() ||
     userPaused ||
     editorOpen ||
     isPlaying
@@ -117,6 +143,89 @@ function removeUnlockListeners(): void {
   );
 }
 
+function handleVisibilityChange(): void {
+  if (document.visibilityState === 'hidden') {
+    const shouldResume =
+      !userPaused && !editorOpen && (isAnyAudioPlaying() || resumeOnReturn);
+    resumeOnReturn = shouldResume;
+    pageHidden = true;
+    removeUnlockListeners();
+    pauseAllAudio();
+    emit();
+    return;
+  }
+
+  // Tab became visible again
+  pageHidden = false;
+  if (editorOpen || userPaused || trackErrors[activeTrack]) {
+    emit();
+    return;
+  }
+
+  if (resumeOnReturn) {
+    playTrack(activeTrack);
+    return;
+  }
+
+  if (autoplayBlocked && !isPlaying) {
+    attachUnlockListeners();
+  }
+  emit();
+}
+
+function handlePageHide(event: PageTransitionEvent): void {
+  const shouldResume =
+    event.persisted &&
+    !userPaused &&
+    !editorOpen &&
+    (isAnyAudioPlaying() || resumeOnReturn);
+  resumeOnReturn = shouldResume;
+  pageHidden = true;
+  removeUnlockListeners();
+  pauseAllAudio();
+  emit();
+}
+
+function handlePageShow(event: PageTransitionEvent): void {
+  pageHidden = !isPageVisible();
+  if (
+    event.persisted &&
+    !pageHidden &&
+    !editorOpen &&
+    !userPaused &&
+    resumeOnReturn &&
+    !trackErrors[activeTrack]
+  ) {
+    playTrack(activeTrack);
+    return;
+  }
+  emit();
+}
+
+function handleBeforeUnload(): void {
+  resumeOnReturn = false;
+  pageHidden = true;
+  removeUnlockListeners();
+  pauseAllAudio();
+}
+
+function attachLifecycleListeners(): void {
+  if (
+    lifecycleListenersAttached ||
+    typeof window === 'undefined' ||
+    typeof document === 'undefined'
+  ) {
+    return;
+  }
+  lifecycleListenersAttached = true;
+  pageHidden = !isPageVisible();
+
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('pagehide', handlePageHide);
+  window.addEventListener('pageshow', handlePageShow);
+  window.addEventListener('beforeunload', handleBeforeUnload);
+}
+
 function createPersistentAudio(src: string): HTMLAudioElement {
   const audio = new Audio(src);
   audio.loop = true;
@@ -130,22 +239,27 @@ function ensureInitialized(): void {
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
 
+  attachLifecycleListeners();
+
   bgAudio = createPersistentAudio(BACKGROUND_SONG_SRC);
   usAudio = createPersistentAudio(US_SONG_SRC);
 
   bgAudio.addEventListener('play', () => {
+    if (pageHidden || !isPageVisible() || editorOpen || userPaused || activeTrack !== 'bg') {
+      bgAudio?.pause();
+      return;
+    }
     if (usAudio && !usAudio.paused) {
       usAudio.pause();
     }
-    if (activeTrack === 'bg') {
-      isPlaying = true;
-      autoplayBlocked = false;
-      if (trackErrors.bg) {
-        trackErrors = { ...trackErrors, bg: false };
-      }
-      removeUnlockListeners();
-      emit();
+    isPlaying = true;
+    resumeOnReturn = true;
+    autoplayBlocked = false;
+    if (trackErrors.bg) {
+      trackErrors = { ...trackErrors, bg: false };
     }
+    removeUnlockListeners();
+    emit();
   });
 
   bgAudio.addEventListener('pause', () => {
@@ -159,24 +273,28 @@ function ensureInitialized(): void {
     trackErrors = { ...trackErrors, bg: true };
     if (activeTrack === 'bg') {
       isPlaying = false;
+      resumeOnReturn = false;
       removeUnlockListeners();
     }
     emit();
   });
 
   usAudio.addEventListener('play', () => {
+    if (pageHidden || !isPageVisible() || editorOpen || userPaused || activeTrack !== 'us') {
+      usAudio?.pause();
+      return;
+    }
     if (bgAudio && !bgAudio.paused) {
       bgAudio.pause();
     }
-    if (activeTrack === 'us') {
-      isPlaying = true;
-      autoplayBlocked = false;
-      if (trackErrors.us) {
-        trackErrors = { ...trackErrors, us: false };
-      }
-      removeUnlockListeners();
-      emit();
+    isPlaying = true;
+    resumeOnReturn = true;
+    autoplayBlocked = false;
+    if (trackErrors.us) {
+      trackErrors = { ...trackErrors, us: false };
     }
+    removeUnlockListeners();
+    emit();
   });
 
   usAudio.addEventListener('pause', () => {
@@ -190,6 +308,7 @@ function ensureInitialized(): void {
     trackErrors = { ...trackErrors, us: true };
     if (activeTrack === 'us') {
       isPlaying = false;
+      resumeOnReturn = false;
       removeUnlockListeners();
     }
     emit();
@@ -198,7 +317,17 @@ function ensureInitialized(): void {
 
 function playTrack(track: AudioTrack): void {
   ensureInitialized();
+  pageHidden = !isPageVisible();
+
   if (editorOpen || trackErrors[track]) return;
+  if (pageHidden) {
+    if (!userPaused) {
+      resumeOnReturn = true;
+    }
+    pauseAllAudio();
+    emit();
+    return;
+  }
 
   const target = getAudioElement(track);
   const other = getAudioElement(track === 'us' ? 'bg' : 'us');
@@ -215,6 +344,7 @@ function playTrack(track: AudioTrack): void {
   if (!target.paused) {
     if (activeTrack === track) {
       isPlaying = true;
+      resumeOnReturn = true;
       autoplayBlocked = false;
       removeUnlockListeners();
       emit();
@@ -226,7 +356,7 @@ function playTrack(track: AudioTrack): void {
   try {
     playPromise = target.play();
   } catch {
-    if (activeTrack === track && !editorOpen) {
+    if (activeTrack === track && !editorOpen && !pageHidden && isPageVisible()) {
       isPlaying = false;
       autoplayBlocked = true;
       attachUnlockListeners();
@@ -238,17 +368,29 @@ function playTrack(track: AudioTrack): void {
   if (playPromise !== undefined) {
     playPromise
       .then(() => {
-        if (activeTrack !== track || editorOpen) {
+        if (
+          activeTrack !== track ||
+          editorOpen ||
+          userPaused ||
+          pageHidden ||
+          !isPageVisible()
+        ) {
           target.pause();
           return;
         }
         isPlaying = true;
+        resumeOnReturn = true;
         autoplayBlocked = false;
         removeUnlockListeners();
         emit();
       })
       .catch((err: unknown) => {
         if (activeTrack !== track || editorOpen) return;
+        if (pageHidden || !isPageVisible()) {
+          isPlaying = false;
+          emit();
+          return;
+        }
         if (!target.paused) return;
 
         const isAbort =
@@ -280,16 +422,25 @@ export const audioController = {
     };
   },
 
-  /** Attempt immediate autoplay of birthday-background.mp3 on initial page load. */
+  /** Attempt immediate autoplay of birthday-background.mp3 only when tab is visible. */
   initAutoplay(): void {
     ensureInitialized();
     if (hasAttemptedInitialAutoplay) return;
     hasAttemptedInitialAutoplay = true;
 
     prevTrack = activeTrack;
-    if (!editorOpen && !userPaused && !trackErrors[activeTrack]) {
-      playTrack(activeTrack);
+    if (editorOpen || userPaused || trackErrors[activeTrack]) return;
+
+    if (!isPageVisible()) {
+      pageHidden = true;
+      resumeOnReturn = true;
+      pauseAllAudio();
+      emit();
+      return;
     }
+
+    resumeOnReturn = true;
+    playTrack(activeTrack);
   },
 
   /** Switch tracks on navigation without ever resetting background music currentTime. */
@@ -299,9 +450,8 @@ export const audioController = {
     activeTrack = nextTrack;
 
     if (editorOpen) {
-      if (bgAudio && !bgAudio.paused) bgAudio.pause();
-      if (usAudio && !usAudio.paused) usAudio.pause();
-      isPlaying = false;
+      removeUnlockListeners();
+      pauseAllAudio();
       emit();
       return;
     }
@@ -317,6 +467,7 @@ export const audioController = {
         resetAudioTimeSafely(usAudio);
       }
       if (!userPaused && !trackErrors.us) {
+        resumeOnReturn = true;
         playTrack('us');
       } else {
         isPlaying = Boolean(usAudio && !usAudio.paused);
@@ -324,13 +475,14 @@ export const audioController = {
         emit();
       }
     } else {
-      // Stop Lost in Love when returning to Screens 1-6
+      // Stop Lost in Love when returning to Screens 1-7
       if (usAudio && !usAudio.paused) usAudio.pause();
       if (previous === 'us' && usAudio) {
         resetAudioTimeSafely(usAudio);
       }
       // Keep or resume background music without resetting its currentTime
       if (!userPaused && !trackErrors.bg) {
+        resumeOnReturn = true;
         playTrack('bg');
       } else {
         isPlaying = Boolean(bgAudio && !bgAudio.paused);
@@ -347,12 +499,13 @@ export const audioController = {
 
     if (open) {
       removeUnlockListeners();
-      if (bgAudio && !bgAudio.paused) bgAudio.pause();
-      if (usAudio && !usAudio.paused) usAudio.pause();
-      isPlaying = false;
+      pauseAllAudio();
       emit();
     } else if (!userPaused && !trackErrors[activeTrack]) {
-      playTrack(activeTrack);
+      resumeOnReturn = true;
+      if (isPageVisible()) {
+        playTrack(activeTrack);
+      }
     } else {
       emit();
     }
@@ -362,6 +515,7 @@ export const audioController = {
     ensureInitialized();
     if (trackErrors[activeTrack]) return;
     userPaused = false;
+    resumeOnReturn = true;
     playTrack(activeTrack);
   },
 
@@ -373,9 +527,11 @@ export const audioController = {
 
     if (audio.paused) {
       userPaused = false;
+      resumeOnReturn = true;
       playTrack(activeTrack);
     } else {
       userPaused = true;
+      resumeOnReturn = false;
       autoplayBlocked = false;
       removeUnlockListeners();
       audio.pause();

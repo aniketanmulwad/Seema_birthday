@@ -300,8 +300,8 @@ export const birthdayContent = {
       'And whenever life gets a little difficult, I hope you never forget how special and valuable you are. You deserve to be happy, not just on your birthday, but on every ordinary day of your life.',
       'Once again, a very happy birthday, Seema. Keep smiling, keep shining, and never stop being you.',
     ],
-    closing: '',
-    signature: 'With all my warmth, always',
+    closing: 'With all my warmth, always.',
+    signature: 'Ayan',
   },
 
   /** Screen 6 — Final Surprise */
@@ -424,18 +424,17 @@ export const birthdayContent = {
         caption: '',
         position: 'center',
         label: '✨',
-        text: 'Jab pehli baar aapko dekha tha, bas aap hi mein khoya rahoon sa feel ho raha tha. Woh aapki aankhein, smile, aapki presence... ajeeb sa ehsaas tha. Bas kabhi fade na ho, aisa lag raha tha jaise kisi apne ka barson se intezaar tha aur woh mil gaya ho.\n\nUsi din se maano jaise aankhon ko bas ek hi chehra dekhna ho, har roz shaam ko intezaar.\n\nAur baad mein 16th August 2026 ko aapse baat ki, achha feel hua bohot. Aapki baatein jaise poem ho, mann karta hai woh poem kabhi khatam hi na ho.\n\nKuch the moments jisse hurt hua bohot, shayad use kabhi words mein explain na kar sakoon, par ismein aapki koi galti nahi thi. And shayad mujhe ye pehle se pata hota, tab bhi main same path hi follow karta kyunki aapse milna hi best part hai meri life ka.\n\nShayad kuch din aur uske baad jaisa aapne kaha tha, "Ek din aise hi gayab ho jaungi aur wapas bhi nahi aana." Kaash waqt ko yahin rok pata.\n\nPar koi na, jab agli baar milenge tab bachpan mein hi dhoondh lunga aur kabhi jaane nahi dunga.\n\nLove you yaar, Seema.\n\nAyan.',
+        text: 'Jab pehli baar aapko dekha tha, bas aap hi mein khoya rahoon sa feel ho raha tha. Woh aapki aankhein, smile, aapki presence... ajeeb sa ehsaas tha. Bas kabhi fade na ho, aisa lag raha tha jaise kisi apne ka barson se intezaar tha aur woh mil gaya ho.\n\nUsi din se maano jaise aankhon ko bas ek hi chehra dekhna ho, har roz shaam ko intezaar.\n\nAur baad mein aapse baat hui, achha feel hua bohot. Aapki baatein jaise poem ho, mann karta hai woh poem kabhi khatam hi na ho.\n\nKuch the moments jisse hurt hua bohot, shayad use kabhi words mein explain na kar sakoon, par ismein aapki koi galti nahi thi. And shayad mujhe ye pehle se pata hota, tab bhi main same path hi follow karta kyunki aapse milna hi best part hai meri life ka.\n\nShayad kuch din aur uske baad jaisa aapne kaha tha, "Ek din aise hi gayab ho jaungi aur wapas bhi nahi aana." Kaash waqt ko yahin rok pata.\n\nPar koi na, jab agli baar milenge tab bachpan mein hi dhoondh lunga aur kabhi jaane nahi dunga.\n\nLove you yaar, Seema.\n\nAyan.',
       },
     ] as UsLetterBlock[],
-    memoriesSectionEyebrow: 'Our Memories',
-    memoriesSectionHeading: 'Four Chapters to Keep',
-    memoriesSectionSubheading:
-      'Each chapter holds its own story, date, location, and growing photo gallery. Open any memory below to step inside.',
+    memoriesSectionEyebrow: 'Memories',
+    memoriesSectionHeading: 'Two Chapters to Keep',
+    memoriesSectionSubheading: 'Each chapter holds its own story.',
     openMemoryLabel: 'Open Memory',
     backToMemoriesLabel: 'Back to Our Memories',
     previousMemoryLabel: 'Previous Memory',
     nextMemoryLabel: 'Next Memory',
-    storySectionLabel: 'The Full Story',
+    storySectionLabel: 'Story',
     gallerySectionLabel: 'Saved Photographs',
     emptyPhotoHint: 'Ready for a new photo',
     photoPrefix: 'Photo',
@@ -445,7 +444,7 @@ export const birthdayContent = {
     framePluralLabel: 'Frames',
     photoSlotSingularLabel: 'photo slot',
     photoSlotPluralLabel: 'photo slots',
-    playSongButtonLabel: 'Play our song ♡',
+    playSongButtonLabel: 'Play song ♡',
     audioPlayLabel: 'Play',
     audioPauseLabel: 'Pause',
     counterOfLabel: 'of',
@@ -467,16 +466,16 @@ export const birthdayContent = {
           'Some evenings settle into your memory before they even finish — warm lights, unhurried laughter, and the quiet feeling that you did not want to check the clock.',
         longStory:
           'Pata nahi kyun, us din tumse milne se pehle hi ek alag si excitement thi. Thodi nervousness, thodi si ghabrahat aur chehre par bina wajah wali smile. Samajh nhi aa rha tha ki saamne aakar kya baat karunga, bas milne ka khayal hi kaafi tha.!❤️\n',
-        closingNote: '25th September 2026♡',
+        closingNote: '16th of September 2026♡',
         photos: [
           {
             id: 'm1-p1',
-            image: '/assets/aistudio/IMG-20261229-WA0010_1__fcc1332f.jpg',
-            alt: 'Black-and-white portrait of Seema smiling softly in a traditional saree and jewellery against foliage',
+            image: '/assets/aistudio/file_000000003c249211969f76de82dcb6b6_62df6993.png',
+            alt: 'Seema smiling back over her shoulder against lush green foliage wearing a dark green blouse, red and gold saree, nose ring, jhumkas, and bangles',
             caption: "And that's where it all began...",
             note: 'Swap this image with a favourite wide shot from Memory 1 via Edit Website → Us & Memories.',
             size: 'portrait',
-            position: '50% 58%',
+            position: '50% 50%',
             stamp: 'Frame 01',
           },
           {
@@ -517,15 +516,15 @@ export const birthdayContent = {
         title: 'A little silence ',
         date: '',
         location: '',
-        coverImage: '/assets/aistudio/IMG-20260921-WA0041_d622f227.jpg',
-        coverAlt: 'Seema standing beside a carved stone temple wearing a dark green floral embroidered salwar suit',
+        coverImage: '/assets/aistudio/IMG-20261231-WA0000_d50f011e.jpg',
+        coverAlt: 'Seema looking down softly while holding her dupatta beside carved stone temple architecture in a dark green floral embroidered salwar suit',
         coverPosition: '50% 100%',
         shortDescription: 'Golden hour light, nowhere we had to ',
         introStory:
           'We barely spoke, yet somehow, understood each other a little more. Maybe some moments are just meant to be felt, not spoken\n',
         longStory:
           'Is baar sab kuch aur bhi achha lag rha tha. bohot pyaare lag rhe the aap! Mann toh bas yahi kr rha tha ki aaphi ko dekhta jau.❤️',
-        closingNote: '28th October 2026 ♡',
+        closingNote: '21st of September 2026 ♡',
         photos: [
           {
             id: 'm2-p1',

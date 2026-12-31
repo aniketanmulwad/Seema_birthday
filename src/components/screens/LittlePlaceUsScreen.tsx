@@ -607,21 +607,39 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setMemoryId(nextMemory.id)}
-              className="group flex min-h-[54px] cursor-pointer items-center justify-end gap-3 rounded-xl border border-[#eedbe1] bg-white/85 px-4 py-3 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white"
-            >
-              <div className="min-w-0">
-                <p className="text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
-                  {us.nextMemoryLabel}
-                </p>
-                <p className="truncate font-serif text-lg font-medium text-[#3a1d27]">
-                  {nextMemory.title}
-                </p>
-              </div>
-              <ChevronRight className="h-4 w-4 shrink-0 text-[#9c4c66] transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
+            {selectedMemoryIndex === memories.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMemoryId(null);
+                  onNavigate('landing');
+                }}
+                className="group flex min-h-[54px] cursor-pointer items-center justify-end gap-3 rounded-xl border border-[#e3b5c4] bg-gradient-to-r from-[#fff8fa] to-[#fff0f4] px-4 py-3 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:from-white hover:to-[#ffe8ef]"
+              >
+                <div className="min-w-0">
+                  <p className="font-serif text-lg font-medium text-[#7b3149]">
+                    Start Again ♡
+                  </p>
+                </div>
+                <RotateCcw className="h-4 w-4 shrink-0 text-[#9c4c66] transition-transform duration-300 group-hover:-rotate-45" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setMemoryId(nextMemory.id)}
+                className="group flex min-h-[54px] cursor-pointer items-center justify-end gap-3 rounded-xl border border-[#eedbe1] bg-white/85 px-4 py-3 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white"
+              >
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
+                    {us.nextMemoryLabel}
+                  </p>
+                  <p className="truncate font-serif text-lg font-medium text-[#3a1d27]">
+                    {nextMemory.title}
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#9c4c66] transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+            )}
           </nav>
         </div>
 

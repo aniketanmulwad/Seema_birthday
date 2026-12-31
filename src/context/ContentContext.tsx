@@ -13,7 +13,7 @@ import {
 } from '../data/birthdayContent';
 
 const DRAFT_STORAGE_KEY = 'seema-birthday-text-draft-v1';
-const CONTENT_BASE_VERSION = '2026-12-30T15:48:30.772Z';
+const CONTENT_BASE_VERSION = '2026-12-31T03:11:08.941Z';
 
 interface StoredDraftPayload {
   savedAt: string;
