@@ -99,19 +99,19 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
     <section className="animate-screen-enter relative z-10 flex min-h-[calc(100svh-76px)] flex-col items-center justify-center px-5 py-12 text-center sm:px-8 sm:py-16">
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center">
         {/* Chapter eyebrow */}
-        <p className="mb-3 text-xs font-medium tracking-[0.24em] text-[#9b6073] uppercase">
+        <p className="mb-3 text-[13px] font-medium tracking-[0.24em] text-[#9b6073] uppercase">
           {birthdayContent.celebration.eyebrow}
         </p>
 
         {/* Heading */}
         <h1
-          className="mb-4 font-serif text-[clamp(2.5rem,6.5vw,4.35rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#3a1d27]"
+          className="mb-4 font-serif text-[clamp(2.65rem,6.7vw,4.5rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#3a1d27]"
           style={{ textWrap: 'balance' }}
         >
           {birthdayContent.celebration.heading}
         </h1>
 
-        <p className="mb-10 max-w-lg text-[15px] leading-relaxed text-[#6b4250] sm:text-base">
+        <p className="mb-10 max-w-lg text-[16px] leading-[1.68] text-[#6b4250] sm:text-[17px]">
           {birthdayContent.celebration.subheading}
         </p>
 
@@ -311,15 +311,15 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
         <div className="mb-8 min-h-[92px] max-w-xl">
           {wishRevealed ? (
             <div className="animate-card-reveal rounded-[24px] border border-[#f0cdd9] bg-white/88 px-6 py-5 shadow-keepsake backdrop-blur-sm sm:px-8">
-              <p className="font-serif text-2xl font-medium italic text-[#c95376] sm:text-[26px]">
+              <p className="font-serif text-[26px] font-medium italic text-[#c95376] sm:text-[28px]">
                 {birthdayContent.celebration.wishRevealedTitle}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[#6b4250] sm:text-[15px]">
+              <p className="mt-2.5 text-[15px] leading-[1.7] text-[#6b4250] sm:text-[16px]">
                 {birthdayContent.celebration.wishRevealedBody}
               </p>
             </div>
           ) : (
-            <p className="text-sm text-[#8a606e]">
+            <p className="text-[15px] leading-relaxed text-[#8a606e] sm:text-base">
               {remainingCount === CANDLE_COUNT
                 ? birthdayContent.celebration.hintIdle
                 : remainingCount === 1
@@ -339,7 +339,7 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
               type="button"
               onClick={handleBlowAll}
               disabled={isBlowing}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] disabled:opacity-80 whitespace-nowrap shrink-0"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] disabled:opacity-80 whitespace-nowrap shrink-0"
               style={{
                 background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
                 boxShadow: '0 12px 26px -12px rgba(181, 56, 95, 0.44)',
@@ -362,7 +362,7 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
               <button
                 type="button"
                 onClick={onNext}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
                 style={{
                   background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
                   boxShadow: '0 12px 26px -12px rgba(181, 56, 95, 0.44)',
@@ -375,7 +375,7 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
               <button
                 type="button"
                 onClick={handleRelight}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3bcc9] bg-white/90 px-6 py-3.5 text-sm font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3bcc9] bg-white/90 px-6 py-3.5 text-[15px] font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 {birthdayContent.celebration.relightButtonLabel}
@@ -387,7 +387,7 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
             <button
               type="button"
               onClick={onNext}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e3bcc9] bg-white/85 px-6 py-3.5 text-sm font-medium text-[#6b4250] transition-colors hover:border-[#c95376] hover:text-[#3a1d27] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e3bcc9] bg-white/85 px-6 py-3.5 text-[15px] font-medium text-[#6b4250] transition-colors hover:border-[#c95376] hover:text-[#3a1d27] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
             >
               {birthdayContent.celebration.skipButtonLabel}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -26,7 +26,7 @@ export const TopNav: React.FC<TopNavProps> = ({ activeScreen, onNavigate }) => {
         <button
           type="button"
           onClick={() => onNavigate('landing')}
-          className="cursor-pointer font-serif text-xl font-semibold tracking-tight text-[#3a1d27] transition-colors hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:text-2xl"
+          className="cursor-pointer font-serif text-[22px] font-semibold tracking-tight text-[#3a1d27] transition-colors hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:text-[26px]"
         >
           {content.brandTitle}
         </button>
@@ -43,7 +43,7 @@ export const TopNav: React.FC<TopNavProps> = ({ activeScreen, onNavigate }) => {
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`relative cursor-pointer py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] ${
+                className={`relative cursor-pointer py-1 text-[15px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] ${
                   isActive
                     ? 'text-[#c95376]'
                     : 'text-[#6b4250] hover:text-[#3a1d27]'
@@ -65,7 +65,7 @@ export const TopNav: React.FC<TopNavProps> = ({ activeScreen, onNavigate }) => {
         <button
           type="button"
           onClick={() => onNavigate('landing')}
-          className="cursor-pointer rounded-full border border-[#e3bcc9] bg-white/85 px-4 py-2 text-xs font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:text-sm"
+          className="cursor-pointer rounded-full border border-[#e3bcc9] bg-white/85 px-4 py-2 text-[13px] font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:text-[15px]"
         >
           {content.navigation.envelopeButtonLabel}
         </button>
@@ -83,7 +83,7 @@ export const TopNav: React.FC<TopNavProps> = ({ activeScreen, onNavigate }) => {
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              className={`relative cursor-pointer px-2 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`relative cursor-pointer px-2 py-1 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 isActive
                   ? 'text-[#c95376]'
                   : 'text-[#6b4250]'

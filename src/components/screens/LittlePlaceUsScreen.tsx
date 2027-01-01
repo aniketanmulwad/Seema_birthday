@@ -131,11 +131,11 @@ const JournalPhoto: React.FC<JournalPhotoProps> = ({
             className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-[#cfa0ae]/70"
           />
           <Camera className="mb-2.5 h-5 w-5 text-[#be7d91]" strokeWidth={1.5} />
-          <p className="font-hand text-xl leading-tight text-[#8f4c62] sm:text-[22px]">
+          <p className="font-hand text-[22px] leading-tight text-[#8f4c62] sm:text-[24px]">
             {emptyHint}
           </p>
           {label && (
-            <p className="mt-1 text-[11px] tracking-[0.14em] text-[#a0707f] uppercase tabular-nums">
+            <p className="mt-1 text-[12px] tracking-[0.14em] text-[#a0707f] uppercase tabular-nums">
               {label}
             </p>
           )}
@@ -377,11 +377,11 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
         className="mx-auto max-w-[64ch] space-y-2.5 text-center sm:text-left"
       >
         {labelText && (
-          <p className="text-[11px] font-medium tracking-[0.22em] text-[#a66076] uppercase">
+          <p className="text-[12px] font-medium tracking-[0.22em] text-[#a66076] uppercase">
             {labelText}
           </p>
         )}
-        <p className="whitespace-pre-line font-serif text-[19px] leading-[1.82] text-[#45232f] sm:text-[21px]">
+        <p className="whitespace-pre-line font-serif text-[21px] leading-[1.86] text-[#45232f] sm:text-[23px]">
           {block.text}
         </p>
       </div>
@@ -411,13 +411,13 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
             <button
               type="button"
               onClick={() => setMemoryId(null)}
-              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e6c5cf] bg-white/85 px-4 py-2 text-sm font-medium text-[#7b3149] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white whitespace-nowrap"
+              className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e6c5cf] bg-white/85 px-4 py-2 text-[15px] font-medium text-[#7b3149] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white whitespace-nowrap"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{us.backToMemoriesLabel}</span>
             </button>
 
-            <p className="text-xs font-medium tracking-[0.2em] text-[#9b5e72] uppercase tabular-nums">
+            <p className="text-[13px] font-medium tracking-[0.2em] text-[#9b5e72] uppercase tabular-nums">
               {`${us.memoryPrefix} ${selectedMemory.number} ${us.counterOfLabel} ${String(
                 memories.length
               ).padStart(2, '0')}`}
@@ -427,18 +427,18 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
           {/* Editorial Chapter Header + Featured Print */}
           <header className="space-y-8 text-center">
             <div className="mx-auto max-w-2xl space-y-4">
-              <p className="text-xs font-medium tracking-[0.2em] text-[#a45c73] uppercase tabular-nums">
+              <p className="text-[13px] font-medium tracking-[0.2em] text-[#a45c73] uppercase tabular-nums">
                 {formatMetaParts(
                   `${us.chapterPrefix} ${selectedMemory.number}`,
                   selectedMemory.date,
                   selectedMemory.location
                 )}
               </p>
-              <h1 className="font-serif text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.08] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
+              <h1 className="font-serif text-[clamp(2.4rem,5.4vw,4.15rem)] leading-[1.08] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
                 {selectedMemory.title}
               </h1>
               {selectedMemory.introStory.trim() && (
-                <p className="mx-auto max-w-[58ch] font-serif text-xl leading-[1.68] text-[#663d4b] italic sm:text-[22px]">
+                <p className="mx-auto max-w-[58ch] font-serif text-[21.5px] leading-[1.72] text-[#663d4b] italic sm:text-[23.5px]">
                   {selectedMemory.introStory}
                 </p>
               )}
@@ -476,10 +476,10 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
           {/* Dynamic Multi-Size Photo Gallery */}
           <section className="space-y-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#edd9df] pb-3">
-              <h2 className="font-serif text-2xl font-medium text-[#3a1d27] sm:text-3xl">
+              <h2 className="font-serif text-[26px] font-medium text-[#3a1d27] sm:text-[32px]">
                 {us.gallerySectionLabel}
               </h2>
-              <p className="text-xs font-medium tracking-[0.18em] text-[#9b5e72] uppercase tabular-nums">
+              <p className="text-[13px] font-medium tracking-[0.18em] text-[#9b5e72] uppercase tabular-nums">
                 {selectedMemory.photos.length}{' '}
                 {selectedMemory.photos.length === 1
                   ? us.frameSingularLabel
@@ -520,11 +520,11 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                       </div>
 
                       <figcaption className="mt-3.5 flex flex-col gap-1 px-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                        <span className="font-hand text-[23px] leading-snug text-[#5b2a3b]">
+                        <span className="font-hand text-[25px] leading-snug text-[#5b2a3b]">
                           {photo.caption || us.emptyPhotoHint}
                         </span>
                         {metaLine && (
-                          <span className="shrink-0 text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase tabular-nums">
+                          <span className="shrink-0 text-[12px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase tabular-nums">
                             {metaLine}
                           </span>
                         )}
@@ -549,15 +549,15 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                   className="pointer-events-none absolute right-4 bottom-4 h-5 w-5 border-r border-b border-[#dec1ca]"
                 />
 
-                <p className="mb-5 text-center text-[11px] font-medium tracking-[0.24em] text-[#a66076] uppercase">
+                <p className="mb-5 text-center text-[12px] font-medium tracking-[0.24em] text-[#a66076] uppercase">
                   {us.storySectionLabel}
                 </p>
 
-                <div className="space-y-5">
+                <div className="space-y-6">
                   {storyParagraphs.map((para, idx) => (
                     <p
                       key={idx}
-                      className="whitespace-pre-line font-serif text-[19px] leading-[1.82] text-[#45232f] sm:text-[21px]"
+                      className="whitespace-pre-line font-serif text-[21px] leading-[1.86] text-[#45232f] sm:text-[23px]"
                     >
                       {para}
                     </p>
@@ -567,7 +567,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                 {selectedMemory.closingNote.trim() && (
                   <>
                     <BotanicalDivider className="my-8" />
-                    <p className="text-center font-hand text-[28px] leading-snug text-[#8f304d] sm:text-[32px]">
+                    <p className="text-center font-hand text-[30px] leading-snug text-[#8f304d] sm:text-[34px]">
                       {selectedMemory.closingNote}
                     </p>
                   </>
@@ -588,10 +588,10 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
             >
               <ChevronLeft className="h-4 w-4 shrink-0 text-[#9c4c66] transition-transform duration-200 group-hover:-translate-x-0.5" />
               <div className="min-w-0">
-                <p className="text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
+                <p className="text-[12px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
                   {us.previousMemoryLabel}
                 </p>
-                <p className="truncate font-serif text-lg font-medium text-[#3a1d27]">
+                <p className="truncate font-serif text-[20px] font-medium text-[#3a1d27]">
                   {prevMemory.title}
                 </p>
               </div>
@@ -601,7 +601,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setMemoryId(null)}
-                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#e3bfcb] bg-[#fff4f7] px-6 py-2.5 text-sm font-medium text-[#7b3149] transition-colors hover:bg-[#fce6ec] whitespace-nowrap"
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#e3bfcb] bg-[#fff4f7] px-6 py-2.5 text-[15px] font-medium text-[#7b3149] transition-colors hover:bg-[#fce6ec] whitespace-nowrap"
               >
                 {us.backToMemoriesLabel}
               </button>
@@ -617,7 +617,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                 className="group flex min-h-[54px] cursor-pointer items-center justify-end gap-3 rounded-xl border border-[#e3b5c4] bg-gradient-to-r from-[#fff8fa] to-[#fff0f4] px-4 py-3 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:from-white hover:to-[#ffe8ef]"
               >
                 <div className="min-w-0">
-                  <p className="font-serif text-lg font-medium text-[#7b3149]">
+                  <p className="font-serif text-[20px] font-medium text-[#7b3149]">
                     Start Again ♡
                   </p>
                 </div>
@@ -630,10 +630,10 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                 className="group flex min-h-[54px] cursor-pointer items-center justify-end gap-3 rounded-xl border border-[#eedbe1] bg-white/85 px-4 py-3 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d59fb0] hover:bg-white"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
+                  <p className="text-[12px] font-medium tracking-[0.16em] text-[#a06b7b] uppercase">
                     {us.nextMemoryLabel}
                   </p>
-                  <p className="truncate font-serif text-lg font-medium text-[#3a1d27]">
+                  <p className="truncate font-serif text-[20px] font-medium text-[#3a1d27]">
                     {nextMemory.title}
                   </p>
                 </div>
@@ -680,22 +680,22 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
       <div className="mx-auto max-w-5xl space-y-16 md:space-y-24">
         {/* 1. Editorial Header */}
         <header className="mx-auto max-w-2xl space-y-5 text-center">
-          <p className="text-xs font-medium tracking-[0.24em] text-[#a45c73] uppercase">
+          <p className="text-[13px] font-medium tracking-[0.24em] text-[#a45c73] uppercase">
             {us.eyebrow}
           </p>
 
-          <h1 className="font-serif text-[clamp(2.5rem,6vw,4.35rem)] leading-[1.06] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
+          <h1 className="font-serif text-[clamp(2.65rem,6.2vw,4.5rem)] leading-[1.06] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
             {us.heading}
           </h1>
 
-          <p className="mx-auto max-w-[50ch] font-hand text-[26px] leading-[1.3] text-[#7c3e52] sm:text-[30px]">
+          <p className="mx-auto max-w-[50ch] font-hand text-[28px] leading-[1.32] text-[#7c3e52] sm:text-[32px]">
             {us.subtitle}
           </p>
 
           <BotanicalDivider className="pt-1" />
 
           {us.journalDate.trim() && (
-            <p className="text-xs font-medium tracking-[0.2em] text-[#9b6475] uppercase tabular-nums">
+            <p className="text-[13px] font-medium tracking-[0.2em] text-[#9b6475] uppercase tabular-nums">
               {us.journalDate}
             </p>
           )}
@@ -706,7 +706,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                 type="button"
                 data-audio-ignore-unlock
                 onClick={onPlaySong}
-                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e3b5c4] bg-white/90 px-5 py-2.5 text-sm font-medium text-[#8f304d] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fff4f7] whitespace-nowrap"
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e3b5c4] bg-white/90 px-5 py-2.5 text-[15px] font-medium text-[#8f304d] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fff4f7] whitespace-nowrap"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 <span>{us.playSongButtonLabel}</span>
@@ -761,7 +761,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                   </span>
                 </div>
                 {us.letterPhoto.caption.trim() && (
-                  <p className="mt-2.5 text-center font-hand text-[19px] leading-snug text-[#6e3649] sm:text-[20px]">
+                  <p className="mt-2.5 text-center font-hand text-[21px] leading-snug text-[#6e3649] sm:text-[22px]">
                     {us.letterPhoto.caption}
                   </p>
                 )}
@@ -770,13 +770,13 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
 
             {/* Perfectly Centered Salutation Directly Below the Photo */}
             {us.letterSalutation.trim() && (
-              <p className="mt-7 mb-9 text-center font-hand text-[34px] leading-tight text-[#8f304d] sm:mt-8 sm:mb-11 sm:text-[42px]">
+              <p className="mt-7 mb-9 text-center font-hand text-[36px] leading-tight text-[#8f304d] sm:mt-8 sm:mb-11 sm:text-[44px]">
                 {us.letterSalutation}
               </p>
             )}
 
             {/* Text-Only Letter Content */}
-            <div className="space-y-8 sm:space-y-9">
+            <div className="space-y-8 sm:space-y-10">
               {(us.letterBlocks ?? []).map((block) => renderLetterBlock(block))}
             </div>
 
@@ -784,12 +784,12 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
             {(us.letterClosing.trim() || us.letterSignature.trim()) && (
               <div className="mt-12 flex flex-col items-end space-y-2 border-t border-[#f0dde3] pt-9 text-right sm:mt-14">
                 {us.letterClosing.trim() && (
-                  <p className="font-serif text-xl italic text-[#6d3e4d]">
+                  <p className="font-serif text-[22px] italic text-[#6d3e4d]">
                     {us.letterClosing}
                   </p>
                 )}
                 {us.letterSignature.trim() && (
-                  <p className="font-hand text-[36px] leading-none text-[#8f304d] sm:text-[42px]">
+                  <p className="font-hand text-[38px] leading-none text-[#8f304d] sm:text-[44px]">
                     {us.letterSignature}
                   </p>
                 )}
@@ -802,14 +802,14 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
         <section id="our-memories" className="space-y-10 md:space-y-12">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <BotanicalDivider className="pb-2" />
-            <p className="text-xs font-medium tracking-[0.24em] text-[#a45c73] uppercase">
+            <p className="text-[13px] font-medium tracking-[0.24em] text-[#a45c73] uppercase">
               {us.memoriesSectionEyebrow}
             </p>
-            <h2 className="font-serif text-[clamp(2rem,4.5vw,3.15rem)] leading-[1.12] font-medium text-[#3a1d27] [text-wrap:balance]">
+            <h2 className="font-serif text-[clamp(2.15rem,4.7vw,3.3rem)] leading-[1.12] font-medium text-[#3a1d27] [text-wrap:balance]">
               {us.memoriesSectionHeading}
             </h2>
             {us.memoriesSectionSubheading.trim() && (
-              <p className="mx-auto max-w-[54ch] text-[15px] leading-[1.7] text-[#6d4653] sm:text-base">
+              <p className="mx-auto max-w-[54ch] text-[16px] leading-[1.72] text-[#6d4653] sm:text-[17px]">
                 {us.memoriesSectionSubheading}
               </p>
             )}
@@ -845,20 +845,20 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                   </button>
 
                   <div className="flex flex-1 flex-col px-6 pt-5 pb-6 sm:px-7 sm:pb-7">
-                    <p className="text-[11px] font-medium tracking-[0.18em] text-[#a06276] uppercase tabular-nums">
+                    <p className="text-[12px] font-medium tracking-[0.18em] text-[#a06276] uppercase tabular-nums">
                       {cardMeta}
                     </p>
 
-                    <h3 className="mt-2 font-serif text-[28px] leading-[1.18] font-medium text-[#3a1d27] sm:text-[31px]">
+                    <h3 className="mt-2 font-serif text-[30px] leading-[1.18] font-medium text-[#3a1d27] sm:text-[33px]">
                       {memory.title}
                     </h3>
 
-                    <p className="mt-2.5 flex-1 text-[15px] leading-[1.68] text-[#6a414f]">
+                    <p className="mt-2.5 flex-1 text-[16px] leading-[1.7] text-[#6a414f]">
                       {memory.shortDescription}
                     </p>
 
                     <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#f1dfe5] pt-4">
-                      <span className="text-xs text-[#9b6a79] tabular-nums">
+                      <span className="text-[13px] text-[#9b6a79] tabular-nums">
                         {memory.photos.length}{' '}
                         {memory.photos.length === 1
                           ? us.photoSlotSingularLabel
@@ -868,7 +868,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => setMemoryId(memory.id)}
-                        className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#be466a] px-5 py-2 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:bg-[#a63759] whitespace-nowrap"
+                        className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#be466a] px-5 py-2 text-[15px] font-medium text-white shadow-xs transition-all duration-200 hover:bg-[#a63759] whitespace-nowrap"
                       >
                         <span>{us.openMemoryLabel}</span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -889,7 +889,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
             <span className="h-px w-14 bg-[#e8c6d1]" />
           </div>
 
-          <p className="font-hand text-[28px] leading-[1.35] text-[#7c354c] sm:text-[33px]">
+          <p className="font-hand text-[30px] leading-[1.36] text-[#7c354c] sm:text-[35px]">
             {us.endingLine}
           </p>
 
@@ -897,7 +897,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
             <button
               type="button"
               onClick={() => onTriggerBurst('hearts')}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#be466a] px-6 py-2.5 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a63759] whitespace-nowrap"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#be466a] px-6 py-2.5 text-[15px] font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a63759] whitespace-nowrap"
             >
               <Heart className="h-4 w-4 fill-current" />
               <span>{us.showerButtonLabel}</span>
@@ -906,7 +906,7 @@ export const LittlePlaceUsScreen: React.FC<LittlePlaceUsScreenProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('landing')}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e3bfcb] bg-white/85 px-6 py-2.5 text-sm font-medium text-[#7b3149] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white whitespace-nowrap"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#e3bfcb] bg-white/85 px-6 py-2.5 text-[15px] font-medium text-[#7b3149] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white whitespace-nowrap"
             >
               <RotateCcw className="h-4 w-4" />
               <span>{us.replayButtonLabel}</span>
@@ -981,7 +981,7 @@ const LightboxModal: React.FC<LightboxModalProps> = ({
       >
         {/* Top bar */}
         <div className="flex items-center justify-between gap-4 border-b border-[#f0dde3] px-5 py-3.5">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#9b5e72] uppercase tabular-nums">
+          <p className="text-[13px] font-medium tracking-[0.18em] text-[#9b5e72] uppercase tabular-nums">
             {formatMetaParts(
               `${String(index + 1).padStart(2, '0')} ${counterOfLabel} ${String(
                 total
@@ -1013,8 +1013,8 @@ const LightboxModal: React.FC<LightboxModalProps> = ({
           ) : (
             <div className="paper-grain flex h-64 w-full max-w-md flex-col items-center justify-center rounded-[4px] border border-dashed border-[#dfb8c5] bg-[#fff9fb] px-6 text-center">
               <Camera className="mb-3 h-7 w-7 text-[#be7d91]" strokeWidth={1.4} />
-              <p className="font-hand text-2xl text-[#8f304d]">{emptyHint}</p>
-              <p className="mt-2 max-w-[34ch] text-xs leading-relaxed text-[#7d5260]">
+              <p className="font-hand text-[26px] text-[#8f304d]">{emptyHint}</p>
+              <p className="mt-2 max-w-[34ch] text-[13px] leading-relaxed text-[#7d5260]">
                 Place your photograph in <code>public/photos/</code> and set its path
                 under Edit Website → Us &amp; Memories.
               </p>
@@ -1045,14 +1045,14 @@ const LightboxModal: React.FC<LightboxModalProps> = ({
 
         {/* Caption & Optional Note */}
         {(item.caption.trim() || item.note?.trim()) && (
-          <div className="soft-scroll max-h-36 overflow-y-auto border-t border-[#f0dde3] px-6 py-4 text-center sm:px-8">
+          <div className="soft-scroll max-h-40 overflow-y-auto border-t border-[#f0dde3] px-6 py-4 text-center sm:px-8">
             {item.caption.trim() && (
-              <p className="font-hand text-[26px] leading-snug text-[#6e2f44]">
+              <p className="font-hand text-[28px] leading-snug text-[#6e2f44]">
                 {item.caption}
               </p>
             )}
             {item.note?.trim() && (
-              <p className="mx-auto mt-1.5 max-w-[60ch] text-sm leading-relaxed text-[#734a58]">
+              <p className="mx-auto mt-1.5 max-w-[60ch] text-[15.5px] leading-[1.68] text-[#734a58]">
                 {item.note}
               </p>
             )}

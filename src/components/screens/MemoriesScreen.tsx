@@ -19,10 +19,10 @@ const PolaroidImage: React.FC<{ memory: MemoryPhoto; className?: string }> = ({
         className={`flex aspect-square w-full flex-col items-center justify-center bg-gradient-to-br from-[#fcebf0] via-[#fff5f8] to-[#f7d8e2] p-6 text-center ${className}`}
       >
         <Heart className="mb-3 h-7 w-7 text-[#c95376]/70" strokeWidth={1.5} />
-        <p className="font-serif text-lg italic text-[#6b4250]">
+        <p className="font-serif text-[20px] italic text-[#6b4250]">
           {memory.caption}
         </p>
-        <p className="mt-1 text-xs text-[#8a606e]">{memory.dateLabel}</p>
+        <p className="mt-1 text-[13px] text-[#8a606e]">{memory.dateLabel}</p>
       </div>
     );
   }
@@ -81,16 +81,16 @@ export const MemoriesScreen: React.FC<MemoriesScreenProps> = ({ onNext }) => {
       <div className="mx-auto max-w-6xl">
         {/* Heading */}
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-medium tracking-[0.24em] text-[#9b6073] uppercase">
+          <p className="mb-3 text-[13px] font-medium tracking-[0.24em] text-[#9b6073] uppercase">
             {birthdayContent.memoriesIntro.eyebrow}
           </p>
           <h1
-            className="mb-4 font-serif text-[clamp(2.3rem,5.5vw,3.85rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#3a1d27]"
+            className="mb-4 font-serif text-[clamp(2.45rem,5.7vw,4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#3a1d27]"
             style={{ textWrap: 'balance' }}
           >
             {birthdayContent.memoriesIntro.heading}
           </h1>
-          <p className="text-[15px] leading-relaxed text-[#6b4250] sm:text-base">
+          <p className="text-[16px] leading-[1.68] text-[#6b4250] sm:text-[17px]">
             {birthdayContent.memoriesIntro.subheading}
           </p>
         </div>
@@ -125,10 +125,10 @@ export const MemoriesScreen: React.FC<MemoriesScreenProps> = ({ onNext }) => {
 
               {/* Caption Block */}
               <div className="mt-5 px-1">
-                <p className="text-[11px] font-medium tracking-[0.14em] text-[#8a606e] uppercase tabular-nums">
+                <p className="text-[12px] font-medium tracking-[0.14em] text-[#8a606e] uppercase tabular-nums">
                   {memory.dateLabel}
                 </p>
-                <p className="mt-1.5 font-serif text-[23px] font-medium leading-snug italic text-[#3a1d27]">
+                <p className="mt-1.5 font-serif text-[24px] font-medium leading-snug italic text-[#3a1d27] sm:text-[25px]">
                   {memory.caption}
                 </p>
               </div>
@@ -141,7 +141,7 @@ export const MemoriesScreen: React.FC<MemoriesScreenProps> = ({ onNext }) => {
           <button
             type="button"
             onClick={onNext}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
             style={{
               background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
               boxShadow: '0 14px 28px -12px rgba(181, 56, 95, 0.44)',
@@ -187,21 +187,21 @@ export const MemoriesScreen: React.FC<MemoriesScreenProps> = ({ onNext }) => {
             {/* Note Column */}
             <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-5">
               <div className="pr-8 md:pt-6">
-                <p className="text-xs font-medium tracking-[0.16em] text-[#8a606e] uppercase tabular-nums">
+                <p className="text-[13px] font-medium tracking-[0.16em] text-[#8a606e] uppercase tabular-nums">
                   {selectedMemory.dateLabel}
                 </p>
-                <h2 className="mt-3 font-serif text-3xl font-medium italic leading-tight text-[#3a1d27]">
+                <h2 className="mt-3 font-serif text-[32px] font-medium italic leading-tight text-[#3a1d27]">
                   {selectedMemory.caption}
                 </h2>
                 <span className="mt-5 block h-px w-12 bg-[#e8c3d0]" />
-                <p className="mt-5 text-[15px] leading-relaxed text-[#6b4250]">
+                <p className="mt-5 text-[16px] leading-[1.72] text-[#6b4250]">
                   {selectedMemory.story}
                 </p>
               </div>
 
               {/* Lightbox Navigation */}
               <div className="mt-8 flex items-center justify-between border-t border-[#f0dde4] pt-5">
-                <span className="text-xs text-[#8a606e] tabular-nums">
+                <span className="text-[13px] text-[#8a606e] tabular-nums">
                   {selectedIndex + 1} {birthdayContent.memoriesIntro.counterOfLabel} {memories.length}
                 </span>
                 <div className="flex items-center gap-2">

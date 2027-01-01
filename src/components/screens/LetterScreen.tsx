@@ -32,16 +32,16 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center">
         {/* Heading */}
         <div className="mb-10 max-w-xl text-center sm:mb-12">
-          <p className="mb-3 text-xs font-medium tracking-[0.24em] text-[#9b6073] uppercase">
+          <p className="mb-3 text-[13px] font-medium tracking-[0.24em] text-[#9b6073] uppercase">
             {birthdayContent.letterIntro.eyebrow}
           </p>
           <h1
-            className="mb-4 font-serif text-[clamp(2.3rem,5.5vw,3.85rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#3a1d27]"
+            className="mb-4 font-serif text-[clamp(2.45rem,5.7vw,4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#3a1d27]"
             style={{ textWrap: 'balance' }}
           >
             {birthdayContent.letterIntro.heading}
           </h1>
-          <p className="text-[15px] leading-relaxed text-[#6b4250] sm:text-base">
+          <p className="text-[16px] leading-[1.68] text-[#6b4250] sm:text-[17px]">
             {birthdayContent.letterIntro.subheading}
           </p>
         </div>
@@ -85,10 +85,10 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
                         : 'translate3d(0, 0, 0)',
                   }}
                 >
-                  <p className="text-[11px] tracking-[0.18em] text-[#8a606e] uppercase">
+                  <p className="text-[12px] tracking-[0.18em] text-[#8a606e] uppercase">
                     {birthdayContent.letter.date}
                   </p>
-                  <p className="mt-2 font-serif text-2xl italic text-[#3a1d27]">
+                  <p className="mt-2 font-serif text-[26px] italic text-[#3a1d27]">
                     {birthdayContent.letter.salutation}
                   </p>
                   <div className="mt-3 w-full space-y-2 opacity-60">
@@ -135,7 +135,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
                 {/* Postal Text on Envelope Face */}
                 <p
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-5 bottom-4 z-25 font-serif text-sm italic text-[#7c4a5b] sm:right-6 sm:bottom-5 sm:text-base"
+                  className="pointer-events-none absolute right-5 bottom-4 z-25 font-serif text-[15px] italic text-[#7c4a5b] sm:right-6 sm:bottom-5 sm:text-[17px]"
                 >
                   {birthdayContent.letter.stampText}
                 </p>
@@ -192,7 +192,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
               type="button"
               onClick={handleOpenLetter}
               disabled={stage === 'opening'}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] disabled:opacity-90 whitespace-nowrap shrink-0"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] disabled:opacity-90 whitespace-nowrap shrink-0"
               style={{
                 background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
                 boxShadow: '0 14px 28px -12px rgba(181, 56, 95, 0.44)',
@@ -210,7 +210,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
             <article className="paper-grain shadow-keepsake relative w-full rounded-[22px] border border-[#efd4de] bg-[#fffefe] px-7 py-10 sm:px-14 sm:py-14">
               {/* Subtle top heart ornament */}
               <div className="mb-8 flex items-center justify-between border-b border-[#f2dfe6] pb-5">
-                <p className="text-xs font-medium tracking-[0.2em] text-[#8a606e] uppercase">
+                <p className="text-[13px] font-medium tracking-[0.2em] text-[#8a606e] uppercase">
                   {birthdayContent.letter.date}
                 </p>
                 <svg
@@ -224,7 +224,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
               </div>
 
               {/* Salutation */}
-              <h2 className="mb-6 font-serif text-3xl font-medium italic text-[#3a1d27] sm:text-4xl">
+              <h2 className="mb-6 font-serif text-[32px] font-medium italic text-[#3a1d27] sm:text-[38px]">
                 {birthdayContent.letter.salutation}
               </h2>
 
@@ -246,7 +246,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
               )}
 
               {/* Body Paragraphs */}
-              <div className="space-y-5 font-serif text-[20px] leading-[1.72] text-[#4c2835] sm:text-[21px]">
+              <div className="space-y-6 font-serif text-[21.5px] leading-[1.78] text-[#4c2835] sm:text-[23px]">
                 {birthdayContent.letter.paragraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -257,12 +257,12 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
                 birthdayContent.letter.signature.trim()) && (
                 <div className="mt-10 border-t border-[#f2dfe6] pt-6">
                   {birthdayContent.letter.closing.trim() && (
-                    <p className="font-serif text-xl italic text-[#6b4250]">
+                    <p className="font-serif text-[22px] italic text-[#6b4250]">
                       {birthdayContent.letter.closing}
                     </p>
                   )}
                   {birthdayContent.letter.signature.trim() && (
-                    <p className="mt-2 font-serif text-[28px] font-medium italic text-[#c95376]">
+                    <p className="mt-2 font-serif text-[30px] font-medium italic text-[#c95376]">
                       {birthdayContent.letter.signature}
                     </p>
                   )}
@@ -275,7 +275,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
               <button
                 type="button"
                 onClick={onNext}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
                 style={{
                   background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
                   boxShadow: '0 14px 28px -12px rgba(181, 56, 95, 0.44)',
@@ -288,7 +288,7 @@ export const LetterScreen: React.FC<LetterScreenProps> = ({
               <button
                 type="button"
                 onClick={handleFoldBack}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3bcc9] bg-white/90 px-6 py-4 text-sm font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3bcc9] bg-white/90 px-6 py-4 text-[15px] font-medium text-[#3a1d27] transition-colors hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 {birthdayContent.letterIntro.foldButtonLabel}

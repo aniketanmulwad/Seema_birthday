@@ -328,15 +328,15 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#e3be8a] sm:w-16" />
           </div>
 
-          <p className="text-xs font-medium tracking-[0.24em] text-[#9e6174] uppercase">
+          <p className="text-[13px] font-medium tracking-[0.24em] text-[#9e6174] uppercase">
             {data.eyebrow}
           </p>
 
-          <h1 className="font-serif text-[clamp(2.35rem,5.8vw,4.15rem)] leading-[1.08] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
+          <h1 className="font-serif text-[clamp(2.5rem,6vw,4.3rem)] leading-[1.08] font-medium tracking-[-0.015em] text-[#3a1d27] [text-wrap:balance]">
             {data.heading}
           </h1>
 
-          <p className="mx-auto max-w-[48ch] font-serif text-xl italic text-[#734252] sm:text-[23px]">
+          <p className="mx-auto max-w-[48ch] font-serif text-[22px] leading-snug italic text-[#734252] sm:text-[25px]">
             {data.subtitle}
           </p>
         </header>
@@ -550,7 +550,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                 <button
                   type="button"
                   onClick={handleWakeGenie}
-                  className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.52)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap"
+                  className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2.5 rounded-full px-8 py-3.5 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.52)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap"
                   style={{
                     background:
                       'linear-gradient(135deg, #d76386 0%, #be466a 65%, #c79a5e 140%)',
@@ -560,12 +560,12 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   <span>{data.wakeButtonLabel}</span>
                 </button>
-                <p className="text-xs tracking-[0.14em] text-[#9b6c7b] uppercase">
+                <p className="text-[13px] tracking-[0.14em] text-[#9b6c7b] uppercase">
                   {data.tapLampHint}
                 </p>
               </>
             ) : (
-              <p className="animate-card-reveal max-w-[44ch] font-hand text-[28px] leading-snug text-[#8f304d] sm:text-[32px]">
+              <p className="animate-card-reveal max-w-[44ch] font-hand text-[30px] leading-snug text-[#8f304d] sm:text-[34px]">
                 {data.genieAwakeMessage}
               </p>
             )}
@@ -581,12 +581,12 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
             {/* Progress Tracker */}
             <div className="paper-grain mx-auto max-w-2xl rounded-2xl border border-[#edd9df] bg-[#fffdfa]/92 px-6 py-5 shadow-keepsake sm:px-8">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-serif text-2xl font-medium text-[#3a1d27]">
+                <h2 className="font-serif text-[26px] font-medium text-[#3a1d27]">
                   {data.progressHeading}
                 </h2>
                 <p
                   aria-live="polite"
-                  className="text-sm font-medium text-[#9e4763] tabular-nums"
+                  className="text-[15px] font-medium text-[#9e4763] tabular-nums"
                 >
                   {sentCount}/{totalCount} {data.progressUnitLabel}
                 </p>
@@ -711,7 +711,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
 
                     {/* Card Header: Number + Icon / Animated Golden Tick */}
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-medium tracking-[0.2em] text-[#a46377] uppercase tabular-nums">
+                      <span className="text-[13px] font-medium tracking-[0.2em] text-[#a46377] uppercase tabular-nums">
                         {data.wishCardPrefix} {wishNumberLabel}
                       </span>
 
@@ -731,12 +731,12 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                     </div>
 
                     {/* Editable Wish Heading */}
-                    <h3 className="mt-4 font-serif text-[26px] leading-[1.2] font-medium text-[#3a1d27]">
+                    <h3 className="mt-4 font-serif text-[28px] leading-[1.2] font-medium text-[#3a1d27]">
                       {wish.title}
                     </h3>
 
                     {wish.description.trim() && !isSent && (
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#825866]">
+                      <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#825866]">
                         {wish.description}
                       </p>
                     )}
@@ -745,7 +745,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                     <div className="mt-4 flex-1">
                       {isSent ? (
                         <div className="rounded-xl border border-[#ebdcc2] bg-white/80 px-4 py-3.5">
-                          <p className="whitespace-pre-line font-serif text-[18px] leading-[1.6] text-[#45232f] italic">
+                          <p className="whitespace-pre-line font-serif text-[20px] leading-[1.66] text-[#45232f] italic">
                             {wishText.trim()}
                           </p>
                         </div>
@@ -763,7 +763,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                             value={wishText}
                             onChange={(e) => handleDraftChange(wish.id, e.target.value)}
                             placeholder={data.wishPlaceholder}
-                            className={`w-full resize-none rounded-xl border bg-white/90 px-3.5 py-3 text-[14px] leading-relaxed text-[#3a1d27] placeholder:text-[#b48996] transition-colors focus:outline-none focus:ring-2 ${
+                            className={`w-full resize-none rounded-xl border bg-white/90 px-3.5 py-3 text-[16px] leading-[1.6] text-[#3a1d27] placeholder:text-[#b48996] transition-colors focus:outline-none focus:ring-2 ${
                               hasError
                                 ? 'border-[#d46586] focus:border-[#c95376] focus:ring-[#c95376]/15'
                                 : 'border-[#ebd4dc] focus:border-[#c95376] focus:ring-[#c95376]/15'
@@ -772,7 +772,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                           {hasError && (
                             <p
                               role="alert"
-                              className="text-xs font-medium text-[#b83f63]"
+                              className="text-[13px] font-medium text-[#b83f63]"
                             >
                               {data.emptyWishHint}
                             </p>
@@ -785,21 +785,21 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                     <div className="mt-5 border-t border-[#f1dfe5] pt-4">
                       {isSent ? (
                         <div className="flex flex-col items-center gap-2 py-1 text-center">
-                          <div className="animate-golden-tick inline-flex items-center gap-2 font-hand text-[26px] leading-none text-[#a36c2a]">
+                          <div className="animate-golden-tick inline-flex items-center gap-2 font-hand text-[28px] leading-none text-[#a36c2a]">
                             <Check className="h-4 w-4 text-[#b88032]" strokeWidth={2.5} />
                             <span>{data.grantedStatusLabel}</span>
                           </div>
                         </div>
                       ) : isAwaiting ? (
                         <div className="space-y-2.5">
-                          <p className="text-center text-xs leading-relaxed text-[#7b5561]">
+                          <p className="text-center text-[13px] leading-relaxed text-[#7b5561]">
                             {data.awaitingConfirmHint}
                           </p>
 
                           <button
                             type="button"
                             onClick={() => handleConfirmSent(wish.id)}
-                            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
+                            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
                             style={{
                               background:
                                 'linear-gradient(135deg, #c9944c 0%, #b57b34 100%)',
@@ -814,7 +814,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                               href={whatsappUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full border border-[#e7cbd5] bg-white/85 px-4 py-1.5 text-xs font-medium text-[#7b3149] transition-colors hover:bg-[#fff4f7] whitespace-nowrap"
+                              className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-full border border-[#e7cbd5] bg-white/85 px-4 py-1.5 text-[13px] font-medium text-[#7b3149] transition-colors hover:bg-[#fff4f7] whitespace-nowrap"
                             >
                               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>{data.reopenWhatsAppLabel}</span>
@@ -823,7 +823,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                             <button
                               type="button"
                               onClick={() => handleEmptyAttempt(wish.id)}
-                              className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#e7cbd5] bg-white/85 px-4 py-1.5 text-xs font-medium text-[#7b3149] transition-colors hover:bg-[#fff4f7] whitespace-nowrap"
+                              className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#e7cbd5] bg-white/85 px-4 py-1.5 text-[13px] font-medium text-[#7b3149] transition-colors hover:bg-[#fff4f7] whitespace-nowrap"
                             >
                               <Send className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>{data.reopenWhatsAppLabel}</span>
@@ -836,7 +836,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => handleWhatsAppOpened(wish.id)}
-                          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#be466a] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a63759] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap"
+                          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#be466a] px-5 py-2.5 text-[15px] font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a63759] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap"
                         >
                           <Send className="h-4 w-4" aria-hidden="true" />
                           <span>{data.sendButtonLabel}</span>
@@ -845,7 +845,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                         <button
                           type="button"
                           onClick={() => handleEmptyAttempt(wish.id)}
-                          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#be466a] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a63759] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap"
+                          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#be466a] px-5 py-2.5 text-[15px] font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#a63759] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap"
                         >
                           <Send className="h-4 w-4" aria-hidden="true" />
                           <span>{data.sendButtonLabel}</span>
@@ -874,11 +874,11 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                   <Sparkles className="h-5 w-5" strokeWidth={1.6} />
                 </div>
 
-                <h2 className="font-serif text-[clamp(2rem,4.8vw,3.15rem)] leading-[1.12] font-medium text-[#3a1d27] [text-wrap:balance]">
+                <h2 className="font-serif text-[clamp(2.15rem,5vw,3.3rem)] leading-[1.12] font-medium text-[#3a1d27] [text-wrap:balance]">
                   {data.celebrationHeading}
                 </h2>
 
-                <p className="mx-auto mt-4 max-w-[52ch] text-[15px] leading-[1.75] text-[#6a414f] sm:text-base">
+                <p className="mx-auto mt-4 max-w-[52ch] text-[16px] leading-[1.78] text-[#6a414f] sm:text-[17px]">
                   {data.celebrationMessage}
                 </p>
 
@@ -886,7 +886,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
                   <button
                     type="button"
                     onClick={handleReliveMagic}
-                    className="inline-flex min-h-[46px] shrink-0 cursor-pointer items-center gap-2 rounded-full px-7 py-3 text-sm font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(181,56,95,0.45)] active:scale-[0.98] whitespace-nowrap"
+                    className="inline-flex min-h-[46px] shrink-0 cursor-pointer items-center gap-2 rounded-full px-7 py-3 text-[15px] font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(181,56,95,0.45)] active:scale-[0.98] whitespace-nowrap"
                     style={{
                       background:
                         'linear-gradient(135deg, #d76386 0%, #be466a 65%, #c79a5e 140%)',
@@ -906,7 +906,7 @@ export const ThreeWishesScreen: React.FC<ThreeWishesScreenProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('us')}
-            className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 font-serif text-xl italic text-[#9e3f5e] underline decoration-[#e5b3c4] underline-offset-6 transition-colors hover:text-[#c95376] hover:decoration-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376]"
+            className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 font-serif text-[22px] italic text-[#9e3f5e] underline decoration-[#e5b3c4] underline-offset-6 transition-colors hover:text-[#c95376] hover:decoration-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376]"
           >
             <span>{data.continueToUsLabel}</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />

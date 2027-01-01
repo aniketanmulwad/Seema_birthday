@@ -26,13 +26,13 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
     <section className="animate-screen-enter relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-6 py-12 text-center sm:px-8">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center">
         {/* Eyebrow */}
-        <p className="mb-4 text-xs font-medium tracking-[0.26em] text-[#9b6073] uppercase sm:text-[13px]">
+        <p className="mb-4 text-[13px] font-medium tracking-[0.26em] text-[#9b6073] uppercase sm:text-sm">
           {birthdayContent.landing.eyebrow}
         </p>
 
         {/* Main Hero Heading */}
         <h1
-          className="mb-10 font-serif text-[clamp(2.85rem,7vw,5rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#3a1d27] sm:mb-12"
+          className="mb-10 font-serif text-[clamp(3rem,7.2vw,5.15rem)] font-medium leading-[1.06] tracking-[-0.02em] text-[#3a1d27] sm:mb-12"
           style={{ textWrap: 'balance' }}
         >
           {birthdayContent.landing.heading}
@@ -84,11 +84,11 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
               >
                 <path d="M12 20.6C12 20.6 3.5 15.1 3.5 8.8C3.5 5.9 5.7 3.7 8.4 3.7C10.1 3.7 11.4 4.6 12 6C12.6 4.6 13.9 3.7 15.6 3.7C18.3 3.7 20.5 5.9 20.5 8.8C20.5 15.1 12 20.6 12 20.6Z" />
               </svg>
-              <p className="font-serif text-xl italic text-[#3a1d27] sm:text-2xl">
+              <p className="font-serif text-[22px] italic text-[#3a1d27] sm:text-[26px]">
                 {birthdayContent.landing.envelopeNote}
               </p>
               <span className="mt-1.5 h-px w-12 bg-[#e8c3d0]" />
-              <p className="mt-1.5 text-[11px] tracking-[0.18em] text-[#8a606e] uppercase">
+              <p className="mt-1.5 text-[12px] tracking-[0.18em] text-[#8a606e] uppercase">
                 {birthdayContent.landing.envelopeTag}
               </p>
             </div>
@@ -176,7 +176,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         </button>
 
         {/* Subtext */}
-        <p className="mb-8 max-w-md font-serif text-xl italic text-[#6b4250] sm:text-2xl">
+        <p className="mb-8 max-w-md font-serif text-[22px] leading-snug italic text-[#6b4250] sm:text-[26px]">
           {birthdayContent.landing.subtext}
         </p>
 
@@ -185,7 +185,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           type="button"
           onClick={handleOpen}
           disabled={isOpening}
-          className="cursor-pointer rounded-full px-8 py-4 text-sm font-medium tracking-[0.02em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.58)] active:translate-y-0 disabled:cursor-default disabled:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:px-9 sm:text-[15px]"
+          className="cursor-pointer rounded-full px-8 py-4 text-[15px] font-medium tracking-[0.02em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.58)] active:translate-y-0 disabled:cursor-default disabled:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:px-9 sm:text-base"
           style={{
             background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
             boxShadow: '0 14px 28px -12px rgba(181, 56, 95, 0.45)',

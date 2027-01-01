@@ -31,21 +31,21 @@ export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
       <div className="mx-auto max-w-6xl">
         {/* Heading */}
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="mb-3 text-xs font-medium tracking-[0.24em] text-[#9b6073] uppercase">
+          <p className="mb-3 text-[13px] font-medium tracking-[0.24em] text-[#9b6073] uppercase">
             {birthdayContent.reasonsIntro.eyebrow}
           </p>
           <h1
-            className="mb-4 font-serif text-[clamp(2.3rem,5.5vw,3.85rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#3a1d27]"
+            className="mb-4 font-serif text-[clamp(2.45rem,5.7vw,4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-[#3a1d27]"
             style={{ textWrap: 'balance' }}
           >
             {birthdayContent.reasonsIntro.heading}
           </h1>
-          <p className="text-[15px] leading-relaxed text-[#6b4250] sm:text-base">
+          <p className="text-[16px] leading-[1.68] text-[#6b4250] sm:text-[17px]">
             {birthdayContent.reasonsIntro.subheading}
           </p>
 
           {/* Quiet progress line & Reveal all link */}
-          <div className="mt-6 flex items-center justify-center gap-4 text-xs text-[#8a606e] sm:text-[13px]">
+          <div className="mt-6 flex items-center justify-center gap-4 text-[13px] text-[#8a606e] sm:text-sm">
             <span className="tabular-nums">
               {openedIds.length} {birthdayContent.reasonsIntro.counterOfLabel}{' '}
               {reasons.length} {birthdayContent.reasonsIntro.counterOpenedLabel}
@@ -74,7 +74,7 @@ export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
                 onClick={() => toggleCard(reason.id)}
                 aria-expanded={isOpen}
                 aria-label={`${reason.number}. ${reason.title} — ${isOpen ? 'hide note' : 'reveal note'}`}
-                className="group perspective-1000 relative h-[256px] w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] sm:h-[268px]"
+                className="group perspective-1000 relative h-[276px] w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] sm:h-[292px]"
               >
                 <div
                   className={`preserve-3d relative h-full w-full transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -121,13 +121,13 @@ export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
 
                       {/* Heart Label Overlay */}
                       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 pb-4 text-center">
-                        <span className="font-serif text-[32px] font-medium leading-none text-[#8f304d] tabular-nums">
+                        <span className="font-serif text-[34px] font-medium leading-none text-[#8f304d] tabular-nums">
                           {reason.number}
                         </span>
-                        <span className="mt-2 font-serif text-lg italic leading-snug text-[#4e2231]">
+                        <span className="mt-2 font-serif text-[20px] italic leading-snug text-[#4e2231]">
                           {reason.title}
                         </span>
-                        <span className="mt-3 text-[11px] font-medium tracking-[0.18em] text-[#8f304d]/80 uppercase">
+                        <span className="mt-3 text-[12px] font-medium tracking-[0.18em] text-[#8f304d]/80 uppercase">
                           {birthdayContent.reasonsIntro.tapToOpenLabel}
                         </span>
                       </div>
@@ -138,7 +138,7 @@ export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
                   <div className="backface-hidden rotate-y-180 paper-grain shadow-keepsake absolute inset-0 flex flex-col justify-between rounded-[22px] border border-[#efd0db] bg-[#fffefe] p-6">
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium tracking-[0.16em] text-[#8a606e] tabular-nums">
+                        <span className="text-[13px] font-medium tracking-[0.16em] text-[#8a606e] tabular-nums">
                           {birthdayContent.reasonsIntro.reasonCardPrefix} {reason.number}
                         </span>
                         <Heart
@@ -146,14 +146,14 @@ export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
                           aria-hidden="true"
                         />
                       </div>
-                      <h2 className="mt-3 font-serif text-[23px] font-medium italic leading-tight text-[#c95376]">
+                      <h2 className="mt-3 font-serif text-[24px] font-medium italic leading-tight text-[#c95376]">
                         {reason.title}
                       </h2>
-                      <p className="mt-3 text-[14px] leading-relaxed text-[#4f2c38]">
+                      <p className="mt-3 text-[15px] leading-[1.68] text-[#4f2c38]">
                         {reason.message}
                       </p>
                     </div>
-                    <p className="pt-3 text-[11px] font-medium tracking-[0.14em] text-[#9b7180] uppercase">
+                    <p className="pt-3 text-[12px] font-medium tracking-[0.14em] text-[#9b7180] uppercase">
                       {birthdayContent.reasonsIntro.tapToFoldLabel}
                     </p>
                   </div>
@@ -168,7 +168,7 @@ export const ReasonsScreen: React.FC<ReasonsScreenProps> = ({ onNext }) => {
           <button
             type="button"
             onClick={onNext}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
             style={{
               background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
               boxShadow: '0 14px 28px -12px rgba(181, 56, 95, 0.44)',

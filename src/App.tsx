@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Lock, Pause, Play } from 'lucide-react';
 import { AmbientOverlay } from './components/AmbientOverlay';
 import { BurstVariant, CelebrationBurst } from './components/CelebrationBurst';
 import { WebsiteTextEditor } from './components/editor/WebsiteTextEditor';
@@ -12,14 +12,18 @@ import { LittlePlaceUsScreen } from './components/screens/LittlePlaceUsScreen';
 import { MemoriesScreen } from './components/screens/MemoriesScreen';
 import { ReasonsScreen } from './components/screens/ReasonsScreen';
 import { ThreeWishesScreen } from './components/screens/ThreeWishesScreen';
-import { ContentProvider, useBirthdayContent } from './context/ContentContext';
+import { useBirthdayContent } from './context/ContentContext';
 import { ScreenId } from './types';
 import { audioController, AudioSnapshot } from './utils/audioController';
 
 // Set to true whenever you want to restore the Edit Website button and panel.
-const SHOW_EDIT_WEBSITE = false;
+const SHOW_EDIT_WEBSITE = true;
 
-function BirthdayExperience() {
+interface AppProps {
+  onLock?: () => void;
+}
+
+function BirthdayExperience({ onLock }: AppProps) {
   const { content } = useBirthdayContent();
   const [activeScreen, setActiveScreen] = useState<ScreenId>('landing');
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -185,7 +189,7 @@ function BirthdayExperience() {
             onClick={handleTogglePlayback}
             aria-label={audioState.isPlaying ? 'Pause music' : 'Play music'}
             aria-pressed={audioState.isPlaying}
-            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#e5c2ce] bg-[#fffafd]/92 px-4 text-xs font-medium text-[#4d2a36] shadow-[0_10px_28px_-10px_rgba(124,48,74,0.28)] backdrop-blur-md transition-all duration-200 hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#e5c2ce] bg-[#fffafd]/92 px-4 text-[13px] font-medium text-[#4d2a36] shadow-[0_10px_28px_-10px_rgba(124,48,74,0.28)] backdrop-blur-md transition-all duration-200 hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
           >
             {audioState.isPlaying ? (
               <>
@@ -208,6 +212,23 @@ function BirthdayExperience() {
         </div>
       )}
 
+      {/* Subtle lock / sign-out control at bottom-left */}
+      {onLock && (
+        <button
+          type="button"
+          data-audio-ignore-unlock
+          onClick={() => {
+            audioController.stopAndReset();
+            onLock();
+          }}
+          aria-label="Lock website"
+          className="fixed left-4 bottom-4 z-40 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#e5c2ce]/85 bg-[#fffafd]/88 px-3.5 text-[13px] font-medium text-[#6b4250] shadow-[0_8px_24px_-10px_rgba(124,48,74,0.22)] backdrop-blur-md transition-all duration-200 hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:left-6 sm:bottom-6"
+        >
+          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Lock</span>
+        </button>
+      )}
+
       {/* Small temporary floating button opening the Website Text Editor (hidden when SHOW_EDIT_WEBSITE is false) */}
       {SHOW_EDIT_WEBSITE && (
         <button
@@ -217,7 +238,7 @@ function BirthdayExperience() {
             setIsEditorOpen(true);
             window.scrollTo({ top: 0, behavior: 'auto' });
           }}
-          className="fixed right-4 bottom-4 z-40 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/94 px-3.5 text-xs font-medium text-zinc-700 shadow-[0_8px_24px_-10px_rgba(24,24,27,0.28)] backdrop-blur-md transition-all duration-200 hover:border-[#b84264] hover:text-[#b84264] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b84264] whitespace-nowrap shrink-0 sm:right-6 sm:bottom-6"
+          className="fixed right-4 bottom-4 z-40 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/94 px-3.5 text-[13px] font-medium text-zinc-700 shadow-[0_8px_24px_-10px_rgba(24,24,27,0.28)] backdrop-blur-md transition-all duration-200 hover:border-[#b84264] hover:text-[#b84264] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b84264] whitespace-nowrap shrink-0 sm:right-6 sm:bottom-6"
         >
           <span>Edit Website</span>
         </button>
@@ -226,10 +247,6 @@ function BirthdayExperience() {
   );
 }
 
-export default function App() {
-  return (
-    <ContentProvider>
-      <BirthdayExperience />
-    </ContentProvider>
-  );
+export default function App({ onLock }: AppProps) {
+  return <BirthdayExperience onLock={onLock} />;
 }

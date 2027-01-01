@@ -24,20 +24,20 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
         </div>
 
         {/* Eyebrow */}
-        <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#9b6073] uppercase sm:text-[13px]">
+        <p className="mb-5 text-[13px] font-medium tracking-[0.26em] text-[#9b6073] uppercase sm:text-sm">
           {birthdayContent.final.eyebrow}
         </p>
 
         {/* Final Message */}
         <h1
-          className="mb-6 font-serif text-[clamp(2.55rem,6.5vw,4.65rem)] font-medium leading-[1.09] tracking-[-0.02em] text-[#3a1d27]"
+          className="mb-6 font-serif text-[clamp(2.7rem,6.7vw,4.8rem)] font-medium leading-[1.09] tracking-[-0.02em] text-[#3a1d27]"
           style={{ textWrap: 'balance' }}
         >
           {birthdayContent.final.heading}
         </h1>
 
         <p
-          className={`max-w-xl text-[16px] leading-relaxed text-[#6b4250] sm:text-lg ${
+          className={`max-w-xl text-[17px] leading-[1.7] text-[#6b4250] sm:text-[19px] ${
             birthdayContent.final.signature.trim() ? 'mb-6' : 'mb-11'
           }`}
         >
@@ -45,7 +45,7 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
         </p>
 
         {birthdayContent.final.signature.trim() && (
-          <p className="mb-11 font-serif text-2xl italic text-[#c95376] sm:text-[28px]">
+          <p className="mb-11 font-serif text-[26px] italic text-[#c95376] sm:text-[30px]">
             {birthdayContent.final.signature}
           </p>
         )}
@@ -55,7 +55,7 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
           <button
             type="button"
             onClick={() => onTriggerBurst('hearts')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.58)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-14px_rgba(181,56,95,0.58)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
             style={{
               background: 'linear-gradient(135deg, #d76386 0%, #be466a 100%)',
               boxShadow: '0 14px 28px -12px rgba(181, 56, 95, 0.45)',
@@ -68,7 +68,7 @@ export const FinalScreen: React.FC<FinalScreenProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('wishes')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3c393] bg-gradient-to-r from-[#fffaf2] via-[#fff3f7] to-[#fff8ee] px-7 py-4 text-sm font-medium text-[#7b3149] shadow-[0_12px_28px_-14px_rgba(181,126,64,0.34)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d5aa6f] hover:shadow-[0_16px_34px_-14px_rgba(181,126,64,0.42)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e3c393] bg-gradient-to-r from-[#fffaf2] via-[#fff3f7] to-[#fff8ee] px-7 py-4 text-[15px] font-medium text-[#7b3149] shadow-[0_12px_28px_-14px_rgba(181,126,64,0.34)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d5aa6f] hover:shadow-[0_16px_34px_-14px_rgba(181,126,64,0.42)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0"
           >
             <Sparkles className="h-4 w-4 text-[#c79554]" aria-hidden="true" />
             <span>{birthdayContent.threeWishes.openFromFinaleLabel}</span>

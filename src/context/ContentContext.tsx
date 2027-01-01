@@ -1,6 +1,5 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import {
-  birthdayContent as defaultContent,
+import type {
   BirthdayContent,
   LittleReason,
   MemoryPhoto,
@@ -82,7 +81,10 @@ function cloneContent(src: BirthdayContent): BirthdayContent {
  * Safely merges saved/imported JSON into the source birthdayContent structure
  * while preserving photo paths (when blank/omitted), frame styles, tilts, and candle count.
  */
-function mergeBirthdayContent(raw: unknown): BirthdayContent {
+function mergeBirthdayContent(
+  raw: unknown,
+  defaultContent: BirthdayContent
+): BirthdayContent {
   if (!isPlainObject(raw)) {
     return cloneContent(defaultContent);
   }
@@ -372,7 +374,7 @@ function mergeBirthdayContent(raw: unknown): BirthdayContent {
   };
 }
 
-function readInitialDraft(): {
+function readInitialDraft(defaultContent: BirthdayContent): {
   content: BirthdayContent;
   hasDraft: boolean;
   lastSavedAt: string | null;
@@ -398,7 +400,7 @@ function readInitialDraft(): {
         lastSavedAt: null,
       };
     }
-    const merged = mergeBirthdayContent(parsed.content ?? parsed);
+    const merged = mergeBirthdayContent(parsed.content ?? parsed, defaultContent);
     return {
       content: merged,
       hasDraft: true,
@@ -413,10 +415,11 @@ function readInitialDraft(): {
   }
 }
 
-export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
-  const initial = useMemo(() => readInitialDraft(), []);
+export const ContentProvider: React.FC<{
+  defaultContent: BirthdayContent;
+  children: React.ReactNode;
+}> = ({ defaultContent, children }) => {
+  const initial = useMemo(() => readInitialDraft(defaultContent), [defaultContent]);
   const [content, setContent] = useState<BirthdayContent>(initial.content);
   const [savedSnapshot, setSavedSnapshot] = useState<string>(() =>
     JSON.stringify(initial.content)
@@ -470,7 +473,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
     setSavedSnapshot(JSON.stringify(fresh));
     setHasDraft(false);
     setLastSavedAt(null);
-  }, []);
+  }, [defaultContent]);
 
   const getExportJson = useCallback(
     (override?: BirthdayContent) => {
@@ -495,7 +498,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
           message: 'The imported JSON must be a valid object.',
         };
       }
-      const merged = mergeBirthdayContent(parsed);
+      const merged = mergeBirthdayContent(parsed, defaultContent);
       const savedAt = new Date().toISOString();
       const payload: StoredDraftPayload = {
         savedAt,
@@ -521,7 +524,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
         message: 'Could not read that JSON. Please check for missing commas or quotes.',
       };
     }
-  }, []);
+  }, [defaultContent]);
 
   const value = useMemo<ContentContextValue>(
     () => ({
@@ -538,6 +541,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({
     }),
     [
       content,
+      defaultContent,
       hasDraft,
       hasUnsavedChanges,
       lastSavedAt,

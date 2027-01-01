@@ -538,4 +538,20 @@ export const audioController = {
       emit();
     }
   },
+
+  /** Stop all playback and reset state when locking/signing out. */
+  stopAndReset(): void {
+    removeUnlockListeners();
+    pauseAllAudio();
+    if (bgAudio) resetAudioTimeSafely(bgAudio);
+    if (usAudio) resetAudioTimeSafely(usAudio);
+    activeTrack = 'bg';
+    prevTrack = null;
+    userPaused = false;
+    editorOpen = false;
+    resumeOnReturn = false;
+    autoplayBlocked = false;
+    hasAttemptedInitialAutoplay = false;
+    emit();
+  },
 };
