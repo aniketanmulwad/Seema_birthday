@@ -465,7 +465,7 @@ export const birthdayContent = {
         introStory:
           'Some evenings settle into your memory before they even finish — warm lights, unhurried laughter, and the quiet feeling that you did not want to check the clock.',
         longStory:
-          'Pata nahi kyun, us din tumse milne se pehle hi ek alag si excitement thi. Thodi nervousness, thodi si ghabrahat aur chehre par bina wajah wali smile. Samajh nhi aa rha tha ki saamne aakar kya baat karunga, bas milne ka khayal hi kaafi tha.!❤️\n',
+          'Pata nahi kyun, us din aapse milne se pehle hi ek alag si excitement thi. Thodi nervousness, thodi si ghabrahat aur chehre par bina wajah wali smile. Samajh nhi aa rha tha ki saamne aakar kya baat karunga, bas milne ka khayal hi kaafi tha.!❤️\n',
         closingNote: '16th of September 2026♡',
         photos: [
           {
@@ -519,7 +519,7 @@ export const birthdayContent = {
         coverImage: '/assets/aistudio/IMG-20261231-WA0000_d50f011e.jpg',
         coverAlt: 'Seema looking down softly while holding her dupatta beside carved stone temple architecture in a dark green floral embroidered salwar suit',
         coverPosition: '50% 100%',
-        shortDescription: 'Golden hour light, nowhere we had to ',
+        shortDescription: '',
         introStory:
           'We barely spoke, yet somehow, understood each other a little more. Maybe some moments are just meant to be felt, not spoken\n',
         longStory:

@@ -17,7 +17,7 @@ import { ScreenId } from './types';
 import { audioController, AudioSnapshot } from './utils/audioController';
 
 // Set to true whenever you want to restore the Edit Website button and panel.
-const SHOW_EDIT_WEBSITE = true;
+const SHOW_EDIT_WEBSITE = false;
 
 function BirthdayExperience() {
   const { content } = useBirthdayContent();
