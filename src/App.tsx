@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Lock, Pause, Play } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { AmbientOverlay } from './components/AmbientOverlay';
 import { BurstVariant, CelebrationBurst } from './components/CelebrationBurst';
 import { WebsiteTextEditor } from './components/editor/WebsiteTextEditor';
@@ -12,18 +12,14 @@ import { LittlePlaceUsScreen } from './components/screens/LittlePlaceUsScreen';
 import { MemoriesScreen } from './components/screens/MemoriesScreen';
 import { ReasonsScreen } from './components/screens/ReasonsScreen';
 import { ThreeWishesScreen } from './components/screens/ThreeWishesScreen';
-import { useBirthdayContent } from './context/ContentContext';
+import { ContentProvider, useBirthdayContent } from './context/ContentContext';
 import { ScreenId } from './types';
 import { audioController, AudioSnapshot } from './utils/audioController';
 
 // Set to true whenever you want to restore the Edit Website button and panel.
 const SHOW_EDIT_WEBSITE = true;
 
-interface AppProps {
-  onLock?: () => void;
-}
-
-function BirthdayExperience({ onLock }: AppProps) {
+function BirthdayExperience() {
   const { content } = useBirthdayContent();
   const [activeScreen, setActiveScreen] = useState<ScreenId>('landing');
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -212,23 +208,6 @@ function BirthdayExperience({ onLock }: AppProps) {
         </div>
       )}
 
-      {/* Subtle lock / sign-out control at bottom-left */}
-      {onLock && (
-        <button
-          type="button"
-          data-audio-ignore-unlock
-          onClick={() => {
-            audioController.stopAndReset();
-            onLock();
-          }}
-          aria-label="Lock website"
-          className="fixed left-4 bottom-4 z-40 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#e5c2ce]/85 bg-[#fffafd]/88 px-3.5 text-[13px] font-medium text-[#6b4250] shadow-[0_8px_24px_-10px_rgba(124,48,74,0.22)] backdrop-blur-md transition-all duration-200 hover:border-[#c95376] hover:text-[#c95376] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c95376] whitespace-nowrap shrink-0 sm:left-6 sm:bottom-6"
-        >
-          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Lock</span>
-        </button>
-      )}
-
       {/* Small temporary floating button opening the Website Text Editor (hidden when SHOW_EDIT_WEBSITE is false) */}
       {SHOW_EDIT_WEBSITE && (
         <button
@@ -247,6 +226,10 @@ function BirthdayExperience({ onLock }: AppProps) {
   );
 }
 
-export default function App({ onLock }: AppProps) {
-  return <BirthdayExperience onLock={onLock} />;
+export default function App() {
+  return (
+    <ContentProvider>
+      <BirthdayExperience />
+    </ContentProvider>
+  );
 }

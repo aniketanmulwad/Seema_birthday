@@ -39,28 +39,6 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
-    build: {
-      rollupOptions: {
-        output: {
-          chunkFileNames(chunkInfo) {
-            const name = chunkInfo.name || 'chunk';
-            if (
-              name === 'AuthenticatedApp' ||
-              name.includes('Screen') ||
-              name.includes('Editor') ||
-              name.includes('audioController') ||
-              name.includes('ContentContext') ||
-              name.includes('TopNav') ||
-              name.includes('CelebrationBurst') ||
-              name.includes('birthdayContent')
-            ) {
-              return 'assets/protected-[name]-[hash].js';
-            }
-            return 'assets/[name]-[hash].js';
-          },
-        },
-      },
-    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
